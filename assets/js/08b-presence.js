@@ -139,7 +139,7 @@ const PV3 = (() => {
     const speakers = conv.members.filter(m => pr.stillness[m] && (L(pr.stillness[m]) || []).length); if (!speakers.length) return;
     const by = speakers[ST.turn++ % speakers.length], list = L(pr.stillness[by]) || [];
     const text = fill(mlAt(pr.stillness[by], (R() * list.length) | 0));
-    pushEntry(conv, rtOf(conv.id), { k: 'sys', text, by, still: true });
+    pushEntry(conv, rtOf(conv.id), { k: 'sys', text, by, still: true }); signal(conv, 'still', by);
     ST.emitted++; ST.last = Date.now(); AU.blip && AU.blip();
   }
 
@@ -162,7 +162,7 @@ const PV3 = (() => {
     if (now - LAST_VISITOR < cd) { toast(t('slowDown', { s: Math.ceil((cd - (now - LAST_VISITOR)) / 1000) })); return false; }
     LAST_VISITOR = now; LAST_INPUT = now; bumpPresence(.1); turn();
     const rt = rtOf(conv.id);
-    pushEntry(conv, rt, { k: 'msg', from: 'visitor', text, reacts: {} }, { force: true }); AU.pop();
+    pushEntry(conv, rt, { k: 'msg', from: 'visitor', text, reacts: {} }, { force: true }); AU.pop(); signal(conv, 'visitor', 'visitor', { chars: len(text) });
     (rt.queue = rt.queue || []).push(text);
     return true;
   }
