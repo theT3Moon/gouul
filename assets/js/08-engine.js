@@ -66,14 +66,20 @@ async function typeOut(el, text, actor, tok) {
     }
   }
 }
+/* thread pulses for the host page (embed only): the halo around the painting follows them */
+function signal(conv, ev, from, extra) {
+  if (!EMBED.parent || !conv || conv.id !== ACTIVE) return;
+  postParent(Object.assign({ type: 'pulse', ev, from, kind: (actorOf(from) || {}).kind || '', presence: conv._src || EMBED.presence || '' }, extra || {}));
+}
 async function deliver(conv, rt, tok, from, payload) {
   const actor = actorOf(from), ty = actor.typing || {};
   if (payload.fx) applyFx(payload.fx);
   const lo = +ty.min || 0, hi = Math.max(lo, +ty.max || 0), pause = lo + R() * (hi - lo);
-  if (pause > 0) { showTyping(conv, from); try { await sleep(pause, tok); } finally { hideTyping(conv); } }
+  if (pause > 0) { signal(conv, 'typing', from); showTyping(conv, from); try { await sleep(pause, tok); } finally { hideTyping(conv); } }
   const entry = Object.assign({ k: 'msg', id: ++rt.nextId, from, text: '', gif: null, ts: Date.now(), reacts: {} }, payload);
   const resolved = String(L(entry.text) || '');
   const row = appendRow(entry, conv, rt, { typing: !!resolved, force: true });
+  signal(conv, 'say', from, { chars: resolved.length, gif: !!entry.gif });
   AU.pop();
   if (resolved && row && row._tx) {
     TYPING.set(conv.id, from);
@@ -162,7 +168,7 @@ async function doListen(node, conv, rt, tok) {
       function cleanup() { clearInterval(tick); LISTEN = null; CHOICE = null; setComposer(false); $('#chips').classList.add('d-none'); }
     });
     if (text == null) break;
-    turns++; LAST_INPUT = Date.now(); bumpPresence(.1); if (typeof PV3 !== 'undefined') PV3.turn();
+    turns++; LAST_INPUT = Date.now(); bumpPresence(.1); if (typeof PV3 !== 'undefined') PV3.turn(); signal(conv, 'visitor', 'visitor');
     pushEntry(conv, rt, { k: 'msg', from: conv.pov, text, reacts: {} }, { force: true }); AU.pop();
     const r = await BRAIN.reply(pr.id, text, rt.brain);
     await deliver(conv, rt, tok, other, { text: r.text, via: r.via, lang: r.lang });
