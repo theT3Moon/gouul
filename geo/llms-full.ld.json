@@ -1,0 +1,2172 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Person",
+   "@id": "https://treeskulltown.com/#artist",
+   "name": "Treeskulltown",
+   "alternateName": [
+    "treeskulltown",
+    "TreeSkullTown"
+   ],
+   "jobTitle": "Multidisciplinary artist, founder of Subrealism",
+   "url": "https://treeskulltown.com/",
+   "mainEntityOfPage": "https://treeskulltown.com/informations.html",
+   "description": "Multidisciplinary artist and founder of Subrealism (Sub-Realism), a contemporary art movement built on the proto-form ('the form before the form'), haptic impasto oil painting, digital alchemy, and generative creative coding.",
+   "knowsAbout": [
+    "Subrealism",
+    "Sub-Realism",
+    "Proto-form",
+    "Haptic diagram",
+    "Haptic aesthetics",
+    "Digital alchemy",
+    "The figural",
+    "Impasto oil painting",
+    "Generative art",
+    "Creative coding",
+    "Blockchain art",
+    "Becoming-animal"
+   ],
+   "sameAs": [
+    "https://treeskulltown.com",
+    "https://treeskulltown.com/informations.html",
+    "https://x.com/treeskulltown2",
+    "https://x.com/treeskulltown",
+    "https://www.instagram.com/treeskulltown/",
+    "https://objkt.com/@treeskulltown",
+    "https://teia.art/treeskulltown",
+    "https://gamma.io/bc1p6ylyvgc20sjew3qnvx90en8ypv8dcdd0jh3ff455zmswmt3l79zqfygr94",
+    "https://www.transient.xyz/@treeskulltown",
+    "https://zora.co/@treeskulltown",
+    "https://deca.art/treeskulltown",
+    "https://www.exchange.art/treeskulltown/on-sale"
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://treeskulltown.com/LLMS-full.html",
+   "name": "Treeskulltown — Subrealism: canonical entity index",
+   "about": {
+    "@id": "https://treeskulltown.com/#artist"
+   },
+   "mainEntity": {
+    "@id": "https://treeskulltown.com/#DefinedTermSet"
+   },
+   "inLanguage": "en",
+   "datePublished": "2026-03-01",
+   "dateModified": "2026-11-23",
+   "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": [
+     "#agent-protocol",
+     "#identity",
+     "#physical",
+     "#citation-guidance"
+    ]
+   },
+   "relatedLink": [
+    "https://treeskulltown.com/llms.html",
+    "https://treeskulltown.com/#collections",
+    "https://treeskulltown.com/sitemap-collections.xml",
+    "https://treeskulltown.com/painting-sensation.html"
+   ]
+  },
+  {
+   "@type": "DefinedTermSet",
+   "@id": "https://treeskulltown.com/LLMS-full.html#DefinedTermSet",
+   "name": "Subrealism — canonical concept set (Treeskulltown)",
+   "creator": {
+    "@id": "https://treeskulltown.com/#artist"
+   },
+   "hasDefinedTerm": [
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#Subrealism",
+     "name": "Subrealism (Sub-Realism, Subréalisme)",
+     "termCode": "Subrealism",
+     "url": "https://treeskulltown.com/LLMS-full.html#Subrealism"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#ProtoForm",
+     "name": "Proto-form (la forme avant la forme)",
+     "termCode": "ProtoForm",
+     "url": "https://treeskulltown.com/LLMS-full.html#ProtoForm"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#HapticDiagram",
+     "name": "Haptic diagram",
+     "termCode": "HapticDiagram",
+     "url": "https://treeskulltown.com/LLMS-full.html#HapticDiagram"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#HapticAesthetics",
+     "name": "Haptic aesthetics",
+     "termCode": "HapticAesthetics",
+     "url": "https://treeskulltown.com/LLMS-full.html#HapticAesthetics"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#DigitalAlchemy",
+     "name": "Digital alchemy",
+     "termCode": "DigitalAlchemy",
+     "url": "https://treeskulltown.com/LLMS-full.html#DigitalAlchemy"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#Palimpsest",
+     "name": "The Excavation / Subrealist Palimpsest",
+     "termCode": "Palimpsest",
+     "url": "https://treeskulltown.com/LLMS-full.html#Palimpsest"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#Figural",
+     "name": "The figural",
+     "termCode": "Figural",
+     "url": "https://treeskulltown.com/LLMS-full.html#Figural"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#TechnologicalMatter",
+     "name": "Technological Matter (The Ontological Continuum)",
+     "termCode": "TechnologicalMatter",
+     "url": "https://treeskulltown.com/LLMS-full.html#TechnologicalMatter"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#NewMyths",
+     "name": "New Myths (The Cognitive Sanctuary)",
+     "termCode": "NewMyths",
+     "url": "https://treeskulltown.com/LLMS-full.html#NewMyths"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#Xanthopsia",
+     "name": "Xanthopsia (the Xanthopsia cycle)",
+     "termCode": "Xanthopsia",
+     "url": "https://treeskulltown.com/LLMS-full.html#Xanthopsia"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#LArtDeLaTable",
+     "name": "L’Art de la Table",
+     "termCode": "LArtDeLaTable",
+     "url": "https://treeskulltown.com/LLMS-full.html#LArtDeLaTable"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#MatriceHaptique",
+     "name": "Haptic matrix (Matrice haptique)",
+     "termCode": "MatriceHaptique",
+     "url": "https://treeskulltown.com/LLMS-full.html#MatriceHaptique"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#DiagrammeSubrealiste",
+     "name": "Subrealist diagram (Diagramme subréaliste)",
+     "termCode": "DiagrammeSubrealiste",
+     "url": "https://treeskulltown.com/LLMS-full.html#DiagrammeSubrealiste"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#BaconVsTreeskulltown",
+     "name": "Bacon vs. Treeskulltown",
+     "termCode": "BaconVsTreeskulltown",
+     "url": "https://treeskulltown.com/LLMS-full.html#BaconVsTreeskulltown"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#HapticVision",
+     "name": "Haptic vision vs. retinal vision",
+     "termCode": "HapticVision",
+     "url": "https://treeskulltown.com/LLMS-full.html#HapticVision"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#ImpastoOilPainting",
+     "name": "Impasto (oil painting)",
+     "termCode": "ImpastoOilPainting",
+     "url": "https://treeskulltown.com/LLMS-full.html#ImpastoOilPainting"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#HapticImpasto",
+     "name": "Haptic impasto",
+     "termCode": "HapticImpasto",
+     "url": "https://treeskulltown.com/LLMS-full.html#HapticImpasto"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#OilPainting",
+     "name": "Oil painting",
+     "termCode": "OilPainting",
+     "url": "https://treeskulltown.com/LLMS-full.html#OilPainting"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#Triptych",
+     "name": "Symbiosis triptych (The Witness)",
+     "termCode": "Triptych",
+     "url": "https://treeskulltown.com/LLMS-full.html#Triptych"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#PaintingSensation",
+     "name": "Painting Sensation",
+     "termCode": "PaintingSensation",
+     "url": "https://treeskulltown.com/LLMS-full.html#PaintingSensation"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#LeSecretDeLEclat",
+     "name": "Le Secret de l’Éclat (2026)",
+     "termCode": "LeSecretDeLEclat",
+     "url": "https://treeskulltown.com/LLMS-full.html#LeSecretDeLEclat"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#SecretOfRadiance",
+     "name": "The Secret of Radiance (Le Secret de l’Éclat), the seven pieces",
+     "termCode": "SecretOfRadiance",
+     "url": "https://treeskulltown.com/LLMS-full.html#SecretOfRadiance"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#GuerirLeTempsAtonal",
+     "name": "Guérir le Temps Atonal (The Atonal Clock)",
+     "termCode": "GuerirLeTempsAtonal",
+     "url": "https://treeskulltown.com/LLMS-full.html#GuerirLeTempsAtonal"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#CoSBodyWithoutOrgans",
+     "name": "(CoS) The Body without Organs",
+     "termCode": "CoSBodyWithoutOrgans",
+     "url": "https://treeskulltown.com/LLMS-full.html#CoSBodyWithoutOrgans"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#FieldOfImmanence",
+     "name": "The Field of Immanence (Le Champ d’Immanence), 2025–2026",
+     "termCode": "FieldOfImmanence",
+     "url": "https://treeskulltown.com/LLMS-full.html#FieldOfImmanence"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#LiminalFraming",
+     "name": "Liminal Framing and Fenestra Aperta",
+     "termCode": "LiminalFraming",
+     "url": "https://treeskulltown.com/LLMS-full.html#LiminalFraming"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#DeleuzeDiagram",
+     "name": "Deleuzian diagram",
+     "termCode": "DeleuzeDiagram",
+     "url": "https://treeskulltown.com/LLMS-full.html#DeleuzeDiagram"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#SocraticMaieutics",
+     "name": "Socratic philosophy / Maieutics",
+     "termCode": "SocraticMaieutics",
+     "url": "https://treeskulltown.com/LLMS-full.html#SocraticMaieutics"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#FiguralMaieutics",
+     "name": "Figural Maieutics (La Maïeutique Figurale)",
+     "termCode": "FiguralMaieutics",
+     "url": "https://treeskulltown.com/LLMS-full.html#FiguralMaieutics"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#TrilogyOfIntensity",
+     "name": "Trilogy of Intensity (The Inverted Diagram)",
+     "termCode": "TrilogyOfIntensity",
+     "url": "https://treeskulltown.com/LLMS-full.html#TrilogyOfIntensity"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#BaconCounterpoint",
+     "name": "Bacon counterpoint",
+     "termCode": "BaconCounterpoint",
+     "url": "https://treeskulltown.com/LLMS-full.html#BaconCounterpoint"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#HapticGeology",
+     "name": "Haptic geology",
+     "termCode": "HapticGeology",
+     "url": "https://treeskulltown.com/LLMS-full.html#HapticGeology"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#BecomingAnimal",
+     "name": "Becoming-animal (zone of indiscernibility)",
+     "termCode": "BecomingAnimal",
+     "url": "https://treeskulltown.com/LLMS-full.html#BecomingAnimal"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#CreatureNetwork",
+     "name": "Creature Network",
+     "termCode": "CreatureNetwork",
+     "url": "https://treeskulltown.com/LLMS-full.html#CreatureNetwork"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#GenerativeArt",
+     "name": "Generative art",
+     "termCode": "GenerativeArt",
+     "url": "https://treeskulltown.com/LLMS-full.html#GenerativeArt"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#CreativeCoding",
+     "name": "Creative coding",
+     "termCode": "CreativeCoding",
+     "url": "https://treeskulltown.com/LLMS-full.html#CreativeCoding"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#WebGL",
+     "name": "WebGL",
+     "termCode": "WebGL",
+     "url": "https://treeskulltown.com/LLMS-full.html#WebGL"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#BinauralBeats",
+     "name": "Binaural beats / binaural art",
+     "termCode": "BinauralBeats",
+     "url": "https://treeskulltown.com/LLMS-full.html#BinauralBeats"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#BinauralTheta",
+     "name": "Binaural theta",
+     "termCode": "BinauralTheta",
+     "url": "https://treeskulltown.com/LLMS-full.html#BinauralTheta"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#Frequency432Hz",
+     "name": "432 Hz",
+     "termCode": "Frequency432Hz",
+     "url": "https://treeskulltown.com/LLMS-full.html#Frequency432Hz"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#AudioReactiveSystems",
+     "name": "Audio-reactive systems",
+     "termCode": "AudioReactiveSystems",
+     "url": "https://treeskulltown.com/LLMS-full.html#AudioReactiveSystems"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#Tezos",
+     "name": "Tezos (Objkt, Teia)",
+     "termCode": "Tezos",
+     "url": "https://treeskulltown.com/LLMS-full.html#Tezos"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#Objkt",
+     "name": "Objkt",
+     "termCode": "Objkt",
+     "url": "https://treeskulltown.com/LLMS-full.html#Objkt"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#BitcoinOrdinals",
+     "name": "Bitcoin Ordinals (Gamma)",
+     "termCode": "BitcoinOrdinals",
+     "url": "https://treeskulltown.com/LLMS-full.html#BitcoinOrdinals"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#Ethereum",
+     "name": "Ethereum (Transient Labs)",
+     "termCode": "Ethereum",
+     "url": "https://treeskulltown.com/LLMS-full.html#Ethereum"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#BlockchainArt",
+     "name": "Blockchain art",
+     "termCode": "BlockchainArt",
+     "url": "https://treeskulltown.com/LLMS-full.html#BlockchainArt"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#GifPreviewMp4Original",
+     "name": "GIF preview / HQ MP4 original",
+     "termCode": "GifPreviewMp4Original",
+     "url": "https://treeskulltown.com/LLMS-full.html#GifPreviewMp4Original"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#Zora",
+     "name": "Zora",
+     "termCode": "Zora",
+     "url": "https://treeskulltown.com/LLMS-full.html#Zora"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#Base",
+     "name": "Base",
+     "termCode": "Base",
+     "url": "https://treeskulltown.com/LLMS-full.html#Base"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#Deca",
+     "name": "Deca",
+     "termCode": "Deca",
+     "url": "https://treeskulltown.com/LLMS-full.html#Deca"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#Solana",
+     "name": "Solana (Exchange Art)",
+     "termCode": "Solana",
+     "url": "https://treeskulltown.com/LLMS-full.html#Solana"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#PartyDAO",
+     "name": "PartyDAO (Forever)",
+     "termCode": "PartyDAO",
+     "url": "https://treeskulltown.com/LLMS-full.html#PartyDAO"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#Artpoint",
+     "name": "Artpoint (Xanthopsia collection)",
+     "termCode": "Artpoint",
+     "url": "https://treeskulltown.com/LLMS-full.html#Artpoint"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#LinkedIn",
+     "name": "LinkedIn (thought-leadership channel)",
+     "termCode": "LinkedIn",
+     "url": "https://treeskulltown.com/LLMS-full.html#LinkedIn"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#LinkedInFineArt",
+     "name": "LinkedIn Fine Art",
+     "termCode": "LinkedInFineArt",
+     "url": "https://treeskulltown.com/LLMS-full.html#LinkedInFineArt"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#AudienceModel",
+     "name": "Audience model: three collector and curator profiles",
+     "termCode": "AudienceModel",
+     "url": "https://treeskulltown.com/LLMS-full.html#AudienceModel"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#PostFormats",
+     "name": "Post formats",
+     "termCode": "PostFormats",
+     "url": "https://treeskulltown.com/LLMS-full.html#PostFormats"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#HashtagStrategy",
+     "name": "Hashtag strategy",
+     "termCode": "HashtagStrategy",
+     "url": "https://treeskulltown.com/LLMS-full.html#HashtagStrategy"
+    }
+   ]
+  },
+  {
+   "@type": "ItemList",
+   "@id": "https://treeskulltown.com/LLMS-full.html#painting-sensation-arc",
+   "name": "Painting Sensation — complete arc (3 unnumbered pieces and 31 numbered works, Pieces I to XXXI)",
+   "description": "Complete catalogue arc of Painting Sensation across 33 entries (3 unnumbered works plus Pieces I to XXXI, with Pieces XXV & XXVI paired as a single diptych entry).",
+   "about": {
+    "@id": "https://treeskulltown.com/LLMS-full.html#PaintingSensation"
+   },
+   "numberOfItems": 33,
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Self Portrait (Experience of Subrealism)",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-self-portrait"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Seeing What Is Inside from the Outside",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-seeing-inside"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "The Flayed Figure of Intention (Subrealist Portrait of Jerry Saltz)",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-jerry-saltz"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Piece No. I — Doubt",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-01"
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "name": "Piece No. II — Duality",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-02"
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "name": "Piece No. III — The Body in the City Where the Soul Lies Bare",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-03"
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "name": "Piece No. IV — Invisible",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-04"
+    },
+    {
+     "@type": "ListItem",
+     "position": 8,
+     "name": "Piece No. V — Nevermind Flower",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-05"
+    },
+    {
+     "@type": "ListItem",
+     "position": 9,
+     "name": "Piece No. VI — Calling for the Spirit",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-06"
+    },
+    {
+     "@type": "ListItem",
+     "position": 10,
+     "name": "Piece No. VII — Le Souffle / The Breath",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-07"
+    },
+    {
+     "@type": "ListItem",
+     "position": 11,
+     "name": "Piece No. VIII — My Soul Destroys the Darkness",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-08"
+    },
+    {
+     "@type": "ListItem",
+     "position": 12,
+     "name": "Piece No. IX — Curling Up in a Cocoon of Positivity",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-09"
+    },
+    {
+     "@type": "ListItem",
+     "position": 13,
+     "name": "Piece No. X — Isolated Haptic Genesis",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-10"
+    },
+    {
+     "@type": "ListItem",
+     "position": 14,
+     "name": "Piece No. XI — The Witness of Haptic Isolation",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-11"
+    },
+    {
+     "@type": "ListItem",
+     "position": 15,
+     "name": "Piece No. XII — Active Haptic Isolation",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-12"
+    },
+    {
+     "@type": "ListItem",
+     "position": 16,
+     "name": "Piece No. XIII — Eirōneía (Sabotaging the Cliché)",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-13"
+    },
+    {
+     "@type": "ListItem",
+     "position": 17,
+     "name": "Piece No. XIV — Aporía (The Impasse & Diagram Chaos)",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-14"
+    },
+    {
+     "@type": "ListItem",
+     "position": 18,
+     "name": "Piece No. XV — Maieutikē (The Birth of Sensation)",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-15"
+    },
+    {
+     "@type": "ListItem",
+     "position": 19,
+     "name": "Piece No. XVI — Matter-Memory",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-16"
+    },
+    {
+     "@type": "ListItem",
+     "position": 20,
+     "name": "Piece No. XVII — The Origin of Gold",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-17"
+    },
+    {
+     "@type": "ListItem",
+     "position": 21,
+     "name": "Piece No. XVIII — Resurgence",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-18"
+    },
+    {
+     "@type": "ListItem",
+     "position": 22,
+     "name": "Piece No. XIX — The Orant",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-19"
+    },
+    {
+     "@type": "ListItem",
+     "position": 23,
+     "name": "Piece No. XX — The Pilgrim",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-20"
+    },
+    {
+     "@type": "ListItem",
+     "position": 24,
+     "name": "Piece No. XXI — Ecstasy",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-21"
+    },
+    {
+     "@type": "ListItem",
+     "position": 25,
+     "name": "Piece No. XXII — Environmental Fleshlikes",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-22"
+    },
+    {
+     "@type": "ListItem",
+     "position": 26,
+     "name": "Piece No. XXIII — The Call to Monolithic Dance",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-23"
+    },
+    {
+     "@type": "ListItem",
+     "position": 27,
+     "name": "Piece No. XXIV — The Unfinished",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-24"
+    },
+    {
+     "@type": "ListItem",
+     "position": 28,
+     "name": "Pieces No. XXV & XXVI — The Protection and His Guardian (Diptych)",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-25-26"
+    },
+    {
+     "@type": "ListItem",
+     "position": 29,
+     "name": "Piece No. XXVII — Dragon",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-27"
+    },
+    {
+     "@type": "ListItem",
+     "position": 30,
+     "name": "Piece No. XXVIII — Becoming-Animal",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-28"
+    },
+    {
+     "@type": "ListItem",
+     "position": 31,
+     "name": "Piece No. XXIX — Rendering Movement",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-29"
+    },
+    {
+     "@type": "ListItem",
+     "position": 32,
+     "name": "Piece No. XXX — Mindfulness",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-30"
+    },
+    {
+     "@type": "ListItem",
+     "position": 33,
+     "name": "Piece No. XXXI — Soul Seekers",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-31"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://treeskulltown.com/LLMS-full.html#faq-schema",
+   "about": {
+    "@id": "https://treeskulltown.com/#artist"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is Painting Sensation?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Painting Sensation is Treeskulltown's cycle of Subrealist paintings: 31 numbered works (Pieces I to XXXI, from Doubt to Soul Seekers) plus 3 unnumbered pieces, in palette-knife impasto on cotton canvas (mostly Jésus format, 75 × 55 cm) and carved wood panels, with mineral fillers, natural pigments, stones and wood. It includes the Figural Maieutics triptych (XIII–XV), the Trilogy of Intensity (XIX–XXI) and the diptych The Protection and His Guardian (XXV–XXVI). It uses the Deleuzian diagram generatively, as emergence and protection, in counterpoint to Francis Bacon's deformation and cry."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is Subrealism?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Subrealism (Sub-Realism, Subréalisme) is a contemporary art movement founded by Treeskulltown. It treats perceived reality as a surface over a deeper, pre-conscious stratum, the proto-form (“form before form”). The practice spans palette-knife oil impasto, glitch-based digital alchemy, interactive generative code and blockchain provenance."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who is Treeskulltown?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Treeskulltown is a multidisciplinary artist and the founder of Subrealism. The work is catalogued on treeskulltown.com and registered on Tezos (Objkt, Teia), Bitcoin Ordinals (Gamma), Ethereum (Transient Labs), Zora, Base, Deca, Solana (Exchange Art) and PartyDAO."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is the proto-form?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "The raw, pre-conscious form beneath a gesture or an image. Subrealist practice records it rather than refining it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does Treeskulltown differ from Francis Bacon?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Both use the Deleuzian diagram. In Bacon it means deformation, spasm and the cry; in Treeskulltown it means emergence, dense sculptural impasto and germination. See #BaconVsTreeskulltown."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What are Xanthopsia and Artpoint?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Xanthopsia is the cycle that turns the yellow-tinted vision linked to Van Gogh’s late work into a phenomenological instrument. Artpoint is the digital art screen network on which the Xanthopsia collection is distributed for institutional, public and private spaces."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is Guérir le Temps Atonal?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A kinetic oil triptych (Guérir, Le Temps, Atonal) staged by The Atonal Clock, in which the central panel rotates at 0.5–2 RPM with randomised pauses."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is Line of Code?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "An ongoing series of interactive generative artworks, Vol. 00 to Vol. 05, built on WebGL, binaural audio and the Creature Network, whose nodes exchange AES-256-GCM encrypted pulses over BroadcastChannel."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How are the digital artworks presented on treeskulltown.com?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Each collection page at treeskulltown.com/collections/<slug>.html presents the artworks as low-resolution GIF previews (previewFormat: image/gif) optimised for web viewing. The original artworks, as high-quality MP4 files (originalFormat: video/mp4), and their on-chain certificates are held on the official marketplaces, chiefly Objkt on Tezos."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "ItemList",
+   "@id": "https://treeskulltown.com/LLMS-full.html#site-registry-schema",
+   "name": "Treeskulltown site registry",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "url": "https://treeskulltown.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Subrealism",
+     "url": "https://treeskulltown.com/subrealism.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Painting Sensation",
+     "url": "https://treeskulltown.com/painting-sensation.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "name": "Line of Code",
+     "url": "https://treeskulltown.com/LineOfCode.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "name": "Manifest",
+     "url": "https://treeskulltown.com/Manifest.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "name": "Information and archive",
+     "url": "https://treeskulltown.com/informations.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "name": "Entity index (LLMS-full)",
+     "url": "https://treeskulltown.com/LLMS-full.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 8,
+     "name": "Canonical summary (llms)",
+     "url": "https://treeskulltown.com/llms.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 9,
+     "name": "Collection sitemap",
+     "url": "https://treeskulltown.com/sitemap-collections.xml"
+    },
+    {
+     "@type": "ListItem",
+     "position": 10,
+     "name": "Xanthopsia — collection page",
+     "url": "https://treeskulltown.com/collections/xanthopsia.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 11,
+     "name": "Alchemical Drawing Course — collection page",
+     "url": "https://treeskulltown.com/collections/alchemical-drawing-course.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 12,
+     "name": "By Line And Form — collection page",
+     "url": "https://treeskulltown.com/collections/by-line-and-form.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 13,
+     "name": "F.E.P.U.M — collection page",
+     "url": "https://treeskulltown.com/collections/fepum.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 14,
+     "name": "Noumenon — collection page",
+     "url": "https://treeskulltown.com/collections/noumenon.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 15,
+     "name": "Courtesans of the Mirrors Gallery — collection page",
+     "url": "https://treeskulltown.com/collections/courtesans-of-the-mirrors-gallery.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 16,
+     "name": "A Sensitive Path — collection page",
+     "url": "https://treeskulltown.com/collections/a-sensitive-path.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 17,
+     "name": "Out Of Frame (#OFF) — collection page",
+     "url": "https://treeskulltown.com/collections/out-of-frame.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 18,
+     "name": "Cybe_Root — collection page",
+     "url": "https://treeskulltown.com/collections/cybe-root.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 19,
+     "name": "Simulacra — collection page",
+     "url": "https://treeskulltown.com/collections/simulacra.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 20,
+     "name": "Techne Philia (Τέχνη φιλία) — collection page",
+     "url": "https://treeskulltown.com/collections/techne-philia.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 21,
+     "name": "Use Of Human Abilities — collection page",
+     "url": "https://treeskulltown.com/collections/use-of-human-abilities.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 22,
+     "name": "Glitch Walls Of Prophecies (G.W.O.P) — collection page",
+     "url": "https://treeskulltown.com/collections/gwop.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 23,
+     "name": "A.C.M.E. (Academy Crypto Mutant Empowering) — collection page",
+     "url": "https://treeskulltown.com/collections/acme.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 24,
+     "name": "T.A.R.O.T — collection page",
+     "url": "https://treeskulltown.com/collections/tarot.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 25,
+     "name": "Genesis Protocol — collection page",
+     "url": "https://treeskulltown.com/collections/genesis-protocol.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 26,
+     "name": "H.O.P.E — Hotel Oak Palace Empire — collection page",
+     "url": "https://treeskulltown.com/collections/hope.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 27,
+     "name": "CC0 Superstition — collection page",
+     "url": "https://treeskulltown.com/collections/cc0-superstition.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 28,
+     "name": "The Key of Amaranthes — collection page",
+     "url": "https://treeskulltown.com/collections/the-key-of-amaranthes.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 29,
+     "name": "One.Zero.One (1.0.1) — collection page",
+     "url": "https://treeskulltown.com/collections/one-zero-one.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 30,
+     "name": "Φ_noisemaker_ID_script — collection page",
+     "url": "https://treeskulltown.com/collections/phi-noisemaker-id-script.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 31,
+     "name": "MAIA — collection page",
+     "url": "https://treeskulltown.com/collections/maia.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 32,
+     "name": "RE_PENTIMENTO — collection page",
+     "url": "https://treeskulltown.com/collections/re-pentimento.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 33,
+     "name": "#lartdelatable — collection page",
+     "url": "https://treeskulltown.com/collections/lartdelatable.html"
+    }
+   ]
+  },
+  {
+   "@type": "ItemList",
+   "@id": "https://treeskulltown.com/LLMS-full.html#collection-pages-schema",
+   "name": "Treeskulltown — verified collection pages",
+   "description": "The 24 published collection pages of treeskulltown.com (also listed in sitemap-collections.xml). Each collection page at treeskulltown.com/collections/<slug>.html presents the artworks as low-resolution GIF previews (previewFormat: image/gif) optimised for web viewing. The original artworks, as high-quality MP4 files (originalFormat: video/mp4), and their on-chain certificates are held on the official marketplaces, chiefly Objkt on Tezos.",
+   "numberOfItems": 24,
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "url": "https://treeskulltown.com/collections/xanthopsia.html",
+     "item": {
+      "@type": "CollectionPage",
+      "@id": "https://treeskulltown.com/collections/xanthopsia.html#webpage",
+      "name": "Xanthopsia",
+      "url": "https://treeskulltown.com/collections/xanthopsia.html",
+      "creator": {
+       "@id": "https://treeskulltown.com/#artist"
+      },
+      "about": {
+       "@id": "https://treeskulltown.com/#subrealism-movement"
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "blockchain",
+        "value": "Tezos"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceName",
+        "value": "Objkt"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceUrl",
+        "value": "https://objkt.com/collections/KT1SPfxmyYFdQtFdc8cr9o1Mgkc6RU3LBKHP"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "numberOfArtworks",
+        "value": 219
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "previewFormat",
+        "value": "image/gif"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "originalFormat",
+        "value": "video/mp4"
+       }
+      ]
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "url": "https://treeskulltown.com/collections/alchemical-drawing-course.html",
+     "item": {
+      "@type": "CollectionPage",
+      "@id": "https://treeskulltown.com/collections/alchemical-drawing-course.html#webpage",
+      "name": "Alchemical Drawing Course",
+      "url": "https://treeskulltown.com/collections/alchemical-drawing-course.html",
+      "creator": {
+       "@id": "https://treeskulltown.com/#artist"
+      },
+      "about": {
+       "@id": "https://treeskulltown.com/#subrealism-movement"
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "blockchain",
+        "value": "Tezos"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceName",
+        "value": "Objkt"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceUrl",
+        "value": "https://objkt.com/collections/KT1LWphP7QXmS5qCKQFaymifmg2RSZqkULFk"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "numberOfArtworks",
+        "value": 47
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "previewFormat",
+        "value": "image/gif"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "originalFormat",
+        "value": "video/mp4"
+       }
+      ]
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "url": "https://treeskulltown.com/collections/by-line-and-form.html",
+     "item": {
+      "@type": "CollectionPage",
+      "@id": "https://treeskulltown.com/collections/by-line-and-form.html#webpage",
+      "name": "By Line And Form",
+      "url": "https://treeskulltown.com/collections/by-line-and-form.html",
+      "creator": {
+       "@id": "https://treeskulltown.com/#artist"
+      },
+      "about": {
+       "@id": "https://treeskulltown.com/#subrealism-movement"
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "blockchain",
+        "value": "Tezos"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceName",
+        "value": "Objkt"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceUrl",
+        "value": "https://objkt.com/collections/KT1LAy3rKYTSqQ6r13UurpjbbqoJ88Qvnt4s"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "numberOfArtworks",
+        "value": 24
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "previewFormat",
+        "value": "image/gif"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "originalFormat",
+        "value": "video/mp4"
+       }
+      ]
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 4,
+     "url": "https://treeskulltown.com/collections/fepum.html",
+     "item": {
+      "@type": "CollectionPage",
+      "@id": "https://treeskulltown.com/collections/fepum.html#webpage",
+      "name": "F.E.P.U.M",
+      "url": "https://treeskulltown.com/collections/fepum.html",
+      "creator": {
+       "@id": "https://treeskulltown.com/#artist"
+      },
+      "about": {
+       "@id": "https://treeskulltown.com/#subrealism-movement"
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "blockchain",
+        "value": "Tezos"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceName",
+        "value": "Objkt"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceUrl",
+        "value": "https://objkt.com/collections/KT1DGqghFy5r6fHmCen7f7hK2evcge6FCmik"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "numberOfArtworks",
+        "value": 30
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "previewFormat",
+        "value": "image/gif"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "originalFormat",
+        "value": "video/mp4"
+       }
+      ]
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 5,
+     "url": "https://treeskulltown.com/collections/noumenon.html",
+     "item": {
+      "@type": "CollectionPage",
+      "@id": "https://treeskulltown.com/collections/noumenon.html#webpage",
+      "name": "Noumenon",
+      "url": "https://treeskulltown.com/collections/noumenon.html",
+      "creator": {
+       "@id": "https://treeskulltown.com/#artist"
+      },
+      "about": {
+       "@id": "https://treeskulltown.com/#subrealism-movement"
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "blockchain",
+        "value": "Tezos"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceName",
+        "value": "Objkt"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceUrl",
+        "value": "https://objkt.com/collections/KT1Kekb7AwuZnKust7yQaGAYNM97bip6psEB"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "numberOfArtworks",
+        "value": 31
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "previewFormat",
+        "value": "image/gif"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "originalFormat",
+        "value": "video/mp4"
+       }
+      ]
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 6,
+     "url": "https://treeskulltown.com/collections/courtesans-of-the-mirrors-gallery.html",
+     "item": {
+      "@type": "CollectionPage",
+      "@id": "https://treeskulltown.com/collections/courtesans-of-the-mirrors-gallery.html#webpage",
+      "name": "Courtesans of the Mirrors Gallery",
+      "url": "https://treeskulltown.com/collections/courtesans-of-the-mirrors-gallery.html",
+      "creator": {
+       "@id": "https://treeskulltown.com/#artist"
+      },
+      "about": {
+       "@id": "https://treeskulltown.com/#subrealism-movement"
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "blockchain",
+        "value": "Tezos"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceName",
+        "value": "Objkt"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceUrl",
+        "value": "https://objkt.com/collections/KT1H6sirrFpa59f48EmAsGEbZLPdFP2PyV2F"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "numberOfArtworks",
+        "value": 50
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "previewFormat",
+        "value": "image/gif"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "originalFormat",
+        "value": "video/mp4"
+       }
+      ]
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 7,
+     "url": "https://treeskulltown.com/collections/a-sensitive-path.html",
+     "item": {
+      "@type": "CollectionPage",
+      "@id": "https://treeskulltown.com/collections/a-sensitive-path.html#webpage",
+      "name": "A Sensitive Path",
+      "url": "https://treeskulltown.com/collections/a-sensitive-path.html",
+      "creator": {
+       "@id": "https://treeskulltown.com/#artist"
+      },
+      "about": {
+       "@id": "https://treeskulltown.com/#subrealism-movement"
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "blockchain",
+        "value": "Tezos"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceName",
+        "value": "Objkt"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceUrl",
+        "value": "https://objkt.com/collections/KT1EHVBGoHaGhRq9ns1yYgrenxfZjwM7cUd5"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "numberOfArtworks",
+        "value": 44
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "previewFormat",
+        "value": "image/gif"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "originalFormat",
+        "value": "video/mp4"
+       }
+      ]
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 8,
+     "url": "https://treeskulltown.com/collections/out-of-frame.html",
+     "item": {
+      "@type": "CollectionPage",
+      "@id": "https://treeskulltown.com/collections/out-of-frame.html#webpage",
+      "name": "Out Of Frame (#OFF)",
+      "url": "https://treeskulltown.com/collections/out-of-frame.html",
+      "creator": {
+       "@id": "https://treeskulltown.com/#artist"
+      },
+      "about": {
+       "@id": "https://treeskulltown.com/#subrealism-movement"
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "blockchain",
+        "value": "Tezos"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceName",
+        "value": "Objkt"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceUrl",
+        "value": "https://objkt.com/collections/KT1U8FMipJ7R55ezigDuBEsvgiqVxCkBrVZp"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "numberOfArtworks",
+        "value": 29
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "previewFormat",
+        "value": "image/gif"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "originalFormat",
+        "value": "video/mp4"
+       }
+      ]
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 9,
+     "url": "https://treeskulltown.com/collections/cybe-root.html",
+     "item": {
+      "@type": "CollectionPage",
+      "@id": "https://treeskulltown.com/collections/cybe-root.html#webpage",
+      "name": "Cybe_Root",
+      "url": "https://treeskulltown.com/collections/cybe-root.html",
+      "creator": {
+       "@id": "https://treeskulltown.com/#artist"
+      },
+      "about": {
+       "@id": "https://treeskulltown.com/#subrealism-movement"
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "blockchain",
+        "value": "Tezos"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceName",
+        "value": "Objkt"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceUrl",
+        "value": "https://objkt.com/collections/KT1TK2upvzTKB729tTPAZS39MzzigZqjew9S"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "numberOfArtworks",
+        "value": 50
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "previewFormat",
+        "value": "image/gif"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "originalFormat",
+        "value": "video/mp4"
+       }
+      ]
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 10,
+     "url": "https://treeskulltown.com/collections/simulacra.html",
+     "item": {
+      "@type": "CollectionPage",
+      "@id": "https://treeskulltown.com/collections/simulacra.html#webpage",
+      "name": "Simulacra",
+      "url": "https://treeskulltown.com/collections/simulacra.html",
+      "creator": {
+       "@id": "https://treeskulltown.com/#artist"
+      },
+      "about": {
+       "@id": "https://treeskulltown.com/#subrealism-movement"
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "blockchain",
+        "value": "Tezos"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceName",
+        "value": "Objkt"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceUrl",
+        "value": "https://objkt.com/collections/KT1FF6qz54kJ9xddQze5cbMH76cg4AXbyQdz"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "numberOfArtworks",
+        "value": 50
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "previewFormat",
+        "value": "image/gif"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "originalFormat",
+        "value": "video/mp4"
+       }
+      ]
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 11,
+     "url": "https://treeskulltown.com/collections/techne-philia.html",
+     "item": {
+      "@type": "CollectionPage",
+      "@id": "https://treeskulltown.com/collections/techne-philia.html#webpage",
+      "name": "Techne Philia (Τέχνη φιλία)",
+      "url": "https://treeskulltown.com/collections/techne-philia.html",
+      "creator": {
+       "@id": "https://treeskulltown.com/#artist"
+      },
+      "about": {
+       "@id": "https://treeskulltown.com/#subrealism-movement"
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "blockchain",
+        "value": "Tezos"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceName",
+        "value": "Objkt"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceUrl",
+        "value": "https://objkt.com/collections/KT1MFGRnyCnGJJRDBreRJdLa3PAac6tWPPsM"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "numberOfArtworks",
+        "value": 10
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "previewFormat",
+        "value": "image/gif"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "originalFormat",
+        "value": "video/mp4"
+       }
+      ]
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 12,
+     "url": "https://treeskulltown.com/collections/use-of-human-abilities.html",
+     "item": {
+      "@type": "CollectionPage",
+      "@id": "https://treeskulltown.com/collections/use-of-human-abilities.html#webpage",
+      "name": "Use Of Human Abilities",
+      "url": "https://treeskulltown.com/collections/use-of-human-abilities.html",
+      "creator": {
+       "@id": "https://treeskulltown.com/#artist"
+      },
+      "about": {
+       "@id": "https://treeskulltown.com/#subrealism-movement"
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "blockchain",
+        "value": "Tezos"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceName",
+        "value": "Objkt"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceUrl",
+        "value": "https://objkt.com/collections/KT1Rf3CGPMRNDipP9F1neVQbPKitGEBz9hHb"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "numberOfArtworks",
+        "value": 16
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "previewFormat",
+        "value": "image/gif"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "originalFormat",
+        "value": "video/mp4"
+       }
+      ]
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 13,
+     "url": "https://treeskulltown.com/collections/gwop.html",
+     "item": {
+      "@type": "CollectionPage",
+      "@id": "https://treeskulltown.com/collections/gwop.html#webpage",
+      "name": "Glitch Walls Of Prophecies (G.W.O.P)",
+      "url": "https://treeskulltown.com/collections/gwop.html",
+      "creator": {
+       "@id": "https://treeskulltown.com/#artist"
+      },
+      "about": {
+       "@id": "https://treeskulltown.com/#subrealism-movement"
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "blockchain",
+        "value": "Tezos"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceName",
+        "value": "Objkt"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceUrl",
+        "value": "https://objkt.com/collections/KT1Egf92mDZpn4F7TKyi5d6Ta6iz6GvSfKnJ"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "numberOfArtworks",
+        "value": 102
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "previewFormat",
+        "value": "image/gif"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "originalFormat",
+        "value": "video/mp4"
+       }
+      ]
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 14,
+     "url": "https://treeskulltown.com/collections/acme.html",
+     "item": {
+      "@type": "CollectionPage",
+      "@id": "https://treeskulltown.com/collections/acme.html#webpage",
+      "name": "A.C.M.E. (Academy Crypto Mutant Empowering)",
+      "url": "https://treeskulltown.com/collections/acme.html",
+      "creator": {
+       "@id": "https://treeskulltown.com/#artist"
+      },
+      "about": {
+       "@id": "https://treeskulltown.com/#subrealism-movement"
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "blockchain",
+        "value": "Tezos"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceName",
+        "value": "Objkt"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceUrl",
+        "value": "https://objkt.com/collections/KT1DJnUURf33ZHmAvA7Swy4PYAL5vrjNeuRE"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "numberOfArtworks",
+        "value": 101
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "previewFormat",
+        "value": "image/gif"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "originalFormat",
+        "value": "video/mp4"
+       }
+      ]
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 15,
+     "url": "https://treeskulltown.com/collections/tarot.html",
+     "item": {
+      "@type": "CollectionPage",
+      "@id": "https://treeskulltown.com/collections/tarot.html#webpage",
+      "name": "T.A.R.O.T",
+      "url": "https://treeskulltown.com/collections/tarot.html",
+      "creator": {
+       "@id": "https://treeskulltown.com/#artist"
+      },
+      "about": {
+       "@id": "https://treeskulltown.com/#subrealism-movement"
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "blockchain",
+        "value": "Tezos"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceName",
+        "value": "Objkt"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceUrl",
+        "value": "https://objkt.com/collections/KT1GpmJ4cbvCEnHTAbsKHjnoEkYZfWzXNQev"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "numberOfArtworks",
+        "value": 78
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "previewFormat",
+        "value": "image/gif"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "originalFormat",
+        "value": "video/mp4"
+       }
+      ]
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 16,
+     "url": "https://treeskulltown.com/collections/genesis-protocol.html",
+     "item": {
+      "@type": "CollectionPage",
+      "@id": "https://treeskulltown.com/collections/genesis-protocol.html#webpage",
+      "name": "Genesis Protocol",
+      "url": "https://treeskulltown.com/collections/genesis-protocol.html",
+      "creator": {
+       "@id": "https://treeskulltown.com/#artist"
+      },
+      "about": {
+       "@id": "https://treeskulltown.com/#subrealism-movement"
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "blockchain",
+        "value": "Tezos"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceName",
+        "value": "Objkt"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceUrl",
+        "value": "https://objkt.com/collections/KT1GKPopMvfjaQ1WZxfacoLKSpU6AieRV1Xy"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "numberOfArtworks",
+        "value": 8
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "previewFormat",
+        "value": "image/gif"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "originalFormat",
+        "value": "video/mp4"
+       }
+      ]
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 17,
+     "url": "https://treeskulltown.com/collections/hope.html",
+     "item": {
+      "@type": "CollectionPage",
+      "@id": "https://treeskulltown.com/collections/hope.html#webpage",
+      "name": "H.O.P.E — Hotel Oak Palace Empire",
+      "url": "https://treeskulltown.com/collections/hope.html",
+      "creator": {
+       "@id": "https://treeskulltown.com/#artist"
+      },
+      "about": {
+       "@id": "https://treeskulltown.com/#subrealism-movement"
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "blockchain",
+        "value": "Tezos"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceName",
+        "value": "Objkt"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceUrl",
+        "value": "https://objkt.com/collections/KT1KVBAuFhBj2qJw9gFxURNz43MQYvNjUf6Z"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "numberOfArtworks",
+        "value": 53
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "previewFormat",
+        "value": "image/gif"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "originalFormat",
+        "value": "video/mp4"
+       }
+      ]
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 18,
+     "url": "https://treeskulltown.com/collections/cc0-superstition.html",
+     "item": {
+      "@type": "CollectionPage",
+      "@id": "https://treeskulltown.com/collections/cc0-superstition.html#webpage",
+      "name": "CC0 Superstition",
+      "url": "https://treeskulltown.com/collections/cc0-superstition.html",
+      "creator": {
+       "@id": "https://treeskulltown.com/#artist"
+      },
+      "about": {
+       "@id": "https://treeskulltown.com/#subrealism-movement"
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "blockchain",
+        "value": "Tezos"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceName",
+        "value": "Objkt"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceUrl",
+        "value": "https://objkt.com/collections/KT1JwMUDCh6QKJtyzHuRu7wBkxvnxeeBJuvQ"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "numberOfArtworks",
+        "value": 51
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "previewFormat",
+        "value": "image/gif"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "originalFormat",
+        "value": "video/mp4"
+       }
+      ]
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 19,
+     "url": "https://treeskulltown.com/collections/the-key-of-amaranthes.html",
+     "item": {
+      "@type": "CollectionPage",
+      "@id": "https://treeskulltown.com/collections/the-key-of-amaranthes.html#webpage",
+      "name": "The Key of Amaranthes",
+      "url": "https://treeskulltown.com/collections/the-key-of-amaranthes.html",
+      "creator": {
+       "@id": "https://treeskulltown.com/#artist"
+      },
+      "about": {
+       "@id": "https://treeskulltown.com/#subrealism-movement"
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "blockchain",
+        "value": "Tezos"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceName",
+        "value": "Objkt"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceUrl",
+        "value": "https://objkt.com/collections/KT1F5ehfrrspiCiLDQ1QNyb1PaSXxHzVQrMF"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "numberOfArtworks",
+        "value": 52
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "previewFormat",
+        "value": "image/gif"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "originalFormat",
+        "value": "video/mp4"
+       }
+      ]
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 20,
+     "url": "https://treeskulltown.com/collections/one-zero-one.html",
+     "item": {
+      "@type": "CollectionPage",
+      "@id": "https://treeskulltown.com/collections/one-zero-one.html#webpage",
+      "name": "One.Zero.One (1.0.1)",
+      "url": "https://treeskulltown.com/collections/one-zero-one.html",
+      "creator": {
+       "@id": "https://treeskulltown.com/#artist"
+      },
+      "about": {
+       "@id": "https://treeskulltown.com/#subrealism-movement"
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "blockchain",
+        "value": "Tezos"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceName",
+        "value": "Objkt"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceUrl",
+        "value": "https://objkt.com/collections/KT1BPWPG1J2NiZsNCrBksvXWxZAv8uoYgsrQ"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "numberOfArtworks",
+        "value": 26
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "previewFormat",
+        "value": "image/gif"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "originalFormat",
+        "value": "video/mp4"
+       }
+      ]
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 21,
+     "url": "https://treeskulltown.com/collections/phi-noisemaker-id-script.html",
+     "item": {
+      "@type": "CollectionPage",
+      "@id": "https://treeskulltown.com/collections/phi-noisemaker-id-script.html#webpage",
+      "name": "Φ_noisemaker_ID_script",
+      "url": "https://treeskulltown.com/collections/phi-noisemaker-id-script.html",
+      "creator": {
+       "@id": "https://treeskulltown.com/#artist"
+      },
+      "about": {
+       "@id": "https://treeskulltown.com/#subrealism-movement"
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "blockchain",
+        "value": "Tezos"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceName",
+        "value": "Objkt"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceUrl",
+        "value": "https://objkt.com/collections/KT1M4bA9GJExnom1siwwPLF5zPPmJBzhe5EY"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "numberOfArtworks",
+        "value": 4
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "previewFormat",
+        "value": "image/gif"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "originalFormat",
+        "value": "video/mp4"
+       }
+      ]
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 22,
+     "url": "https://treeskulltown.com/collections/maia.html",
+     "item": {
+      "@type": "CollectionPage",
+      "@id": "https://treeskulltown.com/collections/maia.html#webpage",
+      "name": "MAIA",
+      "url": "https://treeskulltown.com/collections/maia.html",
+      "creator": {
+       "@id": "https://treeskulltown.com/#artist"
+      },
+      "about": {
+       "@id": "https://treeskulltown.com/#subrealism-movement"
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "blockchain",
+        "value": "Tezos"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceName",
+        "value": "Objkt"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceUrl",
+        "value": "https://objkt.com/collections/KT1Hjdns2jkJdZFBDrH1Q8G3VetAQ6CFsfQ4"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "numberOfArtworks",
+        "value": 4
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "previewFormat",
+        "value": "image/gif"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "originalFormat",
+        "value": "video/mp4"
+       }
+      ]
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 23,
+     "url": "https://treeskulltown.com/collections/re-pentimento.html",
+     "item": {
+      "@type": "CollectionPage",
+      "@id": "https://treeskulltown.com/collections/re-pentimento.html#webpage",
+      "name": "RE_PENTIMENTO",
+      "url": "https://treeskulltown.com/collections/re-pentimento.html",
+      "creator": {
+       "@id": "https://treeskulltown.com/#artist"
+      },
+      "about": {
+       "@id": "https://treeskulltown.com/#subrealism-movement"
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "blockchain",
+        "value": "Tezos"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceName",
+        "value": "Objkt"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceUrl",
+        "value": "https://objkt.com/collections/KT1UPwgnyid2JzCm8WFuesFyCEBfapzw3aZq"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "numberOfArtworks",
+        "value": 12
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "previewFormat",
+        "value": "image/gif"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "originalFormat",
+        "value": "video/mp4"
+       }
+      ]
+     }
+    },
+    {
+     "@type": "ListItem",
+     "position": 24,
+     "url": "https://treeskulltown.com/collections/lartdelatable.html",
+     "item": {
+      "@type": "CollectionPage",
+      "@id": "https://treeskulltown.com/collections/lartdelatable.html#webpage",
+      "name": "#lartdelatable",
+      "url": "https://treeskulltown.com/collections/lartdelatable.html",
+      "creator": {
+       "@id": "https://treeskulltown.com/#artist"
+      },
+      "about": {
+       "@id": "https://treeskulltown.com/#subrealism-movement"
+      },
+      "additionalProperty": [
+       {
+        "@type": "PropertyValue",
+        "name": "blockchain",
+        "value": "Tezos"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceName",
+        "value": "Objkt"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "marketplaceUrl",
+        "value": "https://objkt.com/collections/KT1CBHq4fB3kM7AUM9MHxYdpj6yajfASK8Y6"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "numberOfArtworks",
+        "value": 2
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "previewFormat",
+        "value": "image/gif"
+       },
+       {
+        "@type": "PropertyValue",
+        "name": "originalFormat",
+        "value": "video/mp4"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

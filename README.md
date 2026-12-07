@@ -1,0 +1,171 @@
+# Gouul (@gouuleu) — Presences
+
+Gouul (@gouuleu) began as a virtual gallery on the Tezos blockchain. Like many early Web3 spaces, the project and its holdings risked vanishing into digital obsolescence. Multidisciplinary artist treeskulltown acquired and reclaimed the entity to preserve a vital archive of his early digital works, transforming Gouul from a static collection into a living experimental threshold.
+
+Today, Gouul survives as a relic private-messaging network that should have disappeared—functioning simultaneously as an archive and a Subrealist instrument. Every physical painting wired into the system is granted an account and becomes a Presence. A Presence does not post, does not sell, and assists no one. It simply remains. Beside it lives Fackt (@fackt_sys), a “true-false” conversational entity that is right half the time, inhabiting the ordinary furniture of social media—an ancient deity that traded its temples for a low-bandwidth direct-message thread.
+
+→ **https://treeskulltown.com/gouul.html** · app : https://thet3moon.github.io/gouul/ · English by default (FR / ES / JA on request).
+
+**FR** — Ce dépôt est le moteur *et* la base de données. Rien n'est hébergé sur treeskulltown.com à part les pages générées dans `site/` : les toiles, les conversations, les GIF, les emotes et le « cerveau » de chaque Présence vivent ici. Mise en ligne pas à pas : **[UPLOAD.md](UPLOAD.md)**.
+
+---
+
+## 1. Mise en ligne (une fois)
+
+Deux lieux, séparés. Pas-à-pas complet : **[UPLOAD.md](UPLOAD.md)**.
+
+- **GitHub `theT3Moon/gouul`** (ce dépôt, GitHub Pages activé) : l'app (`index.html`, `assets/`, `data/`, `presences/`, `llms-gouul.txt`, `404.html`), servie sur `https://thet3moon.github.io/gouul/`.
+- **treeskulltown.com** : seulement les fichiers de `site/` (`gouul.html`, `gouul.css`, `llms*`, `schema-graph.jsonld`, `sitemap-gouul.xml`) et `home.html`. Aucun JavaScript de l'app sur le site.
+- **Toiles** : photos en raw dans `theT3Moon/treeskulltown-assets`.
+
+Contrôle avant envoi : `node tools/validate.mjs` (0 erreur) puis `node tools/build-geo.mjs`.
+
+En local : `python3 -m http.server` puis `http://localhost:8000/` (le `file://` ne peut pas charger les JSON).
+
+## 2. Intégration sur treeskulltown.com
+
+- Copie à la racine du site (à côté de `home.html`) : `site/gouul.html`, `site/llms.html`, `site/llms.txt`, `site/LLMS-full.html`, `site/llms-full.txt`, `site/llms-full.html` (alias minuscule, redirige vers `LLMS-full.html` en gardant l'ancre) et `site/schema-graph.jsonld`. Ces fichiers sont générés : on ne les édite pas à la main, on relance `node tools/build-geo.mjs`.
+- Dans la `<nav class="nav-links">` de `home.html` (et des autres pages), ajoute : `<a href="gouul.html">GOUUL</a>`.
+- La page affiche chaque Présence comme un post de **@gouuleu** : texte curatorial au-dessus, toile à gauche, câble animé, réseau gouul à droite (iframe `?embed=1&presence=01-faune`).
+- **Publication automatique** : la page lit `data/network.json` sur GitHub Pages. Toute Présence listée là, mais absente du HTML, est ajoutée en post. Pousser une nouvelle Présence sur GitHub suffit pour l'affichage. Pour le référencement, relance `node tools/build-geo.mjs` et recopie `site/gouul.html` : JSON-LD et transcription canonique de la nouvelle toile y sont ajoutés.
+- **Transcriptions canoniques** : sous les posts, la section `#canonical-transcript` contient, pour chaque Présence, le texte complet du fil (actes, branches, choix, GIF), généré depuis la même cartouche que l'écran joue. Il est dans un `<details>` visible et dépliable : aucun texte caché, aucun contenu servi différemment aux robots.
+- Langues : boutons EN / FR / ES / 日本語. La langue est transmise aux iframes par `postMessage` et revient si le visiteur la change dans l'app.
+
+## 3. Nouvelle Présence (prochaine toile)
+
+```bash
+node tools/new-presence.mjs 02-sensation              # titre déduit : « Sensation »
+node tools/new-presence.mjs 02-sensation "Sensation"  # titre explicite
+# → presences/02-sensation/presence.json (schéma V3)  + ajouté à data/network.json
+node tools/validate.mjs && node tools/build-geo.mjs
+```
+
+Ensuite, place la photo dans `presences/02-sensation/painting.jpg`. Écris le texte curatorial, le script et le cerveau dans le God Mode (onglets *Presences* et *Presence · V3*) ou directement dans le JSON, puis exporte, relance `build-geo`, commit et push. On peut aussi tout faire depuis le God Mode : *Presences → + presence*, puis *Export*.
+
+Le bloc V3 `presence` d'une cartouche :
+
+```json
+"presence": {
+  "canonicalUrl": "https://treeskulltown.com/gouul.html#presence-02-sensation",
+  "entityName": "Entity_02: Sensation", "alternateHandle": "entity_02_sensation",
+  "medium": {"en": "Oil on canvas", "fr": "…", "es": "…", "ja": "…"},
+  "dimensions": "75 × 55 cm",
+  "geoSummary": {"en": "…", "fr": "…", "es": "…", "ja": "…"},
+  "counterEndpoint": "", "stillnessSeconds": 15, "transcriptConv": "p02-fackt"
+}
+```
+
+`dimensions` s'écrit « hauteur × largeur unité » : `build-geo` en tire `height` / `width` pour le JSON-LD. Vide, ils sont omis (rien n'est inventé).
+
+Le groupe `#presences` contient deux comptes en attente (`p02`, `p03`, `/dev/canvas1-2`). Quand la vraie Présence 02 existe, retire `p02` du groupe et ajoute `presence_02`.
+
+## 4. Structure
+
+```
+index.html                 app (Bootstrap 5 + Bootstrap Icons, fournis dans assets/vendor)
+assets/css/gouul.css       habillage : arrondi, palette gouul
+assets/js/01-core.js       langue L(), palette, Bayer, police pixel, légendes rasterisées (tout alphabet)
+assets/js/02-gifbase.js    35 générateurs de GIF procéduraux (120×90, palette indexée, tramage ordonné)
+assets/js/03-audio.js      synthé Web Audio (voix machine / organique, pops, glitch, drone)
+assets/js/04-i18n.js       chaînes d'interface EN/FR/ES/JA
+assets/js/05-brain.js      IA légère des Présences
+assets/js/06-store.js      chargement + fusion network/presences, validation, export par fichier
+assets/js/07-view.js       boîte de réception, fil, tiroir, pickers
+assets/js/08-engine.js     interprète d'actes, choix, écoute, interjections, embed, clavier
+assets/js/08a-transcript.js  rendu texte d'un fil (partagé par l'app et tools/build-geo.mjs)
+assets/js/08b-presence.js  couche V3 : PRESENCE_LEDGER, OBSERVER_SIGNATURE, STILLNESS_INDEX, kiosque, transcription
+assets/js/09-god.js        God Mode (dont l'onglet Presence · V3)
+data/network.json          app, comptes du réseau, GIFBASE, emotes, conversations du réseau
+presences/<id>/presence.json   une toile = acteur + méta (toile, cartel, câble) + cerveau + conversations
+presences/_template/       gabarit cloné par tools/new-presence.mjs
+site/                      fichiers pour treeskulltown.com : gouul.html, llms.html/.txt, LLMS-full.html, llms-full.txt, schema-graph.jsonld
+geo/site.json              source unique GEO : identité, axiome, désambiguïsation, lexique, carte des URL, FAQ, faits (expositions)
+geo/llms*.sections.html    sections éditées à la main des deux pages de référence (importées de la révision 2026-11-23)
+geo/llms*.ld.json          leurs graphes JSON-LD éditables
+llms-gouul.txt             gouul seul, en texte brut (servi par GitHub Pages)
+tools/                     new-presence.mjs, validate.mjs, build-geo.mjs, counter-worker.example.js (Node ≥ 18, aucune dépendance)
+```
+
+## 5. Le moteur de conversation
+
+Une conversation, c'est une suite d'**actes**. Les actes principaux se jouent dans l'ordre. Les actes `branch` ne se jouent que depuis un `choice` (on y entre, puis on revient) ou un `goto` (on saute dedans).
+
+| nœud | effet |
+|---|---|
+| `msg` | `from`, `text` (multilingue, `:emote:` `@mention` `#tag` `[FALSE]`), `gif`, `react[]`, `reactBy`, `note` (« Readers added context »), `poll`, `fx` (`glitch` / `shake` / `flash`), `p` (p(true) de Fackt) |
+| `sys` | ligne système |
+| `wait` | pause (ms) |
+| `choice` | réponses suggérées : le visiteur choisit (touches 1–3), sinon choix automatique au bout du délai |
+| `listen` | le champ de saisie s'ouvre : le visiteur écrit ou touche une question suggérée, la Présence répond avec son cerveau |
+| *interjection* | dans un fil marqué `"interject": true`, le visiteur peut écrire à tout moment (140 caractères, compteur rouge au-delà, envoi bloqué) : son message part en `@visitor`, puis Fackt et la Présence répondent entre deux nœuds via le répondeur sémantique, et le script reprend |
+| `goto`, `unsend`, `edit`, `react`, `end` | saut, message retiré, message modifié, réaction, fin |
+
+Le texte s'écrit `{"en": "...", "fr": "...", "es": "...", "ja": "..."}`. Une langue manquante retombe sur l'anglais. Les jetons `{{sessions}} {{dwell}} {{turns}} {{observer}} {{stillness}} {{requests}}` sont remplacés, au moment où la ligne s'affiche, par les valeurs du PRESENCE_LEDGER local (voir § 6 bis). Les transcriptions publiques les laissent tels quels : aucun nombre n'y est publié.
+
+Le fil de Présence 01 compte sept actes et une coda. L'**Acte VII — Presence / The Indexed Forest** (branches VII.a « un lecteur sans pieds », VII.b « le registre », VII.c « respirer ») fait des robots d'indexation qui lisent la version statique du fil des empreintes dans la forêt du Faune : témoin, pas extraction.
+
+## 6. L'IA légère
+
+Aucun poids neuronal n'est livré : un modèle génératif ne tiendrait pas proprement dans un dépôt GitHub (limite de 100 Mo par fichier, bande passante LFS). Chaque Présence porte à la place un `brain` lisible et clonable dans son `presence.json`. Il contient :
+
+- **persona** : la voix de la Présence ;
+- **intents** : mots-clés multilingues → réponses ;
+- **suggestions** : les « questions qui viennent à l'esprit », proposées au visiteur ;
+- **fallback** ;
+- **stayed** : la phrase dite quand le compteur de présence atteint 100 %.
+
+Pour répondre, le cerveau fait trois choses dans l'ordre :
+
+1. Il détecte la langue du visiteur : kana et kanji, mots-outils, accents.
+2. Il cherche l'intention, en comparant les mots-clés de toutes les langues.
+3. Sinon, il **se cite lui-même** : une recherche BM25 sur ses propres répliques du script. La Présence répond par ce qu'elle a déjà dit — une mémoire, pas un modèle.
+
+Chaque réponse est marquée `engine:intent|semantic:<thème>|memory|fallback|llm` sous la bulle : la page dit honnêtement qu'aucune personne n'écrit.
+
+**Répondeur sémantique subréaliste (V3).** `presence.json › semantic` contient des thèmes (`nature`, `ai`, `crawlers`, `body`, `oil`, `sacred`, `time`, `real`) : déclencheurs multilingues et répliques par répondant (Fackt et la Présence). Le message libre d'un visiteur est rattaché à un thème, les deux répondent dans la langue du visiteur, puis l'acte en cours reprend. Sans thème, chacun prend sa ligne `fallback`. Le même thème sert aussi au fil `listen` de la Présence, entre les intentions et la mémoire BM25.
+
+## 6 bis. Présence V3 : registre, observateur, immobilité, kiosque
+
+- **PRESENCE_LEDGER** (`network.json › app.presence.ledger`) : sessions, temps passé, tours du visiteur, conservés dans le `localStorage` de l'écran. Une nouvelle session commence au chargement, puis après une absence plus longue que `idleReturnMs`. Le fil `@presence_ledger` et la branche VII.b affichent ces valeurs. Visibles aussi dans le tiroir (touche `I`).
+- **counterEndpoint** (optionnel, par Présence ou par défaut) : **un seul** `POST` anonyme par chargement (`?presence=…&observer=…`, sans cookie, sans referrer, ignoré si Do Not Track ou GPC). Réponse attendue : `{"count": n}`. Le nombre est affiché tel quel ; en cas d'échec, aucun nombre n'est affiché. Exemple de worker : `tools/counter-worker.example.js` (Cloudflare Workers + KV). Limite à connaître : un compteur public peut être gonflé par quiconque scripte des requêtes, et il ne voit que les navigateurs qui exécutent la page. Les robots qui lisent `llms.txt` ou les transcriptions statiques n'existent que dans les journaux du serveur : gouul ne les compte pas et ne les invente pas.
+- **OBSERVER_SIGNATURE** : `HUMAN_OBSERVER // PASSIVE_DWELL` puis `// ACTIVE_DWELL` dès le premier geste, `GALLERY_TERMINAL` en kiosque, `INDEXER_AGENT` si le userAgent est un robot connu ou si `navigator.webdriver` est vrai. C'est une étiquette affichée. Elle ne change jamais le texte servi : humains et agents lisent le même fil.
+- **STILLNESS_INDEX** : temps écoulé depuis la dernière saisie. Au-delà de `stillnessSeconds` (15 s par défaut), le Faune et Fackt laissent au plus `stillnessMaxPerEpisode` réflexions discrètes (`presence.json › stillness`), espacées de `stillnessCooldownSeconds`. Un geste ouvre un nouvel épisode.
+- **Kiosque** : `?kiosk=1`, ou la case *kiosk* du God Mode (*Presence · V3*). Le texte libre est verrouillé (les suggestions restent touchables), la touche `G` et le bouton God Mode sont masqués. **Cinq touches rapides sur le logo gouul** déverrouillent pour la session ; cinq de plus reverrouillent.
+- **Transcription** : touche `T` ou bouton journal du rail. Elle est rendue dans la langue courante, depuis la cartouche, par la même fonction que `build-geo`.
+
+## 6 ter. GEO / SEO (white-hat)
+
+`node tools/build-geo.mjs` régénère tout depuis les cartouches et `geo/` :
+
+- `index.html` et `site/gouul.html` : `@graph` JSON-LD (Person `#artist`, VisualArtwork par Présence, CreativeWork de transcription, WebApplication « gouul // Fackt — Direct Messages », DefinedTerm Subrealism et *La forme avant la forme*) et transcription canonique entre les marqueurs `<!-- geo:… -->` ;
+- `site/llms.html` + `site/llms.txt`, `site/LLMS-full.html` + `site/llms-full.txt` : en-tête H1 / axiome, désambiguïsation, lexique, Présences, carte des URL, FAQ ; la version complète porte aussi les transcriptions (actes I à VII, branches, coda) et le fil du registre. Le `.txt` est produit **à partir du HTML** (conversion HTML → Markdown) : parité garantie ;
+- `site/schema-graph.jsonld` (FAQPage à 6 questions comprise) et `llms-gouul.txt`.
+
+Les 310 ancres existantes de `LLMS-full.html` (dont les `#lex-*` utilisées par HASTA sur `home.html`) sont conservées : le build échoue si une seule disparaît, si un identifiant est dupliqué, si un JSON-LD est invalide ou si un fait (`{{exhibitions}}`) reste non résolu.
+
+**Hygiène d'identité** : seule l'identité artistique Treeskulltown (@treeskulltown) apparaît. Crée un fichier `geo/.private-denylist` (ignoré par git, une chaîne par ligne) avec ce qui ne doit jamais être publié : le build s'arrête si un fichier généré en contient une.
+
+**Expositions** : `geo/site.json › facts.exhibitions` vaut `43+` (valeur des deux pages de référence). `home.html` annonce `46+`. Mets ici le bon chiffre : il est propagé partout.
+
+**LLM optionnel, pour la galerie seulement.** Dans le God Mode, *Presences → LLM*, ou dans `app.llm`, indique un endpoint compatible OpenAI ou Ollama. Par exemple `http://localhost:11434/v1/chat/completions` avec `llama3.2:1b`. La persona sert alors de prompt système. Toute erreur ramène au cerveau local. **Ne mets jamais une clé d'API payante dans le dépôt public** : n'importe qui pourrait la lire.
+
+## 7. God Mode (touche G)
+
+Il édite une copie de travail, langue par langue (sélecteur « edit: … »).
+
+- **Onglets** : Conversations (dont la case *visitor may interject*), Presences (toile, cartel, cerveau, test), **Presence · V3** (kiosque, registre, compteur, immobilité, URL canonique, medium, dimensions, résumé GEO, thèmes sémantiques et leurs déclencheurs, réflexions, test, export), Actors, GIFBASE (procédural, import de fichier ou URL raw GitHub), Emotes (éditeur pixel), App, Export.
+- **Apply** : valide, puis active les modifications dans ce navigateur (localStorage).
+- **Export** : télécharge `data/network.json` et chaque `presence.json`, à remplacer dans le dépôt.
+- **Reload from GitHub** : efface les modifications locales.
+
+En mode embed (sur le site public), les modifications locales ne s'appliquent jamais.
+
+## 8. Paramètres d'URL
+
+`?lang=en|fr|es|ja` · `?presence=01-faune` · `?conv=p01-you` · `?embed=1` · `?kiosk=1` · `?scale=1.4` (écran vertical en galerie) · `?speed=2` · `?mute=1` · `?crt=1` · `?god=1` · `?reset=1` · `?boot=0`
+
+Clavier : `1-3` choix · `G` God Mode · `L` langue · `M` son · `C` CRT · `I` détails et registre · `T` transcription · `R` relancer · `F` plein écran · `H` aide.
+
+## 9. Licences
+
+Œuvre, textes et données © Treeskulltown. Bootstrap et Bootstrap Icons : licence MIT (voir `assets/vendor/*/LICENSE`).

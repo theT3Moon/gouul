@@ -1,0 +1,100 @@
+#!/usr/bin/env node
+/* Validate the repository data before pushing (V3 schema).
+   usage: node tools/validate.mjs        (exit code 1 on blocking errors)
+   Checks cartridges, actors, GIF generators, node references, multilingual completeness,
+   the V3 presence block (canonicalUrl, medium, dimensions, geoSummary, counterEndpoint,
+   stillnessSeconds, transcriptConv), the semantic responder, stillness reflections,
+   ledger tokens and app.presence. */
+import { readFileSync, existsSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const LANGS = ['en', 'fr', 'es', 'ja'];
+const TYPES = ['msg', 'sys', 'wait', 'choice', 'goto', 'unsend', 'edit', 'react', 'listen', 'end'];
+const GENS = (readFileSync(join(root, 'assets/js/02-gifbase.js'), 'utf8').match(/^\s{2}([a-z_]+): \{ name:/gm) || []).map(s => s.trim().split(':')[0]);
+const TOKENS = ['sessions', 'dwell', 'turns', 'observer', 'stillness', 'requests'];
+const URL_RE = /^https:\/\/[^\s"<>]+$/;
+const errors = [], warnings = [];
+const fatal = m => errors.push(m), warn = m => warnings.push(m);
+const isML = x => x && typeof x === 'object' && !Array.isArray(x) && LANGS.some(l => l in x);
+const mlCheck = (x, at) => { if (isML(x)) { const miss = LANGS.filter(l => x[l] == null || x[l] === '' || (Array.isArray(x[l]) && !x[l].length)); if (miss.length) warn(`${at}: missing ${miss.join(',')}`); } };
+
+const net = JSON.parse(readFileSync(join(root, 'data/network.json'), 'utf8'));
+const actors = { ...net.actors }, gifs = { ...net.gifs }, emotes = { ...net.emotes, check: 1, checkgold: 1, eye: 1 }, convs = [...net.conversations], presences = {};
+for (const id of net.presences || []) {
+  const f = join(root, 'presences', id, 'presence.json');
+  if (!existsSync(f)) { fatal(`presence ${id}: presences/${id}/presence.json missing`); continue; }
+  const p = JSON.parse(readFileSync(f, 'utf8'));
+  if (p.id !== id) fatal(`presence ${id}: file id is "${p.id}"`);
+  if (actors[p.actorId]) fatal(`presence ${id}: actor id ${p.actorId} already used`);
+  actors[p.actorId] = p.actor; Object.assign(gifs, p.gifs || {}); Object.assign(emotes, p.emotes || {});
+  convs.push(...(p.conversations || []).map(c => ({ ...c, _src: id }))); presences[id] = p;
+  mlCheck(p.meta.title, `${id}.meta.title`); mlCheck(p.meta.curatorial, `${id}.meta.curatorial`);
+  if (!p.meta.painting || !p.meta.painting.src) warn(`${id}: no painting.src`);
+  else if (!existsSync(join(root, 'presences', id, 'painting.jpg')) && p.meta.painting.src.includes(`/presences/${id}/painting.jpg`)) warn(`${id}: painting.jpg not in the folder yet`);
+  (p.brain.intents || []).forEach((it, i) => { mlCheck(it.k, `${id}.brain.intents[${i}].k`); mlCheck(it.a, `${id}.brain.intents[${i}].a`); });
+  /* ---- V3 presence block ---- */
+  if ((p.version || 2) < 3) warn(`${id}: version ${p.version || 2} cartridge (V3 adds presence / semantic / stillness)`);
+  const pv = p.presence;
+  if (!pv) fatal(`${id}: V3 "presence" block missing (canonicalUrl, medium, dimensions, geoSummary, counterEndpoint)`);
+  else {
+    if (!URL_RE.test(pv.canonicalUrl || '')) fatal(`${id}.presence.canonicalUrl: an https URL is required`);
+    else if (!/^https:\/\/treeskulltown\.com\//.test(pv.canonicalUrl)) warn(`${id}.presence.canonicalUrl is not on treeskulltown.com`);
+    if (!isML(pv.medium) && !(typeof pv.medium === 'string' && pv.medium)) fatal(`${id}.presence.medium: required`); else mlCheck(pv.medium, `${id}.presence.medium`);
+    if (typeof pv.dimensions !== 'string') fatal(`${id}.presence.dimensions: string expected ("" if unknown)`);
+    else if (pv.dimensions && !/\d+(?:[.,]\d+)?\s*[×x]\s*\d+(?:[.,]\d+)?\s*(cm|mm|in)\b/i.test(pv.dimensions)) warn(`${id}.presence.dimensions: write "H × W cm" so build-geo can emit height/width`);
+    else if (!pv.dimensions) warn(`${id}.presence.dimensions: empty (JSON-LD will omit height/width)`);
+    if (!isML(pv.geoSummary)) fatal(`${id}.presence.geoSummary: multilingual summary required`); else { mlCheck(pv.geoSummary, `${id}.presence.geoSummary`); if (String(pv.geoSummary.en || '').length > 600) warn(`${id}.presence.geoSummary.en: over 600 characters`); }
+    if (pv.counterEndpoint && !URL_RE.test(pv.counterEndpoint)) fatal(`${id}.presence.counterEndpoint: must be empty or an https URL`);
+    if (pv.stillnessSeconds != null && !(+pv.stillnessSeconds >= 5)) fatal(`${id}.presence.stillnessSeconds: number ≥ 5 expected`);
+    if (pv.transcriptConv && !(p.conversations || []).some(c => c.id === pv.transcriptConv)) fatal(`${id}.presence.transcriptConv: ${pv.transcriptConv} is not a conversation of this presence`);
+  }
+  const sem = p.semantic;
+  if (!sem) warn(`${id}: no semantic responder (visitor interjections will get no reply)`);
+  else {
+    (sem.respondents || []).forEach(r => { if (r !== p.actorId && !net.actors[r]) fatal(`${id}.semantic.respondents: unknown actor ${r}`); });
+    const tids = new Set();
+    (sem.themes || []).forEach((th, i) => {
+      const at = `${id}.semantic.themes[${i}] (${th.id})`;
+      if (!th.id || tids.has(th.id)) fatal(`${at}: missing or duplicate id`); tids.add(th.id);
+      if (!isML(th.k)) fatal(`${at}: keyword triggers must be multilingual lists`); else mlCheck(th.k, `${at}.k`);
+      for (const who in th.lines || {}) { if (!(sem.respondents || []).includes(who)) warn(`${at}: lines for ${who}, who is not a respondent`); mlCheck(th.lines[who], `${at}.lines.${who}`); }
+    });
+    (sem.respondents || []).forEach(r => { if (!(sem.fallback || {})[r]) warn(`${id}.semantic.fallback: no fallback for ${r}`); });
+  }
+  for (const who in p.stillness || {}) { if (who !== p.actorId && !net.actors[who]) fatal(`${id}.stillness: unknown actor ${who}`); mlCheck(p.stillness[who], `${id}.stillness.${who}`); }
+}
+/* ---- app.presence ---- */
+const ap = (net.app || {}).presence;
+if (!ap) warn('app.presence missing: defaults apply (ledger on, 140 chars, stillness 15 s)');
+else {
+  if (ap.visitorMaxChars != null && !(+ap.visitorMaxChars > 0)) fatal('app.presence.visitorMaxChars: positive number expected');
+  if (ap.stillnessSeconds != null && !(+ap.stillnessSeconds >= 5)) fatal('app.presence.stillnessSeconds: number ≥ 5 expected');
+  if (ap.ledger && ap.ledger.counterEndpoint && !URL_RE.test(ap.ledger.counterEndpoint)) fatal('app.presence.ledger.counterEndpoint: must be empty or an https URL');
+  if (ap.kiosk) warn('app.presence.kiosk is on: every screen starts locked (five taps on the logo unlock)');
+}
+if ((net.app || {}).llm && net.app.llm.key) warn('app.llm.key is set: never publish a paid API key in a public repository');
+for (const [k, g] of Object.entries(gifs)) if (!g.src && !GENS.includes(g.gen)) fatal(`gif ${k}: unknown generator ${g.gen}`);
+const ids = new Set();
+for (const c of convs) {
+  const at = `conversation ${c.id}`;
+  if (ids.has(c.id)) fatal(`${at}: duplicate id`); ids.add(c.id);
+  (c.members || []).forEach(m => { if (!actors[m]) fatal(`${at}: member ${m} unknown`); });
+  const acts = new Set((c.acts || []).map(a => a.id));
+  if (!(c.acts || []).some(a => !a.branch)) fatal(`${at}: no main act`);
+  for (const a of c.acts || []) (a.nodes || []).forEach((n, i) => {
+    const w = `${at} › ${a.id} #${i + 1}`;
+    if (!TYPES.includes(n.type)) return fatal(`${w}: type ${n.type}`);
+    if (['msg', 'unsend', 'edit'].includes(n.type) && !actors[n.from]) fatal(`${w}: actor ${n.from}`);
+    if (n.gif && !gifs[n.gif]) fatal(`${w}: gif ${n.gif}`);
+    if (n.text) { mlCheck(n.text, w); for (const t of JSON.stringify(n.text).matchAll(/\{\{(\w+)\}\}/g)) if (!TOKENS.includes(t[1])) fatal(`${w}: unknown ledger token {{${t[1]}}}`); }
+    (n.react || []).forEach(r => { if (!emotes[r]) warn(`${w}: emote ${r}`); });
+    if (n.type === 'choice') (n.options || []).forEach(o => { if (!acts.has(o.act || o.goto)) fatal(`${w}: target ${o.act || o.goto}`); });
+    if (n.type === 'goto' && !acts.has(n.act)) fatal(`${w}: goto ${n.act}`);
+  });
+}
+warnings.slice(0, 60).forEach(m => console.log('△ ' + m)); if (warnings.length > 60) console.log(`△ … ${warnings.length - 60} more`);
+errors.forEach(m => console.log('✕ ' + m));
+console.log(`${Object.keys(presences).length} presences · ${Object.keys(actors).length} actors · ${convs.length} conversations · ${Object.keys(gifs).length} GIFs · ${Object.keys(net.emotes || {}).length} emotes · ${errors.length} error(s) · ${warnings.length} warning(s)`);
+process.exit(errors.length ? 1 : 0);

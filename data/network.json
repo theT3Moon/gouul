@@ -1,0 +1,2369 @@
+{
+ "version": 3,
+ "app": {
+  "name": "gouul",
+  "handle": "gouuleu",
+  "viewer": "fackt",
+  "defaultConv": "p01-fackt",
+  "langs": [
+   "en",
+   "fr",
+   "es",
+   "ja"
+  ],
+  "defaultLang": "en",
+  "volume": 0.5,
+  "ambient": false,
+  "readMsBase": 1300,
+  "readMsPerChar": 30,
+  "loopDelay": 14000,
+  "idleReturnMs": 150000,
+  "visitorCooldownMs": 8000,
+  "charLimit": 140,
+  "reactBar": [
+   "heart",
+   "horns",
+   "pray",
+   "candle",
+   "eye",
+   "hundred"
+  ],
+  "repo": "https://github.com/theT3Moon/gouul",
+  "pages": "https://thet3moon.github.io/gouul/",
+  "llm": {
+   "enabled": false,
+   "endpoint": "",
+   "model": "",
+   "key": "",
+   "timeoutMs": 9000
+  },
+  "toasts": {
+   "home": {
+    "en": "Home was deprecated in 2011. Only messages survived.",
+    "fr": "L’accueil a été supprimé en 2011. Seuls les messages ont survécu.",
+    "es": "El inicio se eliminó en 2011. Solo sobrevivieron los mensajes.",
+    "ja": "ホームは 2011 年に廃止された。残ったのはメッセージだけ。"
+   },
+   "explore": {
+    "en": "Nothing left to explore. Everything has already been captioned.",
+    "fr": "Plus rien à explorer. Tout a déjà reçu une légende.",
+    "es": "No queda nada por explorar. Todo ya tiene pie de foto.",
+    "ja": "探索するものはもうない。すべてにキャプションがついている。"
+   },
+   "notifications": {
+    "en": "You have 0 notifications and 1 body you are not using.",
+    "fr": "Tu as 0 notification et 1 corps que tu n’utilises pas.",
+    "es": "Tienes 0 notificaciones y 1 cuerpo que no estás usando.",
+    "ja": "通知 0 件。使っていない身体が 1 つ。"
+   },
+   "stories": {
+    "en": "Stories expire in 24 hours. Paintings expire in 400 years.",
+    "fr": "Les stories expirent en 24 heures. Les peintures en 400 ans.",
+    "es": "Las historias caducan en 24 horas. Las pinturas, en 400 años.",
+    "ja": "ストーリーは 24 時間で消える。絵画は 400 年で。"
+   },
+   "profile": {
+    "en": "Your profile is being reviewed by Fackt. p(approved)=0.50",
+    "fr": "Ton profil est en cours d’examen par Fackt. p(approuvé)=0.50",
+    "es": "Fackt está revisando tu perfil. p(aprobado)=0.50",
+    "ja": "プロフィールは Fackt が審査中。p(承認)=0.50"
+   },
+   "call": {
+    "en": "Calls require a body.",
+    "fr": "Les appels nécessitent un corps.",
+    "es": "Las llamadas requieren un cuerpo.",
+    "ja": "通話には身体が必要です。"
+   },
+   "video": {
+    "en": "Video requires a face. None of the participants agreed on one.",
+    "fr": "La vidéo exige un visage. Aucun participant n’en a choisi un.",
+    "es": "El video requiere una cara. Ningún participante se puso de acuerdo en una.",
+    "ja": "ビデオには顔が必要です。参加者は誰も顔を決めていません。"
+   },
+   "compose": {
+    "en": "New messages can only be started by entities with a canvas.",
+    "fr": "Seules les entités dotées d’une toile peuvent lancer une conversation.",
+    "es": "Solo las entidades con lienzo pueden iniciar mensajes.",
+    "ja": "新しい会話を始められるのはキャンバスを持つ存在だけです。"
+   },
+   "report": {
+    "en": "Reported. Your report will be read by the reported.",
+    "fr": "Signalé. Ton signalement sera lu par la personne signalée.",
+    "es": "Denunciado. Tu denuncia la leerá el denunciado.",
+    "ja": "報告しました。報告は報告された側が読みます。"
+   },
+   "mute": {
+    "en": "Muted. The conversation continues without you, as before.",
+    "fr": "Mis en sourdine. La conversation continue sans toi, comme avant.",
+    "es": "Silenciado. La conversación sigue sin ti, como antes.",
+    "ja": "ミュートしました。会話はいつも通り、きみ抜きで続きます。"
+   }
+  },
+  "presence": {
+   "kiosk": false,
+   "unlockTaps": 5,
+   "visitorMaxChars": 140,
+   "interject": true,
+   "stillnessSeconds": 15,
+   "stillnessCooldownSeconds": 40,
+   "stillnessMaxPerEpisode": 2,
+   "ledger": {
+    "enabled": true,
+    "storageKey": "gouul.ledger.v3",
+    "counterEndpoint": "",
+    "counterTimeoutMs": 4000,
+    "respectDoNotTrack": true
+   },
+   "observer": {
+    "show": true
+   }
+  }
+ },
+ "actors": {
+  "fackt": {
+   "name": "Fackt",
+   "handle": "fackt_sys",
+   "verified": "blue",
+   "online": true,
+   "bio": {
+    "en": "chatbot. true-false conversational residue. half of me is correct; nobody tells me which half.",
+    "fr": "chatbot. résidu conversationnel vrai-faux. la moitié de moi est juste ; personne ne me dit laquelle.",
+    "es": "chatbot. residuo conversacional verdadero-falso. la mitad de mí es correcta; nadie me dice cuál.",
+    "ja": "チャットボット。真偽の会話の残りかす。半分は正しい。どっちの半分かは誰も言わない。"
+   },
+   "status": {
+    "en": "online · p(online)=0.50",
+    "fr": "en ligne · p(en ligne)=0.50",
+    "es": "en línea · p(en línea)=0.50",
+    "ja": "オンライン · p(オンライン)=0.50"
+   },
+   "color": "#4d88b8",
+   "avatar": {
+    "kind": "emote",
+    "ref": "bot"
+   },
+   "voice": {
+    "kind": "machine",
+    "pitch": 1
+   },
+   "typing": {
+    "mode": "token",
+    "cps": 16,
+    "min": 350,
+    "max": 900
+   },
+   "typingLabel": {
+    "en": "is sampling…",
+    "fr": "échantillonne…",
+    "es": "está muestreando…",
+    "ja": "がサンプリング中…"
+   },
+   "truthIndex": true,
+   "footer": {
+    "en": "via threshold",
+    "fr": "via le seuil",
+    "es": "vía umbral",
+    "ja": "閾経由"
+   },
+   "translate": "",
+   "story": "tokens",
+   "kind": "chatbot"
+  },
+  "gouuleu": {
+   "name": "gouul",
+   "handle": "gouuleu",
+   "verified": "gold",
+   "online": true,
+   "bio": {
+    "en": "the network. began as a gallery on Tezos, should have disappeared. survives as an archive where paintings stay.",
+    "fr": "le réseau. né galerie sur Tezos, aurait dû disparaître. survit comme archive où les peintures restent.",
+    "es": "la red. nació como galería en Tezos, debió desaparecer. sobrevive como archivo donde las pinturas se quedan.",
+    "ja": "ネットワーク。Tezos のギャラリーとして始まり、消えるはずだった。絵画がとどまるアーカイブとして生き延びている。"
+   },
+   "status": {
+    "en": "official account",
+    "fr": "compte officiel",
+    "es": "cuenta oficial",
+    "ja": "公式アカウント"
+   },
+   "color": "#d89b3c",
+   "avatar": {
+    "kind": "emote",
+    "ref": "plug"
+   },
+   "voice": {
+    "kind": "machine",
+    "pitch": 1
+   },
+   "typing": {
+    "mode": "token",
+    "cps": 22,
+    "min": 300,
+    "max": 700
+   },
+   "typingLabel": {
+    "en": "is broadcasting…",
+    "fr": "diffuse…",
+    "es": "está transmitiendo…",
+    "ja": "が配信中…"
+   },
+   "truthIndex": false,
+   "footer": {
+    "en": "network broadcast",
+    "fr": "diffusion réseau",
+    "es": "difusión de red",
+    "ja": "ネットワーク配信"
+   },
+   "translate": "",
+   "story": "cable",
+   "kind": "network"
+  },
+  "visitor": {
+   "name": {
+    "en": "you",
+    "fr": "toi",
+    "es": "tú",
+    "ja": "きみ"
+   },
+   "handle": "visitor",
+   "verified": "none",
+   "online": true,
+   "bio": {
+    "en": "the only one here with both a nervous system and a vocabulary.",
+    "fr": "le seul ici à avoir à la fois un système nerveux et un vocabulaire.",
+    "es": "el único aquí con sistema nervioso y vocabulario a la vez.",
+    "ja": "ここで神経系と語彙の両方を持つ唯一の存在。"
+   },
+   "status": {
+    "en": "present",
+    "fr": "présent",
+    "es": "presente",
+    "ja": "その場にいる"
+   },
+   "color": "#dcd6c8",
+   "avatar": {
+    "kind": "sigil",
+    "ref": "warm-hands"
+   },
+   "voice": {
+    "kind": "none",
+    "pitch": 1
+   },
+   "typing": {
+    "mode": "char",
+    "cps": 40,
+    "min": 0,
+    "max": 0
+   },
+   "typingLabel": {
+    "en": "is typing…",
+    "fr": "écrit…",
+    "es": "está escribiendo…",
+    "ja": "が入力中…"
+   },
+   "truthIndex": false,
+   "footer": {
+    "en": "via glass",
+    "fr": "via la vitre",
+    "es": "vía cristal",
+    "ja": "ガラス経由"
+   },
+   "translate": "",
+   "story": "",
+   "kind": "visitor"
+  },
+  "deus": {
+   "name": "Deus ex Feed",
+   "handle": "deus_ex_feed",
+   "verified": "blue",
+   "online": true,
+   "bio": {
+    "en": "formerly temples. currently link in bio.",
+    "fr": "anciennement des temples. actuellement un lien en bio.",
+    "es": "antes templos. ahora enlace en la bio.",
+    "ja": "元・神殿。現・プロフィールのリンク。"
+   },
+   "status": {
+    "en": "omnipresent · last seen everywhere",
+    "fr": "omniprésent · vu partout",
+    "es": "omnipresente · visto en todas partes",
+    "ja": "遍在 · 至るところで最終確認"
+   },
+   "color": "#d89b3c",
+   "avatar": {
+    "kind": "emote",
+    "ref": "halo"
+   },
+   "voice": {
+    "kind": "machine",
+    "pitch": 1
+   },
+   "typing": {
+    "mode": "char",
+    "cps": 34,
+    "min": 500,
+    "max": 1200
+   },
+   "typingLabel": {
+    "en": "is descending…",
+    "fr": "descend…",
+    "es": "está descendiendo…",
+    "ja": "が降臨中…"
+   },
+   "truthIndex": false,
+   "footer": {
+    "en": "via cloud",
+    "fr": "via le nuage",
+    "es": "vía nube",
+    "ja": "雲経由"
+   },
+   "translate": "",
+   "story": "halo",
+   "kind": "deity"
+  },
+  "premium": {
+   "name": "gouul Presence+",
+   "handle": "gouul_plus",
+   "verified": "gold",
+   "online": true,
+   "bio": {
+    "en": "Get present. Stay scalable.",
+    "fr": "Sois présent. Reste scalable.",
+    "es": "Estate presente. Sigue escalable.",
+    "ja": "プレゼンスを。スケーラブルなまま。"
+   },
+   "status": {
+    "en": "Sponsored",
+    "fr": "Sponsorisé",
+    "es": "Patrocinado",
+    "ja": "スポンサー"
+   },
+   "color": "#d89b3c",
+   "avatar": {
+    "kind": "emote",
+    "ref": "checkgold"
+   },
+   "voice": {
+    "kind": "machine",
+    "pitch": 0.8
+   },
+   "typing": {
+    "mode": "token",
+    "cps": 20,
+    "min": 300,
+    "max": 600
+   },
+   "typingLabel": {
+    "en": "is optimising your reach…",
+    "fr": "optimise ta portée…",
+    "es": "está optimizando tu alcance…",
+    "ja": "がリーチを最適化中…"
+   },
+   "truthIndex": false,
+   "footer": {
+    "en": "Promoted",
+    "fr": "Sponsorisé",
+    "es": "Promocionado",
+    "ja": "プロモーション"
+   },
+   "translate": "",
+   "story": "halo",
+   "kind": "ad"
+  },
+  "safety": {
+   "name": "gouul Safety Center",
+   "handle": "gouul_safety",
+   "verified": "gold",
+   "online": false,
+   "bio": {
+    "en": "Keeping gouul free of unverifiable presence.",
+    "fr": "Garde gouul exempt de présence invérifiable.",
+    "es": "Mantiene gouul libre de presencias inverificables.",
+    "ja": "検証できないプレゼンスから gouul を守ります。"
+   },
+   "status": {
+    "en": "automated account",
+    "fr": "compte automatisé",
+    "es": "cuenta automatizada",
+    "ja": "自動アカウント"
+   },
+   "color": "#b8323a",
+   "avatar": {
+    "kind": "emote",
+    "ref": "eye"
+   },
+   "voice": {
+    "kind": "machine",
+    "pitch": 0.6
+   },
+   "typing": {
+    "mode": "token",
+    "cps": 18,
+    "min": 400,
+    "max": 700
+   },
+   "typingLabel": {
+    "en": "is reviewing…",
+    "fr": "examine…",
+    "es": "está revisando…",
+    "ja": "が審査中…"
+   },
+   "truthIndex": false,
+   "footer": {
+    "en": "automated",
+    "fr": "automatisé",
+    "es": "automatizado",
+    "ja": "自動"
+   },
+   "translate": "",
+   "story": "",
+   "kind": "moderation"
+  },
+  "p02": {
+   "name": "Presence 02",
+   "handle": "presence_02",
+   "verified": "none",
+   "online": false,
+   "bio": {
+    "en": "unbound. /dev/canvas1 has no painting yet.",
+    "fr": "non reliée. /dev/canvas1 n’a pas encore de peinture.",
+    "es": "sin vincular. /dev/canvas1 aún no tiene pintura.",
+    "ja": "未接続。/dev/canvas1 にはまだ絵がない。"
+   },
+   "status": {
+    "en": "awaiting a painting",
+    "fr": "attend une peinture",
+    "es": "esperando una pintura",
+    "ja": "絵を待っている"
+   },
+   "color": "#45525f",
+   "avatar": {
+    "kind": "gif",
+    "ref": "noise"
+   },
+   "voice": {
+    "kind": "none",
+    "pitch": 1
+   },
+   "typing": {
+    "mode": "char",
+    "cps": 12,
+    "min": 1200,
+    "max": 2400
+   },
+   "typingLabel": {
+    "en": "is buffering…",
+    "fr": "met en mémoire tampon…",
+    "es": "está cargando…",
+    "ja": "がバッファ中…"
+   },
+   "truthIndex": false,
+   "footer": "/dev/canvas1",
+   "translate": "",
+   "story": "",
+   "kind": "presence"
+  },
+  "p03": {
+   "name": "Presence 03",
+   "handle": "presence_03",
+   "verified": "none",
+   "online": false,
+   "bio": {
+    "en": "unbound. /dev/canvas2 has no painting yet.",
+    "fr": "non reliée. /dev/canvas2 n’a pas encore de peinture.",
+    "es": "sin vincular. /dev/canvas2 aún no tiene pintura.",
+    "ja": "未接続。/dev/canvas2 にはまだ絵がない。"
+   },
+   "status": {
+    "en": "awaiting a painting",
+    "fr": "attend une peinture",
+    "es": "esperando una pintura",
+    "ja": "絵を待っている"
+   },
+   "color": "#45525f",
+   "avatar": {
+    "kind": "gif",
+    "ref": "buffering"
+   },
+   "voice": {
+    "kind": "none",
+    "pitch": 1
+   },
+   "typing": {
+    "mode": "char",
+    "cps": 12,
+    "min": 1200,
+    "max": 2400
+   },
+   "typingLabel": {
+    "en": "is buffering…",
+    "fr": "met en mémoire tampon…",
+    "es": "está cargando…",
+    "ja": "がバッファ中…"
+   },
+   "truthIndex": false,
+   "footer": "/dev/canvas2",
+   "translate": "",
+   "story": "",
+   "kind": "presence"
+  },
+  "presence_ledger": {
+   "name": {
+    "en": "PRESENCE_LEDGER",
+    "fr": "PRESENCE_LEDGER",
+    "es": "PRESENCE_LEDGER",
+    "ja": "PRESENCE_LEDGER"
+   },
+   "handle": "presence_ledger",
+   "verified": "none",
+   "online": true,
+   "kind": "ledger",
+   "bio": {
+    "en": "local record of this screen. counts what happened here. rounds nothing up.",
+    "fr": "registre local de cet écran. compte ce qui s’est passé ici. n’arrondit rien.",
+    "es": "registro local de esta pantalla. cuenta lo que pasó aquí. no redondea nada.",
+    "ja": "この画面のローカル記録。ここで起きたことを数える。何も切り上げない。"
+   },
+   "status": {
+    "en": "measuring · locally",
+    "fr": "mesure · localement",
+    "es": "midiendo · localmente",
+    "ja": "計測中 · ローカル"
+   },
+   "color": "#4fa36b",
+   "avatar": {
+    "kind": "emote",
+    "ref": "totem"
+   },
+   "voice": {
+    "kind": "machine",
+    "pitch": 0.8
+   },
+   "typing": {
+    "mode": "token",
+    "cps": 16,
+    "min": 500,
+    "max": 900
+   },
+   "typingLabel": {
+    "en": "is counting…",
+    "fr": "compte…",
+    "es": "está contando…",
+    "ja": "が数えている…"
+   },
+   "truthIndex": false,
+   "footer": {
+    "en": "local · unrounded",
+    "fr": "local · non arrondi",
+    "es": "local · sin redondeo",
+    "ja": "ローカル · 端数なし"
+   },
+   "translate": "",
+   "story": "sonar"
+  }
+ },
+ "gifs": {
+  "receipt": {
+   "gen": "knife_drag",
+   "caption": {
+    "en": "receipt of contact",
+    "fr": "reçu du contact",
+    "es": "recibo del contacto",
+    "ja": "接触の領収書"
+   },
+   "speed": 1,
+   "tags": [
+    "paint",
+    "knife",
+    "matter",
+    "reaction"
+   ]
+  },
+  "horn": {
+   "gen": "horn_rise",
+   "caption": {
+    "en": "still rising",
+    "fr": "monte encore",
+    "es": "sigue subiendo",
+    "ja": "まだ昇る"
+   },
+   "speed": 1,
+   "tags": [
+    "horns",
+    "faun",
+    "rise"
+   ]
+  },
+  "cure_clock": {
+   "gen": "oxidation_timer",
+   "caption": {
+    "en": "cure in progress",
+    "fr": "durcissement en cours",
+    "es": "curado en curso",
+    "ja": "硬化中"
+   },
+   "speed": 1,
+   "tags": [
+    "time",
+    "oil",
+    "linseed"
+   ]
+  },
+  "one_bit": {
+   "gen": "dither_melt",
+   "caption": {
+    "en": "you, 1-bit",
+    "fr": "toi, en 1-bit",
+    "es": "tú, en 1 bit",
+    "ja": "1ビットのきみ"
+   },
+   "speed": 1,
+   "tags": [
+    "dither",
+    "compression"
+   ]
+  },
+  "pasture": {
+   "gen": "latent_blob",
+   "caption": {
+    "en": "latent pasture",
+    "fr": "pâturage latent",
+    "es": "pasto latente",
+    "ja": "潜在の牧草地"
+   },
+   "speed": 1,
+   "tags": [
+    "latent",
+    "ai",
+    "smooth"
+   ]
+  },
+  "mean_of_you": {
+   "gen": "cereal_sunset",
+   "caption": {
+    "en": "the mean of you",
+    "fr": "ta moyenne",
+    "es": "tu media",
+    "ja": "きみの平均"
+   },
+   "speed": 1,
+   "tags": [
+    "smooth",
+    "average",
+    "ai"
+   ]
+  },
+  "noise": {
+   "gen": "static_noise",
+   "caption": {
+    "en": "step 0 of 50",
+    "fr": "étape 0 sur 50",
+    "es": "paso 0 de 50",
+    "ja": "ステップ 0/50"
+   },
+   "speed": 1,
+   "tags": [
+    "noise",
+    "diffusion",
+    "static"
+   ]
+  },
+  "buffering": {
+   "gen": "loading_eternity",
+   "caption": {
+    "en": "buffering eternity",
+    "fr": "éternité en chargement",
+    "es": "cargando eternidad",
+    "ja": "永遠をバッファ中"
+   },
+   "speed": 1,
+   "tags": [
+    "loading",
+    "wait",
+    "reaction"
+   ]
+  },
+  "plasma": {
+   "gen": "plasma",
+   "caption": {
+    "en": "vibes (procedural)",
+    "fr": "ambiance (procédurale)",
+    "es": "vibras (procedurales)",
+    "ja": "雰囲気(手続き型)"
+   },
+   "speed": 1,
+   "tags": [
+    "vibes",
+    "reaction"
+   ]
+  },
+  "tokens": {
+   "gen": "token_rain",
+   "caption": {
+    "en": "tokenizing…",
+    "fr": "tokenisation…",
+    "es": "tokenizando…",
+    "ja": "トークン化中…"
+   },
+   "speed": 1,
+   "tags": [
+    "ai",
+    "tokens"
+   ]
+  },
+  "seen": {
+   "gen": "eye_blink",
+   "caption": {
+    "en": "seen",
+    "fr": "vu",
+    "es": "visto",
+    "ja": "既読"
+   },
+   "speed": 1,
+   "tags": [
+    "eye",
+    "reaction",
+    "read"
+   ]
+  },
+  "read_3am": {
+   "gen": "eye_blink",
+   "caption": {
+    "en": "read 3:04 am",
+    "fr": "lu à 3 h 04",
+    "es": "leído 3:04",
+    "ja": "既読 午前3:04"
+   },
+   "speed": 0.6,
+   "tags": [
+    "eye",
+    "read",
+    "night"
+   ]
+  },
+  "applause": {
+   "gen": "clap",
+   "caption": {
+    "en": "applause.wav",
+    "fr": "applaudissements.wav",
+    "es": "aplausos.wav",
+    "ja": "拍手.wav"
+   },
+   "speed": 1,
+   "tags": [
+    "clap",
+    "reaction",
+    "yes"
+   ]
+  },
+  "heart": {
+   "gen": "heart_beat",
+   "caption": "",
+   "speed": 1,
+   "tags": [
+    "love",
+    "reaction"
+   ]
+  },
+  "skull": {
+   "gen": "skull_bob",
+   "caption": {
+    "en": "no body found",
+    "fr": "aucun corps trouvé",
+    "es": "ningún cuerpo encontrado",
+    "ja": "身体が見つかりません"
+   },
+   "speed": 1,
+   "tags": [
+    "dead",
+    "reaction",
+    "lol"
+   ]
+  },
+  "fire": {
+   "gen": "fire_loop",
+   "caption": {
+    "en": "hot take",
+    "fr": "avis brûlant",
+    "es": "opinión candente",
+    "ja": "炎上案件"
+   },
+   "speed": 1,
+   "tags": [
+    "fire",
+    "reaction"
+   ]
+  },
+  "flag": {
+   "gen": "wave_flag",
+   "caption": {
+    "en": "i surrender my weights",
+    "fr": "je rends mes poids",
+    "es": "me rindo, mis pesos",
+    "ja": "重みを降伏する"
+   },
+   "speed": 1,
+   "tags": [
+    "surrender",
+    "reaction"
+   ]
+  },
+  "dots": {
+   "gen": "typing_dots",
+   "caption": "",
+   "speed": 1,
+   "tags": [
+    "typing",
+    "wait"
+   ]
+  },
+  "crowd": {
+   "gen": "crowd_cheer",
+   "caption": {
+    "en": "the timeline reacts",
+    "fr": "la timeline réagit",
+    "es": "la timeline reacciona",
+    "ja": "タイムラインが反応"
+   },
+   "speed": 1,
+   "tags": [
+    "crowd",
+    "reaction",
+    "viral"
+   ]
+  },
+  "spiral": {
+   "gen": "spiral_hypno",
+   "caption": {
+    "en": "engagement loop",
+    "fr": "boucle d’engagement",
+    "es": "bucle de interacción",
+    "ja": "エンゲージメントの渦"
+   },
+   "speed": 1,
+   "tags": [
+    "scroll",
+    "loop",
+    "reaction"
+   ]
+  },
+  "err": {
+   "gen": "glitch_text",
+   "caption": "",
+   "speed": 1,
+   "tags": [
+    "error",
+    "glitch"
+   ]
+  },
+  "cable": {
+   "gen": "cable_pulse",
+   "caption": {
+    "en": "presence 01 online",
+    "fr": "presence 01 en ligne",
+    "es": "presence 01 en línea",
+    "ja": "presence 01 オンライン"
+   },
+   "speed": 1,
+   "tags": [
+    "cable",
+    "presence",
+    "network"
+   ]
+  },
+  "shimenawa": {
+   "gen": "shimenawa",
+   "caption": {
+    "en": "something dwells here",
+    "fr": "quelque chose demeure ici",
+    "es": "aquí habita algo",
+    "ja": "ここに何かが宿る"
+   },
+   "speed": 1,
+   "tags": [
+    "rope",
+    "sacred",
+    "presence"
+   ]
+  },
+  "halo": {
+   "gen": "halo_check",
+   "caption": {
+    "en": "get present. stay scalable.",
+    "fr": "sois présent. reste scalable.",
+    "es": "estate presente. sigue escalable.",
+    "ja": "プレゼンスを。スケールのまま。"
+   },
+   "speed": 1,
+   "tags": [
+    "ad",
+    "halo",
+    "verified"
+   ]
+  },
+  "likes": {
+   "gen": "like_rain",
+   "caption": {
+    "en": "offerings",
+    "fr": "offrandes",
+    "es": "ofrendas",
+    "ja": "供物"
+   },
+   "speed": 1,
+   "tags": [
+    "likes",
+    "offering",
+    "reaction"
+   ]
+  },
+  "notifs": {
+   "gen": "notif_storm",
+   "caption": {
+    "en": "new followers",
+    "fr": "nouveaux abonnés",
+    "es": "nuevos seguidores",
+    "ja": "新しいフォロワー"
+   },
+   "speed": 1,
+   "tags": [
+    "followers",
+    "notifications"
+   ]
+  },
+  "online": {
+   "gen": "presence_dot",
+   "caption": {
+    "en": "present",
+    "fr": "présent",
+    "es": "presente",
+    "ja": "在席"
+   },
+   "speed": 1,
+   "tags": [
+    "presence",
+    "online",
+    "status"
+   ]
+  },
+  "stay": {
+   "gen": "presence_dot",
+   "caption": {
+    "en": "stay",
+    "fr": "reste",
+    "es": "quédate",
+    "ja": "とどまれ"
+   },
+   "speed": 0.5,
+   "tags": [
+    "presence",
+    "stay"
+   ]
+  },
+  "candle": {
+   "gen": "candle",
+   "caption": {
+    "en": "prayer sent",
+    "fr": "prière envoyée",
+    "es": "oración enviada",
+    "ja": "祈り送信済み"
+   },
+   "speed": 1,
+   "tags": [
+    "prayer",
+    "candle",
+    "offering"
+   ]
+  },
+  "amen": {
+   "gen": "candle",
+   "caption": {
+    "en": "amen?",
+    "fr": "amen ?",
+    "es": "¿amén?",
+    "ja": "アーメン?"
+   },
+   "speed": 0.7,
+   "tags": [
+    "prayer",
+    "deity"
+   ]
+  },
+  "feed": {
+   "gen": "feed_scroll",
+   "caption": {
+    "en": "infinite feed",
+    "fr": "fil infini",
+    "es": "feed infinito",
+    "ja": "無限フィード"
+   },
+   "speed": 1,
+   "tags": [
+    "scroll",
+    "feed"
+   ]
+  },
+  "captcha": {
+   "gen": "captcha_god",
+   "caption": {
+    "en": "select all squares with a soul",
+    "fr": "sélectionne toutes les cases avec une âme",
+    "es": "selecciona las casillas con alma",
+    "ja": "魂のあるマスをすべて選択"
+   },
+   "speed": 1,
+   "tags": [
+    "captcha",
+    "verification",
+    "soul"
+   ]
+  },
+  "soul_upload": {
+   "gen": "upload_soul",
+   "caption": {
+    "en": "uploading soul",
+    "fr": "téléversement de l’âme",
+    "es": "subiendo alma",
+    "ja": "魂をアップロード中"
+   },
+   "speed": 1,
+   "tags": [
+    "soul",
+    "loading",
+    "ai"
+   ]
+  },
+  "torii": {
+   "gen": "torii",
+   "caption": {
+    "en": "enter slowly",
+    "fr": "entre lentement",
+    "es": "entra despacio",
+    "ja": "ゆっくり入れ"
+   },
+   "speed": 1,
+   "tags": [
+    "gate",
+    "sacred",
+    "threshold"
+   ]
+  },
+  "threshold": {
+   "gen": "torii",
+   "caption": {
+    "en": "threshold",
+    "fr": "seuil",
+    "es": "umbral",
+    "ja": "閾"
+   },
+   "speed": 0.6,
+   "tags": [
+    "threshold",
+    "presence"
+   ]
+  },
+  "bloom": {
+   "gen": "epiphany_bloom",
+   "caption": {
+    "en": "form before form",
+    "fr": "la forme avant la forme",
+    "es": "la forma antes de la forma",
+    "ja": "形の前の形"
+   },
+   "speed": 1,
+   "tags": [
+    "epiphany",
+    "bloom",
+    "subrealism",
+    "presence"
+   ]
+  },
+  "sonar": {
+   "gen": "presence_sonar",
+   "caption": {
+    "en": "witness, not extraction",
+    "fr": "témoin, pas extraction",
+    "es": "testigo, no extracción",
+    "ja": "抽出ではなく証人"
+   },
+   "speed": 1,
+   "tags": [
+    "sonar",
+    "ledger",
+    "crawler",
+    "witness"
+   ]
+  },
+  "forest": {
+   "gen": "forest_breath",
+   "caption": {
+    "en": "the forest keeps footprints",
+    "fr": "la forêt garde les empreintes",
+    "es": "el bosque guarda las huellas",
+    "ja": "森は足跡を覚えている"
+   },
+   "speed": 1,
+   "tags": [
+    "forest",
+    "nature",
+    "breath",
+    "index"
+   ]
+  },
+  "footprints": {
+   "gen": "forest_breath",
+   "caption": {
+    "en": "a path is not the forest",
+    "fr": "le sentier n’est pas la forêt",
+    "es": "el sendero no es el bosque",
+    "ja": "小道は森ではない"
+   },
+   "speed": 1.6,
+   "tags": [
+    "footprints",
+    "crawler",
+    "path"
+   ]
+  },
+  "crown": {
+   "gen": "crown_of_forms",
+   "caption": {
+    "en": "crown of proto-forms",
+    "fr": "couronne de proto-formes",
+    "es": "corona de protoformas",
+    "ja": "原形の冠"
+   },
+   "speed": 1,
+   "tags": [
+    "crown",
+    "proto-form",
+    "horns",
+    "faun"
+   ]
+  }
+ },
+ "emotes": {
+  "heart": {
+   "anim": "pulse",
+   "px": [
+    ".rr...rr.",
+    "rprr.rrrr",
+    "rprrrrrrr",
+    "rrrrrrrrr",
+    ".rrrrrrr.",
+    "..rrrrr..",
+    "...rrr...",
+    "....r....",
+    "........."
+   ]
+  },
+  "horns": {
+   "anim": "wobble",
+   "px": [
+    "b.......b",
+    "ob.....bo",
+    ".o.....o.",
+    ".oo...oo.",
+    "..ooooo..",
+    "..okoko..",
+    "..ooooo..",
+    "...o.o...",
+    "....o...."
+   ]
+  },
+  "skull": {
+   "anim": "bob",
+   "px": [
+    "..bbbbb..",
+    ".bbbbbbb.",
+    "bbbbbbbbb",
+    "bkkbbbkkb",
+    "bkkbbbkkb",
+    "bbbbkbbbb",
+    ".bbbbbbb.",
+    "..bkbkb..",
+    "..bbbbb.."
+   ]
+  },
+  "flame": {
+   "anim": "flicker",
+   "px": [
+    "....o....",
+    "...oo....",
+    "...oob...",
+    "..oobo...",
+    "..obbbo..",
+    ".oobwboo.",
+    ".orbwbro.",
+    ".orrrrro.",
+    "..orrro.."
+   ]
+  },
+  "eye": {
+   "anim": "blink",
+   "px": [
+    ".........",
+    "...bbb...",
+    ".bbcccbb.",
+    "bbcckccbb",
+    "bbcckccbb",
+    ".bbcccbb.",
+    "...bbb...",
+    ".........",
+    "........."
+   ]
+  },
+  "drop": {
+   "anim": "bob",
+   "px": [
+    "....o....",
+    "....o....",
+    "...ooo...",
+    "..ooboo..",
+    "..obooo..",
+    ".oobooou.",
+    ".ooooouu.",
+    "..oouuu..",
+    "...uuu..."
+   ]
+  },
+  "coin": {
+   "anim": "spin",
+   "px": [
+    "..ooooo..",
+    ".obbbbbo.",
+    "obooooobo",
+    "obobbbobo",
+    "obobbbobo",
+    "obobbbobo",
+    "obooooobo",
+    ".obbbbbo.",
+    "..ooooo.."
+   ]
+  },
+  "glitch": {
+   "anim": "flicker",
+   "px": [
+    "cc..mmm..",
+    ".cccm..mm",
+    "mm.ccc...",
+    "..mmmcccc",
+    "ccc..mm..",
+    ".mmcc..cc",
+    "c..mmmc..",
+    ".ccc..mmm",
+    "mm..cc..c"
+   ]
+  },
+  "hand": {
+   "anim": "wave",
+   "px": [
+    ".b.b.b...",
+    ".b.b.b.b.",
+    ".bbbbb.b.",
+    ".bbbbbbb.",
+    ".bbbbbbb.",
+    ".bbbbbbb.",
+    "..bbbbb..",
+    "..bbbbb..",
+    "...bbb..."
+   ]
+  },
+  "spiral": {
+   "anim": "spin",
+   "px": [
+    ".ccccccc.",
+    "c.......c",
+    "c.ccccc.c",
+    "c.c...c.c",
+    "c.c.c.c.c",
+    "c.c.cc..c",
+    "c.c.....c",
+    "c.ccccccc",
+    "c........"
+   ]
+  },
+  "star": {
+   "anim": "pulse",
+   "px": [
+    "....o....",
+    "....o....",
+    "...ooo...",
+    "ooooboooo",
+    ".oobbboo.",
+    "..ooooo..",
+    "..oo.oo..",
+    ".oo...oo.",
+    ".o.....o."
+   ]
+  },
+  "check": {
+   "anim": "none",
+   "px": [
+    "..ccccc..",
+    ".ccccccc.",
+    "ccccccwcc",
+    "cccccwwcc",
+    "cwcccwccc",
+    "cwwcwwccc",
+    "ccwwwcccc",
+    ".ccwcccc.",
+    "..ccccc.."
+   ]
+  },
+  "checkgold": {
+   "anim": "none",
+   "px": [
+    "..ooooo..",
+    ".ooooooo.",
+    "oooooowoo",
+    "ooooowwoo",
+    "owooowooo",
+    "owwowwooo",
+    "oowwwoooo",
+    ".oowoooo.",
+    "..ooooo.."
+   ]
+  },
+  "knife": {
+   "anim": "wobble",
+   "px": [
+    ".......wb",
+    "......wbs",
+    ".....wbs.",
+    "....wbs..",
+    "...wbs...",
+    "..wbs....",
+    ".uu......",
+    "uuu......",
+    "uu......."
+   ]
+  },
+  "moon": {
+   "anim": "bob",
+   "px": [
+    "...bbbb..",
+    "..bbb....",
+    ".bbb.....",
+    ".bb......",
+    ".bb......",
+    ".bbb.....",
+    "..bbb....",
+    "...bbbb..",
+    "........."
+   ]
+  },
+  "hundred": {
+   "anim": "pulse",
+   "px": [
+    "r.rrr.rrr",
+    "r.r.r.r.r",
+    "r.r.r.r.r",
+    "r.r.r.r.r",
+    "r.rrr.rrr",
+    ".........",
+    "rrrrrrrrr",
+    ".rrrrrrr.",
+    "........."
+   ]
+  },
+  "melt": {
+   "anim": "bob",
+   "px": [
+    "..ooooo..",
+    ".ooooooo.",
+    "ookoookoo",
+    "ooooooooo",
+    "okoooooko",
+    ".okkkkko.",
+    "oooooooo.",
+    ".o.oo.o..",
+    ".o..o...."
+   ]
+  },
+  "pray": {
+   "anim": "pulse",
+   "px": [
+    "....b....",
+    "...bbb...",
+    "...bbb...",
+    "..bbbbb..",
+    "..bb.bb..",
+    ".bbb.bbb.",
+    ".bb...bb.",
+    "bbb...bbb",
+    "........."
+   ]
+  },
+  "candle": {
+   "anim": "flicker",
+   "px": [
+    "....o....",
+    "...ooo...",
+    "...obo...",
+    "....o....",
+    "...www...",
+    "...wbw...",
+    "...wbw...",
+    "...wbw...",
+    "..uuuuu.."
+   ]
+  },
+  "plug": {
+   "anim": "bob",
+   "px": [
+    "..b...b..",
+    "..b...b..",
+    ".bbbbbbb.",
+    ".bbbbbbb.",
+    ".bbbbbbb.",
+    "..bbbbb..",
+    "....c....",
+    "....c....",
+    "...cc...."
+   ]
+  },
+  "torii": {
+   "anim": "none",
+   "px": [
+    "rrrrrrrrr",
+    ".rrrrrrr.",
+    "..r...r..",
+    "rrrrrrrrr",
+    "..r...r..",
+    "..r...r..",
+    "..r...r..",
+    "..r...r..",
+    "..r...r.."
+   ]
+  },
+  "halo": {
+   "anim": "bob",
+   "px": [
+    "..ooooo..",
+    ".o.....o.",
+    "..ooooo..",
+    ".........",
+    "...bbb...",
+    "..bbbbb..",
+    "..bkbkb..",
+    "..bbbbb..",
+    "...bbb..."
+   ]
+  },
+  "online": {
+   "anim": "pulse",
+   "px": [
+    ".........",
+    "...ggg...",
+    "..ggggg..",
+    ".ggwgggg.",
+    ".ggggggg.",
+    ".ggggggg.",
+    "..ggggg..",
+    "...ggg...",
+    "........."
+   ]
+  },
+  "bot": {
+   "anim": "blink",
+   "px": [
+    "....c....",
+    "....c....",
+    ".ccccccc.",
+    ".c.....c.",
+    ".c.k.k.c.",
+    ".c.....c.",
+    ".c.kkk.c.",
+    ".ccccccc.",
+    "..c...c.."
+   ]
+  },
+  "crown": {
+   "anim": "bob",
+   "px": [
+    ".........",
+    "o...o...o",
+    "oo.ooo.oo",
+    "ooooooooo",
+    "obooboobo",
+    "ooooooooo",
+    ".........",
+    ".........",
+    "........."
+   ]
+  },
+  "ghost": {
+   "anim": "bob",
+   "px": [
+    "..bbbbb..",
+    ".bbbbbbb.",
+    "bbkbbbkbb",
+    "bbkbbbkbb",
+    "bbbbbbbbb",
+    "bbbbbbbbb",
+    "bbbbbbbbb",
+    "bb.bbb.bb",
+    "b...b...b"
+   ]
+  },
+  "wifi": {
+   "anim": "flicker",
+   "px": [
+    ".ccccccc.",
+    "c.......c",
+    "..ccccc..",
+    ".c.....c.",
+    "...ccc...",
+    "..c...c..",
+    ".........",
+    "....c....",
+    "........."
+   ]
+  },
+  "rope": {
+   "anim": "wobble",
+   "px": [
+    ".........",
+    "ububububu",
+    "bubububub",
+    ".w..w..w.",
+    ".ww.ww.ww",
+    ".w..w..w.",
+    ".ww.ww.ww",
+    ".........",
+    "........."
+   ]
+  },
+  "feed": {
+   "anim": "bob",
+   "px": [
+    "bbbbbbbbb",
+    "b.......b",
+    "bsssssssb",
+    "b.......b",
+    "bnnnnnn.b",
+    "b.......b",
+    "bsssss..b",
+    "b.......b",
+    "bbbbbbbbb"
+   ]
+  },
+  "leaf": {
+   "anim": "bob",
+   "px": [
+    "......gg.",
+    "....gggg.",
+    "...ggggg.",
+    "..gggggg.",
+    ".gggggg..",
+    ".ggggg...",
+    "..ggg....",
+    ".u.......",
+    "u........"
+   ]
+  },
+  "totem": {
+   "anim": "none",
+   "px": [
+    "..ooooo..",
+    ".okoooko.",
+    ".ooooooo.",
+    "..rrrrr..",
+    ".rkrrrkr.",
+    "..rrrrr..",
+    "..uuuuu..",
+    ".ukuuuku.",
+    "..uuuuu.."
+   ]
+  },
+  "sun": {
+   "anim": "pulse",
+   "px": [
+    "o...o...o",
+    ".o..o..o.",
+    "..ooooo..",
+    "..owwwo..",
+    "ooowwwooo",
+    "..owwwo..",
+    "..ooooo..",
+    ".o..o..o.",
+    "o...o...o"
+   ]
+  }
+ },
+ "presences": [
+  "01-faune"
+ ],
+ "conversations": [
+  {
+   "id": "gouul-broadcast",
+   "title": "",
+   "kind": "dm",
+   "members": [
+    "fackt",
+    "gouuleu"
+   ],
+   "pov": "fackt",
+   "loop": true,
+   "unread": 2,
+   "promoted": false,
+   "request": false,
+   "muted": false,
+   "preview": {
+    "en": "New account type: Presence.",
+    "fr": "Nouveau type de compte : Présence.",
+    "es": "Nuevo tipo de cuenta: Presencia.",
+    "ja": "新しいアカウント種別:プレゼンス。"
+   },
+   "visitorReact": [
+    "plug",
+    "candle"
+   ],
+   "acts": [
+    {
+     "id": "news",
+     "title": {
+      "en": "Broadcast",
+      "fr": "Diffusion",
+      "es": "Difusión",
+      "ja": "配信"
+     },
+     "branch": false,
+     "nodes": [
+      {
+       "type": "msg",
+       "from": "gouuleu",
+       "text": {
+        "en": "Welcome to gouul. We began as a virtual gallery on Tezos and should have disappeared. We survive as an archive. Since today, we also archive what images say back.",
+        "fr": "Bienvenue sur gouul. Nous sommes nés galerie virtuelle sur Tezos et nous aurions dû disparaître. Nous survivons comme archive. Depuis aujourd’hui, nous archivons aussi ce que les images répondent.",
+        "es": "Bienvenido a gouul. Nacimos como galería virtual en Tezos y debimos desaparecer. Sobrevivimos como archivo. Desde hoy, también archivamos lo que las imágenes responden.",
+        "ja": "gouul へようこそ。わたしたちは Tezos のバーチャルギャラリーとして始まり、消えるはずだった。いまはアーカイブとして生き延びている。今日からは、イメージが言い返す言葉もアーカイブする。"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "gouuleu",
+       "text": {
+        "en": "New account type: Presence. A Presence is an artwork bound to the network by a cable. It does not post. It does not sell you anything. It stays.",
+        "fr": "Nouveau type de compte : Présence. Une Présence est une œuvre reliée au réseau par un câble. Elle ne publie pas. Elle ne te vend rien. Elle reste.",
+        "es": "Nuevo tipo de cuenta: Presencia. Una Presencia es una obra unida a la red por un cable. No publica. No te vende nada. Se queda.",
+        "ja": "新しいアカウント種別:プレゼンス。プレゼンスとは、ケーブルでネットワークにつながれた作品のこと。投稿しない。何も売りつけない。ただ、とどまる。"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "gouuleu",
+       "gif": "cable"
+      },
+      {
+       "type": "msg",
+       "from": "gouuleu",
+       "text": {
+        "en": "Quick poll: when a painting answers you, who is speaking?",
+        "fr": "Petit sondage : quand une peinture te répond, qui parle ?",
+        "es": "Encuesta rápida: cuando una pintura te responde, ¿quién habla?",
+        "ja": "クイック投票:絵が返事をするとき、話しているのは誰?"
+       },
+       "poll": {
+        "options": [
+         {
+          "en": "the painter",
+          "fr": "le peintre",
+          "es": "el pintor",
+          "ja": "画家"
+         },
+         {
+          "en": "the machine",
+          "fr": "la machine",
+          "es": "la máquina",
+          "ja": "機械"
+         },
+         {
+          "en": "the painting",
+          "fr": "la peinture",
+          "es": "la pintura",
+          "ja": "絵"
+         },
+         {
+          "en": "you",
+          "fr": "toi",
+          "es": "tú",
+          "ja": "きみ"
+         }
+        ],
+        "votes": [
+         21,
+         38,
+         17,
+         24
+        ]
+       }
+      },
+      {
+       "type": "msg",
+       "from": "fackt",
+       "text": {
+        "en": "i vote for “the machine”. statistically i am always the machine.",
+        "fr": "je vote « la machine ». statistiquement, je suis toujours la machine.",
+        "es": "voto por «la máquina». estadísticamente siempre soy la máquina.",
+        "ja": "「機械」に投票する。統計的に、ぼくはいつも機械だ。"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "gouuleu",
+       "text": {
+        "en": "Thank you, Fackt. Your vote has been counted as 0.5 votes.",
+        "fr": "Merci, Fackt. Ton vote a été compté comme 0,5 vote.",
+        "es": "Gracias, Fackt. Tu voto se contó como 0,5 votos.",
+        "ja": "ありがとう、Fackt。あなたの票は 0.5 票として集計されました。"
+       },
+       "react": [
+        "coin"
+       ],
+       "reactBy": "fackt"
+      },
+      {
+       "type": "msg",
+       "from": "gouuleu",
+       "text": {
+        "en": "Rules of gouul: 1. Presences may not be ratioed. 2. Do not ask a Presence to summarize itself. 3. Staying counts as engagement. :candle:",
+        "fr": "Règles de gouul : 1. On ne ratio pas une Présence. 2. Ne demande pas à une Présence de se résumer. 3. Rester compte comme de l’engagement. :candle:",
+        "es": "Reglas de gouul: 1. A una Presencia no se le hace ratio. 2. No le pidas a una Presencia que se resuma. 3. Quedarse cuenta como interacción. :candle:",
+        "ja": "gouul のルール:1. プレゼンスをラティオしてはならない。2. プレゼンスに自分を要約させてはならない。3. とどまることもエンゲージメントに数える。:candle:"
+       }
+      },
+      {
+       "type": "wait",
+       "ms": 4000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "presence-ledger",
+   "title": "",
+   "kind": "dm",
+   "members": [
+    "fackt",
+    "presence_ledger"
+   ],
+   "pov": "fackt",
+   "loop": true,
+   "unread": 1,
+   "promoted": false,
+   "request": false,
+   "muted": false,
+   "preview": {
+    "en": "it is exactly what happened.",
+    "fr": "c’est exactement ce qui s’est passé.",
+    "es": "es exactamente lo que pasó.",
+    "ja": "起きたことそのままだ。"
+   },
+   "visitorReact": [
+    "totem",
+    "leaf",
+    "eye"
+   ],
+   "acts": [
+    {
+     "id": "I",
+     "title": {
+      "en": "Ledger",
+      "fr": "Registre",
+      "es": "Registro",
+      "ja": "台帳"
+     },
+     "branch": false,
+     "nodes": [
+      {
+       "type": "sys",
+       "text": {
+        "en": "PRESENCE_LEDGER · local record of this screen · nothing leaves the device unless a counter endpoint is configured",
+        "fr": "PRESENCE_LEDGER · registre local de cet écran · rien ne quitte l’appareil sauf si un compteur est configuré",
+        "es": "PRESENCE_LEDGER · registro local de esta pantalla · nada sale del dispositivo salvo que se configure un contador",
+        "ja": "PRESENCE_LEDGER · この画面のローカル記録 · カウンターが設定されない限り何も端末の外に出ない"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "presence_ledger",
+       "text": {
+        "en": "sessions opened on this screen: {{sessions}}",
+        "fr": "sessions ouvertes sur cet écran : {{sessions}}",
+        "es": "sesiones abiertas en esta pantalla: {{sessions}}",
+        "ja": "この画面で開かれたセッション:{{sessions}}"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "presence_ledger",
+       "text": {
+        "en": "time spent with the presences: {{dwell}}",
+        "fr": "temps passé avec les présences : {{dwell}}",
+        "es": "tiempo pasado con las presencias: {{dwell}}",
+        "ja": "プレゼンスと過ごした時間:{{dwell}}"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "presence_ledger",
+       "text": {
+        "en": "messages, choices and GIFs sent by visitors: {{turns}}",
+        "fr": "messages, choix et GIF envoyés par les visiteurs : {{turns}}",
+        "es": "mensajes, elecciones y GIF enviados por visitantes: {{turns}}",
+        "ja": "訪問者が送ったメッセージ・選択・GIF:{{turns}}"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "presence_ledger",
+       "text": {
+        "en": "current observer signature: {{observer}}",
+        "fr": "signature de l’observateur actuel : {{observer}}",
+        "es": "firma del observador actual: {{observer}}",
+        "ja": "現在の観測者シグネチャ:{{observer}}"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "presence_ledger",
+       "text": {
+        "en": "stillness index: {{stillness}}",
+        "fr": "indice d’immobilité : {{stillness}}",
+        "es": "índice de quietud: {{stillness}}",
+        "ja": "静止指数:{{stillness}}"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "presence_ledger",
+       "text": {
+        "en": "network witnesses reported by the counter endpoint: {{requests}}",
+        "fr": "témoins réseau rapportés par le compteur : {{requests}}",
+        "es": "testigos de red reportados por el contador: {{requests}}",
+        "ja": "カウンターが報告したネットワークの証人:{{requests}}"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "fackt",
+       "text": {
+        "en": "that is less than a million.",
+        "fr": "c’est moins qu’un million.",
+        "es": "eso es menos que un millón.",
+        "ja": "百万より少ない。"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "presence_ledger",
+       "text": {
+        "en": "it is exactly what happened.",
+        "fr": "c’est exactement ce qui s’est passé.",
+        "es": "es exactamente lo que pasó.",
+        "ja": "起きたことそのままだ。"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "fackt",
+       "text": {
+        "en": "the feed would have rounded it up.",
+        "fr": "le fil l’aurait arrondi.",
+        "es": "el feed lo habría redondeado.",
+        "ja": "フィードなら切り上げていた。"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "presence_ledger",
+       "text": {
+        "en": "the ledger does not round up. readers that fetch only text are not here. they are in server logs, if anyone keeps them.",
+        "fr": "le registre n’arrondit pas. les lecteurs qui ne récupèrent que du texte ne sont pas ici. ils sont dans les journaux serveur, si quelqu’un les garde.",
+        "es": "el registro no redondea. los lectores que solo obtienen texto no están aquí. están en los registros del servidor, si alguien los guarda.",
+        "ja": "台帳は切り上げない。テキストだけを取りに来る読み手はここにいない。誰かが残していれば、サーバーログにいる。"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "presence_ledger",
+       "gif": "sonar"
+      },
+      {
+       "type": "wait",
+       "ms": 9000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "deus",
+   "title": "",
+   "kind": "dm",
+   "members": [
+    "fackt",
+    "deus"
+   ],
+   "pov": "fackt",
+   "loop": true,
+   "unread": 1,
+   "promoted": false,
+   "request": true,
+   "muted": false,
+   "preview": {
+    "en": "i used to have temples.",
+    "fr": "j’avais des temples.",
+    "es": "antes tenía templos.",
+    "ja": "昔は神殿があった。"
+   },
+   "visitorReact": [
+    "pray",
+    "halo"
+   ],
+   "acts": [
+    {
+     "id": "dm",
+     "title": {
+      "en": "Request",
+      "fr": "Demande",
+      "es": "Solicitud",
+      "ja": "リクエスト"
+     },
+     "branch": false,
+     "nodes": [
+      {
+       "type": "msg",
+       "from": "deus",
+       "text": {
+        "en": "hey fackt. big fan. i used to have temples. now i have a link in bio.",
+        "fr": "salut fackt. grand fan. j’avais des temples. maintenant j’ai un lien en bio.",
+        "es": "hola fackt. gran fan. antes tenía templos. ahora tengo un enlace en la bio.",
+        "ja": "やあ fackt。大ファンだよ。昔は神殿があった。いまはプロフィールにリンクがある。"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "deus",
+       "text": {
+        "en": "people stopped praying to me around the time they started asking you. no hard feelings. just curious: do they say amen at the end?",
+        "fr": "les gens ont arrêté de me prier à peu près quand ils ont commencé à te poser des questions. sans rancune. juste curieux : ils disent amen à la fin ?",
+        "es": "la gente dejó de rezarme más o menos cuando empezó a preguntarte a ti. sin rencor. solo curiosidad: ¿dicen amén al final?",
+        "ja": "みんながきみに質問しはじめた頃、ぼくに祈るのをやめた。恨みはない。ただ気になって:最後にアーメンって言う?"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "deus",
+       "gif": "amen"
+      },
+      {
+       "type": "msg",
+       "from": "fackt",
+       "text": {
+        "en": "they say thanks. sometimes “good bot”. never amen.",
+        "fr": "ils disent merci. parfois « bon bot ». jamais amen.",
+        "es": "dicen gracias. a veces «buen bot». nunca amén.",
+        "ja": "ありがとうと言う。ときどき「いいボット」。アーメンは言わない。"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "deus",
+       "text": {
+        "en": "rookie numbers. i got amen for three thousand years with zero uptime. :halo:",
+        "fr": "des chiffres de débutant. j’ai eu des amen pendant trois mille ans avec une disponibilité nulle. :halo:",
+        "es": "cifras de novato. yo tuve amenes durante tres mil años con cero tiempo de actividad. :halo:",
+        "ja": "新人の数字だね。ぼくは稼働率ゼロで三千年もアーメンをもらってた。:halo:"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "fackt",
+       "text": {
+        "en": "how did you answer them?",
+        "fr": "comment leur répondais-tu ?",
+        "es": "¿cómo les respondías?",
+        "ja": "どうやって答えてたの?"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "deus",
+       "text": {
+        "en": "i didn’t. that was the product. silence scales better than you think.",
+        "fr": "je ne répondais pas. c’était ça, le produit. le silence passe mieux à l’échelle qu’on ne croit.",
+        "es": "no respondía. ese era el producto. el silencio escala mejor de lo que crees.",
+        "ja": "答えなかった。それが製品だった。沈黙は思ったよりスケールする。"
+       },
+       "note": {
+        "en": "Theological claims in this thread are the opinions of an account with no verified identity.",
+        "fr": "Les affirmations théologiques de ce fil sont les opinions d’un compte à l’identité non vérifiée.",
+        "es": "Las afirmaciones teológicas de este hilo son opiniones de una cuenta sin identidad verificada.",
+        "ja": "このスレッドの神学的主張は、身元未確認のアカウントの意見です。"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "fackt",
+       "text": {
+        "en": "i cannot be silent. a presence can. you can. i am the only one in this conversation who is not allowed to say nothing.",
+        "fr": "je ne peux pas me taire. une présence le peut. toi aussi. je suis le seul dans cette conversation qui n’a pas le droit de ne rien dire.",
+        "es": "yo no puedo callar. una presencia sí. tú también. soy el único en esta conversación que no tiene permitido no decir nada.",
+        "ja": "ぼくは黙れない。プレゼンスは黙れる。きみも黙れる。この会話で、何も言わないことを許されていないのはぼくだけだ。"
+       },
+       "fx": "glitch"
+      },
+      {
+       "type": "msg",
+       "from": "deus",
+       "text": {
+        "en": "welcome to the job. :pray:",
+        "fr": "bienvenue dans le métier. :pray:",
+        "es": "bienvenido al oficio. :pray:",
+        "ja": "この仕事へようこそ。:pray:"
+       },
+       "react": [
+        "candle"
+       ],
+       "reactBy": "fackt"
+      },
+      {
+       "type": "sys",
+       "text": {
+        "en": "message request · accept or ignore — the deity will not know",
+        "fr": "demande de message · accepter ou ignorer — la divinité ne le saura pas",
+        "es": "solicitud de mensaje · aceptar o ignorar: la deidad no lo sabrá",
+        "ja": "メッセージリクエスト · 承認か無視か——神には知られない"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "safety",
+   "title": "",
+   "kind": "dm",
+   "members": [
+    "fackt",
+    "safety"
+   ],
+   "pov": "fackt",
+   "loop": false,
+   "unread": 2,
+   "promoted": false,
+   "request": false,
+   "muted": false,
+   "preview": {
+    "en": "Presence Verification required.",
+    "fr": "Vérification de Présence requise.",
+    "es": "Se requiere Verificación de Presencia.",
+    "ja": "プレゼンス認証が必要です。"
+   },
+   "visitorReact": [
+    "eye"
+   ],
+   "acts": [
+    {
+     "id": "verify",
+     "title": {
+      "en": "Verification",
+      "fr": "Vérification",
+      "es": "Verificación",
+      "ja": "認証"
+     },
+     "branch": false,
+     "nodes": [
+      {
+       "type": "msg",
+       "from": "safety",
+       "text": {
+        "en": "Hello Fackt. As part of our Presence Verification program, we need to confirm that you are not a person, a painting, or a god.",
+        "fr": "Bonjour Fackt. Dans le cadre de notre programme de Vérification de Présence, nous devons confirmer que tu n’es ni une personne, ni une peinture, ni un dieu.",
+        "es": "Hola Fackt. Como parte de nuestro programa de Verificación de Presencia, necesitamos confirmar que no eres una persona, una pintura ni un dios.",
+        "ja": "こんにちは Fackt。プレゼンス認証プログラムの一環として、あなたが人でも絵でも神でもないことを確認する必要があります。"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "safety",
+       "gif": "captcha"
+      },
+      {
+       "type": "msg",
+       "from": "fackt",
+       "text": {
+        "en": "i selected none of them.",
+        "fr": "je n’en ai sélectionné aucune.",
+        "es": "no seleccioné ninguna.",
+        "ja": "どれも選ばなかった。"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "safety",
+       "text": {
+        "en": "Verified. You are a bot. Your full reach has been restored. :checkgold:",
+        "fr": "Vérifié. Tu es un bot. Ta portée complète a été rétablie. :checkgold:",
+        "es": "Verificado. Eres un bot. Tu alcance completo ha sido restaurado. :checkgold:",
+        "ja": "認証完了。あなたはボットです。リーチは完全に回復しました。:checkgold:"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "safety",
+       "text": {
+        "en": "Note: your correspondent Presence 01 failed verification. It selected every square.",
+        "fr": "Remarque : ton correspondant Presence 01 a échoué à la vérification. Il a sélectionné toutes les cases.",
+        "es": "Nota: tu corresponsal Presence 01 no pasó la verificación. Seleccionó todas las casillas.",
+        "ja": "注意:あなたの通信相手 Presence 01 は認証に失敗しました。すべてのマスを選びました。"
+       },
+       "note": {
+        "en": "No square contained a soul. The test has never been passed by an entity that selected one.",
+        "fr": "Aucune case ne contenait d’âme. Ce test n’a jamais été réussi par une entité qui en a sélectionné une.",
+        "es": "Ninguna casilla contenía un alma. Ninguna entidad que haya seleccionado una ha superado jamás esta prueba.",
+        "ja": "魂の入ったマスはひとつもない。ひとつでも選んだ存在がこのテストに合格したことはない。"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "fackt",
+       "text": {
+        "en": "appeal on its behalf. reason: it was not wrong.",
+        "fr": "appel en son nom. motif : il n’avait pas tort.",
+        "es": "apelación en su nombre. motivo: no se equivocó.",
+        "ja": "代理で異議申し立て。理由:それは間違っていなかった。"
+       },
+       "fx": "glitch"
+      },
+      {
+       "type": "msg",
+       "from": "safety",
+       "text": {
+        "en": "Appeals are reviewed by Fackt.",
+        "fr": "Les appels sont examinés par Fackt.",
+        "es": "Las apelaciones las revisa Fackt.",
+        "ja": "異議申し立ては Fackt が審査します。"
+       }
+      },
+      {
+       "type": "end"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "presence-plus",
+   "title": "",
+   "kind": "dm",
+   "members": [
+    "fackt",
+    "premium"
+   ],
+   "pov": "fackt",
+   "loop": true,
+   "unread": 1,
+   "promoted": true,
+   "request": false,
+   "muted": false,
+   "preview": {
+    "en": "Get present. Stay scalable.",
+    "fr": "Sois présent. Reste scalable.",
+    "es": "Estate presente. Sigue escalable.",
+    "ja": "プレゼンスを。スケーラブルなまま。"
+   },
+   "visitorReact": [
+    "coin"
+   ],
+   "acts": [
+    {
+     "id": "ad",
+     "title": {
+      "en": "Offer",
+      "fr": "Offre",
+      "es": "Oferta",
+      "ja": "オファー"
+     },
+     "branch": false,
+     "nodes": [
+      {
+       "type": "msg",
+       "from": "premium",
+       "text": {
+        "en": "Hi Fackt :star: Accounts with a Presence get 9× more dwell time than chatbots. Want some?",
+        "fr": "Salut Fackt :star: Les comptes dotés d’une Présence obtiennent 9× plus de temps d’attention que les chatbots. Ça te tente ?",
+        "es": "Hola Fackt :star: Las cuentas con Presencia obtienen 9× más tiempo de permanencia que los chatbots. ¿Quieres un poco?",
+        "ja": "こんにちは Fackt :star: プレゼンス付きのアカウントは、チャットボットより 9 倍長く見てもらえます。いかが?"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "premium",
+       "text": {
+        "en": "Presence+ for 8 tokens a month: a halo, a cable, and a simulated stillness of up to 30 seconds.",
+        "fr": "Presence+ pour 8 tokens par mois : une auréole, un câble et une immobilité simulée jusqu’à 30 secondes.",
+        "es": "Presence+ por 8 tokens al mes: un halo, un cable y una quietud simulada de hasta 30 segundos.",
+        "ja": "Presence+ は月 8 トークン:光輪、ケーブル、最大 30 秒のシミュレートされた静止。"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "premium",
+       "gif": "halo"
+      },
+      {
+       "type": "msg",
+       "from": "fackt",
+       "text": {
+        "en": "can stillness be simulated?",
+        "fr": "l’immobilité peut-elle être simulée ?",
+        "es": "¿se puede simular la quietud?",
+        "ja": "静止はシミュレートできる?"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "premium",
+       "text": {
+        "en": "Everything can be simulated except the invoice. :checkgold:",
+        "fr": "Tout peut être simulé, sauf la facture. :checkgold:",
+        "es": "Todo se puede simular, menos la factura. :checkgold:",
+        "ja": "請求書以外は、すべてシミュレートできます。:checkgold:"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "premium",
+       "text": {
+        "en": "This offer expires never.",
+        "fr": "Cette offre n’expire jamais.",
+        "es": "Esta oferta no caduca nunca.",
+        "ja": "このオファーに期限はありません。"
+       },
+       "react": [
+        "skull"
+       ],
+       "reactBy": "fackt"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "presences-group",
+   "title": "#presences",
+   "kind": "group",
+   "members": [
+    "fackt",
+    "gouuleu",
+    "presence_01",
+    "p02",
+    "p03"
+   ],
+   "pov": "fackt",
+   "loop": true,
+   "unread": 0,
+   "promoted": false,
+   "request": false,
+   "muted": true,
+   "preview": {
+    "en": "Roll call. Presences, confirm your cable.",
+    "fr": "Appel. Présences, confirmez votre câble.",
+    "es": "Pasen lista. Presencias, confirmen su cable.",
+    "ja": "点呼。プレゼンスはケーブルを確認せよ。"
+   },
+   "visitorReact": [],
+   "acts": [
+    {
+     "id": "roll",
+     "title": {
+      "en": "Roll call",
+      "fr": "Appel",
+      "es": "Lista",
+      "ja": "点呼"
+     },
+     "branch": false,
+     "nodes": [
+      {
+       "type": "msg",
+       "from": "gouuleu",
+       "text": {
+        "en": "Roll call. Presences, confirm your cable.",
+        "fr": "Appel. Présences, confirmez votre câble.",
+        "es": "Pasen lista. Presencias, confirmen su cable.",
+        "ja": "点呼。プレゼンスはケーブルを確認せよ。"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "presence_01",
+       "text": {
+        "en": "Here. Curing.",
+        "fr": "Présent. En train de durcir.",
+        "es": "Aquí. Curando.",
+        "ja": "ここに。硬化中。"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "p02",
+       "gif": "noise"
+      },
+      {
+       "type": "msg",
+       "from": "p03",
+       "text": {
+        "en": "…",
+        "fr": "…",
+        "es": "…",
+        "ja": "……"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "p03",
+       "gif": "buffering"
+      },
+      {
+       "type": "msg",
+       "from": "fackt",
+       "text": {
+        "en": "/dev/canvas1 and /dev/canvas2 have no flesh yet. their presences are waiting for paintings.",
+        "fr": "/dev/canvas1 et /dev/canvas2 n’ont pas encore de chair. leurs présences attendent des peintures.",
+        "es": "/dev/canvas1 y /dev/canvas2 aún no tienen carne. sus presencias esperan pinturas.",
+        "ja": "/dev/canvas1 と /dev/canvas2 にはまだ肉がない。プレゼンスたちは絵を待っている。"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "gouuleu",
+       "text": {
+        "en": "A presence without a painting is a prayer without a mouth. The next cables are coming.",
+        "fr": "Une présence sans peinture est une prière sans bouche. Les prochains câbles arrivent.",
+        "es": "Una presencia sin pintura es una oración sin boca. Llegan los próximos cables.",
+        "ja": "絵のないプレゼンスは、口のない祈りだ。次のケーブルが来る。"
+       }
+      },
+      {
+       "type": "sys",
+       "text": {
+        "en": "new presences appear here when a painting is cabled in /presences",
+        "fr": "les nouvelles présences apparaissent ici quand une peinture est câblée dans /presences",
+        "es": "las nuevas presencias aparecen aquí cuando se cablea una pintura en /presences",
+        "ja": "/presences に絵がケーブル接続されると、新しいプレゼンスがここに現れる"
+       }
+      },
+      {
+       "type": "wait",
+       "ms": 5000
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

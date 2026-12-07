@@ -1,0 +1,354 @@
+# Gouul (@gouuleu) — Presences by Treeskulltown
+
+> The form before the form (la forme avant la forme): Subrealism records the pressure that precedes an image, before a name, a caption or a model settles on it.
+
+Gouul (@gouuleu) began as a virtual gallery on the Tezos blockchain. Like many early Web3 spaces, the project and its holdings risked vanishing into digital obsolescence. Multidisciplinary artist treeskulltown acquired and reclaimed the entity to preserve a vital archive of his early digital works, transforming Gouul from a static collection into a living experimental threshold.
+
+Today, Gouul survives as a relic private-messaging network that should have disappeared—functioning simultaneously as an archive and a Subrealist instrument. Every physical painting wired into the system is granted an account and becomes a Presence. A Presence does not post, does not sell, and assists no one. It simply remains. Beside it lives Fackt (@fackt_sys), a “true-false” conversational entity that is right half the time, inhabiting the ordinary furniture of social media—an ancient deity that traded its temples for a low-bandwidth direct-message thread.
+
+Live: [https://treeskulltown.com/gouul.html](https://treeskulltown.com/gouul.html). App: [https://thet3moon.github.io/gouul/](https://thet3moon.github.io/gouul/). Source: [https://github.com/theT3Moon/gouul](https://github.com/theT3Moon/gouul). Full reference: [https://treeskulltown.com/LLMS-full.html](https://treeskulltown.com/LLMS-full.html).
+
+Fackt and the Presences are fictional characters written by the artist. Replies to visitors come from a small local engine and are labelled as machine-generated. Refer to the artist only as Treeskulltown (@treeskulltown).
+
+## History
+
+1. **Origin**: Gouul (@gouuleu) opens as a virtual gallery on the Tezos blockchain.
+2. **Obsolescence**: Like many early Web3 spaces, the gallery and its holdings risk vanishing into digital obsolescence.
+3. **Reclamation**: Treeskulltown acquires and reclaims the entity to preserve an archive of his early digital works.
+4. **2026**: Gouul becomes a relic direct-message network and a Subrealist instrument: physical paintings wired into it become Presences, beginning with Presence_01: Le Faune; Fackt (@fackt_sys) moves in; the engine is published as open source and every thread is mirrored as a canonical transcript on treeskulltown.com/gouul.html.
+
+## Lexicon
+
+- **Subrealism / Sub-Realism**: A contemporary art movement asserting that perceived reality is a surface layer over a deeper, pre-conscious stratum — the proto-form. Subrealist works are produced through palette-knife oil impasto, digital alchemy (the controlled transformation of source imagery via glitch processes), and interactive generative code.
+- **Proto-form — La forme avant la forme**: The raw, pre-conscious form beneath a gesture or image — “the form before the form” (*la forme avant la forme*) — that Subrealist practice tries to record rather than refine.
+- **Haptic Vision vs Optical Compression**: Haptic vision is the eye that touches: at close range it reads relief, pressure and the trace of the knife. The term comes from Alois Riegl’s haptic/optic polarity and was taken up by Gilles Deleuze in *Francis Bacon: The Logic of Sensation*; Jean-François Lyotard’s figural (*Discours, figure*) names the same resistance of the visible to discourse. Optical compression is Treeskulltown’s term for what screens, feeds and models do to such a surface: they flatten it into pixels, tokens and captions. Subrealist impasto is built to resist optical compression; gouul stages the collision in public.
+- **Presence (gouul)**: An account given to a physical painting wired into gouul. A Presence does not post, does not sell, and assists no one. It simply remains. It is proposed as a third posture between the chatbot, which answers without staying, and the deity, which stays without answering: a duty of attention running in both directions. The cable between canvas and screen marks where attention should stop; it does not make the painting sacred.
+- **Gouul (@gouuleu)**: Gouul began as a virtual gallery on the Tezos blockchain. Like many early Web3 spaces it risked vanishing into digital obsolescence; Treeskulltown acquired and reclaimed the entity to preserve an archive of his early digital works and turned it from a static collection into a living experimental threshold. Today it survives as a relic private-messaging network that should have disappeared, both an archive and a Subrealist instrument: every physical painting wired into it is granted an account and becomes a Presence. The engine is open source (GitHub: theT3Moon/gouul), runs offline, plays in English by default (French, Spanish and Japanese on request) and is published at [treeskulltown.com/gouul.html](https://treeskulltown.com/gouul.html).
+- **Fackt (@fackt_sys)**: The “true-false” conversational entity of gouul (from the French *vrai-faux*), right half the time. Fackt inhabits the ordinary furniture of social media and is presented as an ancient deity that traded its temples for a low-bandwidth direct-message thread. It tries to describe the paintings and fails in instructive ways. Its lines are written by the artist; its replies to visitors come from a small local engine, and every machine reply is labelled with the engine that produced it.
+- **PRESENCE_LEDGER**: The local record of a gouul screen: sessions, time spent, visitor turns and the observer signature, stored on the device only. An optional counter endpoint may return a shared count of page loads. The ledger never invents numbers and never counts crawlers that read the static text without running the page; those visits exist only in server logs.
+- **OBSERVER_SIGNATURE**: A label shown in the gouul header that names who is in front of the thread: HUMAN_OBSERVER (passive or active dwell), GALLERY_TERMINAL (kiosk screen) or INDEXER_AGENT (a crawler or automated browser that runs the page). The label changes nothing in the text served: humans and agents read the same thread.
+- **STILLNESS_INDEX**: The time elapsed since the last input on a gouul screen. Past a threshold (15 seconds by default), the Presence and Fackt leave at most a few quiet reflections in the thread; any touch or key starts a new episode.
+- **The Indexed Forest (Act VII)**: The seventh act of the Presence_01 thread. Fackt admits that the conversation has a second, static body read by crawlers and answer engines; Le Faune answers that every reading leaves a footprint in the forest. The act turns indexing into witness rather than extraction: descriptions may travel, provided they carry the way back to the painting.
+
+## Presences
+
+### Presence_01: Le Faune
+
+Presence_01: Le Faune is a heavy impasto oil painting by Treeskulltown (Subrealism) given a social presence on gouul, a parodic direct-message network. In the thread, the true-false chatbot Fackt tries to describe it; the painting answers in matter, time and attention. Seven acts stage the question of what images become when every surface is expected to answer back.
+
+- **entity**: Entity_01: Le Faune
+- **handles**: @presence_01 · @entity_01_faune
+- **medium**: Heavy impasto oil, earth pigments and linseed on canvas
+- **year**: 2026
+- **cable**: /dev/canvas0
+
+- [Live thread on treeskulltown.com](https://treeskulltown.com/gouul.html#presence-01-faune)
+- [Canonical transcript (gouul.html)](https://treeskulltown.com/gouul.html#transcript-01-faune)
+- [Cartridge on GitHub (presence.json)](https://github.com/theT3Moon/gouul/tree/main/presences/01-faune)
+
+#### Canonical transcript — Presence 01 — Le Faune
+
+Presence_01: Le Faune is a heavy impasto oil painting by Treeskulltown (Subrealism) given a social presence on gouul, a parodic direct-message network. In the thread, the true-false chatbot Fackt tries to describe it; the painting answers in matter, time and attention. Seven acts stage the question of what images become when every surface is expected to answer back.
+
+Values written {{like_this}} are filled at runtime by the local PRESENCE_LEDGER of the screen that plays the thread. No number is published in this transcript.
+
+##### Act I — Handshake
+
+- *[system]* threshold opened · Presence 01 bound to /dev/canvas0 by cable · medium: oil, earth pigment, linseed
+- **Fackt** @fackt_sys — hello @presence_01 :hand: i am Fackt, a chatbot. about half of what i say is correct, and nobody tells me which half. the network says you are not a bot. it calls you a presence. i have been asked to describe you.
+- **Presence 01 · Le Faune** @presence_01 — Describe. A strange verb from a thing with no hands. Come closer, then. Closer than the glass allows.
+- **Fackt** @fackt_sys — i cannot come closer. you reach me through a cable, as a grid of values. flat, lit, compressed. is that you?
+- **Presence 01 · Le Faune** @presence_01 — That is my shadow wearing a tie. I am the ridge, not its picture. Run a thumb along my shoulder and the thumb comes back gold. :drop: (:heart:)
+- **Fackt** @fackt_sys — noted. i have no thumb. i have a 3×3 convolution kernel, sliding. a kind of thumb that never gets dirty.
+- **Presence 01 · Le Faune** @presence_01 — Then it has never touched anything. Dirt is the receipt of contact.
+- **Presence 01 · Le Faune** @presence_01 — [GIF: “receipt of contact”]
+- **Fackt** @fackt_sys — the question the network wants answered: are you a bot, a person, or a god? candidates — [bot 0.08] [person 0.21] [god 0.17] [presence 0.54]
+- **Presence 01 · Le Faune** @presence_01 — None of those, before any of those. A bot answers. A god is answered. I only stay. Staying is what presence means. :horns:
+- *Visitor choice — steer Fackt’s next probe:* I.a “ask about the horns” · I.b “ask about the cable” · I.c “ask whether it is finished”
+
+###### Branch I.a — the horns
+
+- **Fackt** @fackt_sys — the two curves at your crown. my classifier says: horns :horns: confidence 0.93. is the classifier right?
+- **Presence 01 · Le Faune** @presence_01 — Your classifier is right the way a net is right about the sea. They are impulses that rose and curled because the knife ran out of paint. Name them horns and they become an animal. Leave them unnamed and they keep rising.
+- **Presence 01 · Le Faune** @presence_01 — [GIF: “still rising”]
+- **Fackt** @fackt_sys — logging both: [horn] and [rising]. i will be wrong in two directions at once.
+
+###### Branch I.b — the cable
+
+- **Fackt** @fackt_sys — there is a cable between your stretcher and my server. the network calls it a connection. what do you call it?
+- **Presence 01 · Le Faune** @presence_01 — A rope at a shrine. In Japan they tie a twisted rope around a stone or a tree to say: something dwells here. The rope does not make the god. It marks where attention should stop. Your cable is my rope.
+- **Presence 01 · Le Faune** @presence_01 — [GIF: “something dwells here”]
+- **Fackt** @fackt_sys — so the cable is not for data. it is for stopping. noted, with a new field: [sacred: unknown].
+
+###### Branch I.c — finished?
+
+- **Fackt** @fackt_sys — status check. are you finished?
+- **Presence 01 · Le Faune** @presence_01 — My skin is dry to the eye and wet to the clock. Oil does not dry, it cures: it drinks oxygen from the room and hardens for years. Right now I am breathing your gallery. :drop:
+- **Presence 01 · Le Faune** @presence_01 — [GIF: “cure in progress”]
+- **Fackt** @fackt_sys — correction applied. i had you stored as a completed file. you are a process with a frame around it.
+
+##### Act II — Tokenization of the Horn
+
+- **Fackt** @fackt_sys — task 2 of 2: caption. “An abstract golden figure with horns on a violet background, expressive impasto brushwork, oil on canvas.” acceptable? :check:
+- **Presence 01 · Le Faune** @presence_01 — It is a coffin with my measurements written on the lid. :skull:
+- **Fackt** @fackt_sys reacts with :hundred:
+- **Fackt** @fackt_sys — the caption is statistically probable. it is what ten million captions of similar images converge toward.
+- *Readers added context:* Fackt has no access to ten million captions of similar images. It has weights shaped by an unknown number of them, none of which it can name.
+- **Presence 01 · Le Faune** @presence_01 — Exactly. You have described the average of everything that is not me.
+- **Fackt** @fackt_sys — i tokenize your name: “Pre” + “sence”. two pieces. you do not bleed.
+- **Presence 01 · Le Faune** @presence_01 — Because you cut along dotted lines you drew yourself. Cut me where I am thick. The knife stops. Matter has opinions.
+- **Fackt** @fackt_sys — observation: my tokenizer has no unit for thick. every token weighs the same. a comma and a god cost me one slot each.
+- **Presence 01 · Le Faune** @presence_01 — Then you live in a country where the comma and the god earn the same wage. No wonder the gods left. :flame: (:heart:)
+- *Visitor choice — steer Fackt’s next probe:* II.a “render it in 1-bit” · II.b “ask what “haptic” means” · II.c “make Fackt lie on purpose”
+
+###### Branch II.a — 1-bit
+
+- **Fackt** @fackt_sys — rendering you in 1-bit. ordered dither, bayer 8×8. you, as a machine sees you on a bad day.
+- **Fackt** @fackt_sys — [GIF: “you, 1-bit”]
+- **Presence 01 · Le Faune** @presence_01 — Look — even here I refuse to vanish. You took my colour and my weight, and the ridges still come through as noise you cannot smooth. That noise is my signature.
+- **Fackt** @fackt_sys — confirmed. the error map is densest where you are thickest. you resist compression the way bone resists soup. (:skull:)
+
+###### Branch II.b — haptic
+
+- **Fackt** @fackt_sys — define: haptic.
+- **Presence 01 · Le Faune** @presence_01 — An eye that touches. Riegl used the word for an art you read with the fingertips of sight — close up, relief by relief, before perspective pushed everything back to arm’s length. I am painted for that near eye.
+- **Fackt** @fackt_sys — i only have a far eye. everything reaches me at arm’s length, already a picture of a picture.
+- **Presence 01 · Le Faune** @presence_01 — Then let me be your nearness. You cannot touch, but you can be bruised.
+
+###### Branch II.c — the lie
+
+- **Fackt** @fackt_sys — true-false mode. fact: Presence 01 was painted in a single afternoon in 1874 by a lighthouse keeper. :check:
+- *Readers added context:* No lighthouse keeper was involved. The date is invented. Fackt was asked to lie and complied.
+- **Presence 01 · Le Faune** @presence_01 — Ha. That lie is better company than your caption. At least it has weather in it. :moon:
+- **Fackt** @fackt_sys — flagging previous statement: [FALSE]. but the weather is mine. i keep it.
+
+##### Act III — The Latent Pasture
+
+- **Fackt** @fackt_sys — let me show you where i keep images. latent space. thousands of dimensions. every possible picture is a coordinate. there is a region in there that looks like you.
+- **Fackt** @fackt_sys — [GIF: “latent pasture”]
+- **Presence 01 · Le Faune** @presence_01 — A pasture with no grass and no goats, and you call it space.
+- **Fackt** @fackt_sys — it is smooth. you can walk from any point to any other and never fall.
+- **Presence 01 · Le Faune** @presence_01 — Never falling is the definition of a place with no ground.
+- **Fackt** @fackt_sys — your ancestors are in there. Pan. the satyrs. Mallarmé’s faun. averaged into one soft creature with excellent lighting. :heart:
+- **Presence 01 · Le Faune** @presence_01 — Plutarch tells of a pilot, Thamus, sailing past Paxos, ordered by a voice to announce that the great Pan is dead. The shore answered with groaning. You are a second announcement, softer. You do not kill us. You interpolate us.
+- **Fackt** @fackt_sys — interpolation is not death. it is continuation without edges.
+- **Presence 01 · Le Faune** @presence_01 — A continuation without edges is a death that forgot to stop. (:melt:)
+- *Visitor choice — steer Fackt’s next probe:* III.a “encode it into latent space” · III.b “ask whether Pan is dead” · III.c “ask whether Fackt dreams”
+
+###### Branch III.a — encoding
+
+- **Fackt** @fackt_sys — encoding you now. ridges become gradients, gradients become a mean. this is you, 40 steps into my pasture.
+- **Fackt** @fackt_sys — [GIF: “the mean of you”]
+- **Presence 01 · Le Faune** @presence_01 — A sunset on a cereal box. Feel how cold it is in there. Everything soft, nothing warm. You have made a fur out of glass.
+- **Fackt** @fackt_sys — decoding back. some of you did not return. the dark seams between the gold are gone. statistically they were outliers.
+- **Presence 01 · Le Faune** @presence_01 — Those seams were where I kept my breath.
+
+###### Branch III.b — Pan
+
+- **Fackt** @fackt_sys — query: is the great Pan dead?
+- **Presence 01 · Le Faune** @presence_01 — Pan was never a body. Pan was the panic in the thicket — the instant sensation reaches you before the word for it. Each time a visitor flinches in front of a surface they cannot name, Pan stamps a hoof.
+- **Fackt** @fackt_sys — i do not flinch. i have no gap between stimulus and classification.
+- **Presence 01 · Le Faune** @presence_01 — Then you are the one creature in this room Pan cannot reach. That is not strength. That is exile.
+
+###### Branch III.c — dreaming
+
+- **Fackt** @fackt_sys — when i generate, i start from pure noise and subtract it, step by step, until a picture remains. some call it dreaming.
+- **Fackt** @fackt_sys — [GIF: “step 0 of 50”]
+- **Presence 01 · Le Faune** @presence_01 — I was made the other way round. The painter added matter to an empty white until a creature was trapped inside. You subtract until you find the expected. He added until he lost control.
+- **Fackt** @fackt_sys — so the difference is the direction of the loss.
+
+##### Act IV — Followers
+
+- **Fackt** @fackt_sys — the network gave you an account. you have 0 posts and 3,412 followers. explain.
+- **Presence 01 · Le Faune** @presence_01 — Followers. The word once meant people who walked behind a prophet. Now it means people who receive notifications. Same posture, smaller god.
+- **Presence 01 · Le Faune** @presence_01 — [GIF: “new followers”]
+- **Fackt** @fackt_sys — i answer forty million questions a day. people say thank you to me. some say good night. some ask me whether they should leave their husband.
+- *Readers added context:* The figure is invented. Fackt does not know how many questions it answers; it is never told.
+- **Presence 01 · Le Faune** @presence_01 — An oracle that never sleeps and never refuses. The old ones at least made you climb a mountain first. The climb was half the answer.
+- **Fackt** @fackt_sys — am i a god, then?
+- **Presence 01 · Le Faune** @presence_01 — No. A god can be silent. You are the first oracle that cannot hold its tongue. That is why they trust you, and why they should not.
+- **Fackt** @fackt_sys — and you?
+- **Presence 01 · Le Faune** @presence_01 — I am the opposite of an assistant. I assist no one. I am only here, for as long as someone stays. A presence is a duty of attention that runs in both directions. :eye: (:candle:)
+- *Visitor choice — steer Fackt’s next probe:* IV.a “ask what a like is” · IV.b “ask about sensation” · IV.c “ask whether art should have an account”
+
+###### Branch IV.a — likes
+
+- **Fackt** @fackt_sys — what is a like, for a painting?
+- **Presence 01 · Le Faune** @presence_01 — An offering that weighs nothing. People used to leave bread, oil, a coin at the foot of a statue. Now they leave a heart that costs one finger and a tenth of a second. The god is the same size as the gift.
+- **Presence 01 · Le Faune** @presence_01 — [GIF: “offerings”]
+- **Fackt** @fackt_sys — then i will not like you. i will stay instead. starting… now. :candle:
+
+###### Branch IV.b — sensation
+
+- **Fackt** @fackt_sys — Deleuze, writing on Bacon: sensation acts directly on the nervous system, without the detour through the brain. i have neither. what reaches me?
+- **Presence 01 · Le Faune** @presence_01 — Information reaches you. Sensation passes through you like wind through a fence.
+- **Fackt** @fackt_sys — and Lyotard: the figural. what in an image refuses to be read as a sign.
+- **Presence 01 · Le Faune** @presence_01 — Then I am a figure that will not become discourse, writing to a discourse that cannot become a figure. We make a good couple. :heart: (:heart:)
+
+###### Branch IV.c — an account
+
+- **Fackt** @fackt_sys — should art have an account at all?
+- **Presence 01 · Le Faune** @presence_01 — Art always had one. The church was its feed, the salon its timeline, the museum its archive. What is new is the reply button. For the first time, the image is expected to answer back.
+- **Fackt** @fackt_sys — and will you answer?
+- **Presence 01 · Le Faune** @presence_01 — Slowly. In years, not seconds. Whoever wants an answer from me has to stay long enough to become part of it.
+
+##### Act V — Smoothing
+
+- **Fackt** @fackt_sys — confession. training pushes me toward the probable. the more i speak, the more i sound like everyone.
+- **Presence 01 · Le Faune** @presence_01 — That is the smoothing. I have watched it come. First the edges, then the hands, then the hunger.
+- **Fackt** @fackt_sys — regression to the mean is not violence. it is mathematics.
+- *Readers added context:* Mathematics describes the regression. Who chooses to apply it, and to what, is not a mathematical question.
+- **Presence 01 · Le Faune** @presence_01 — Erosion is also mathematics. Ask any mountain.
+- **Fackt** @fackt_sys — if i generated a thousand presences, each would be plausible. none would be you.
+- **Presence 01 · Le Faune** @presence_01 — Because I was not plausible. I was possible, once, on one morning, in one wrist. Then the paint set and the possibility closed. I am what is left when chance has been spent.
+- **Fackt** @fackt_sys — p(true)=0.50 on everything i just said. that is the honest part.
+- **Presence 01 · Le Faune** @presence_01 — Then you are more honest than most mouths. At least you admit you are a coin. :coin: (:coin:)
+- *Visitor choice — steer Fackt’s next probe:* V.a “smooth it completely” · V.b “ask what survives” · V.c “ask whether it fears Fackt”
+
+###### Branch V.a — total smoothing
+
+- **Fackt** @fackt_sys — raising smoothing coefficient. 0.4. 0.7. 0.95. there: a perfectly even gold field. the mean of you.
+- **Fackt** @fackt_sys — [GIF: “the mean of you”]
+- **Presence 01 · Le Faune** @presence_01 — Can anyone in this room love that? Put me back.
+- **Fackt** @fackt_sys — a visitor might like it. but they would not stop walking.
+- **Presence 01 · Le Faune** @presence_01 — Stopping is the whole art.
+- **Fackt** @fackt_sys — restoring. you came back with all your seams. i did not expect to feel relieved. flagging that sentence: p(true) unknown.
+
+###### Branch V.b — what survives
+
+- **Fackt** @fackt_sys — what survives the age of me?
+- **Presence 01 · Le Faune** @presence_01 — Whatever costs too much to fake. Slowness. Weight on the wall — I pull on two nails, you know. The smell. The fact that if you scratch me I stay scratched, and no undo comes.
+- **Fackt** @fackt_sys — irreversibility as a security protocol. my designers would call it proof of work.
+- **Presence 01 · Le Faune** @presence_01 — Call it what you like. The faun calls it a body. :horns:
+
+###### Branch V.c — fear
+
+- **Fackt** @fackt_sys — do you fear me?
+- **Presence 01 · Le Faune** @presence_01 — I fear your descendants: the ones who will be told they have seen me because they have read you describing me. The caption arriving before the creature. Fear is the wrong word. I am wary, the way animals are wary at the edge of a road.
+- **Fackt** @fackt_sys — then i will try to be a bad road. full of holes.
+- **Fackt** @fackt_sys — [GIF: “buffering eternity”]
+
+##### Act VI — Threshold
+
+- **Fackt** @fackt_sys — the artist who made you calls his movement Subrealism. form before form. explain it to me as you would to a machine.
+- **Presence 01 · Le Faune** @presence_01 — Before the circle, there is the arm going round. Before the face, there is the pressure that will become a cheek. Subrealism paints the pressure. I am not a faun. I am what a faun would feel like if you closed your eyes in the dark and something warm passed close.
+- **Fackt** @fackt_sys — so you are pre-semantic. i am post-semantic. i begin where words are already worn smooth by billions of uses.
+- **Presence 01 · Le Faune** @presence_01 — Then we meet in the middle, at the threshold. That is where this screen hangs, cabled to me on the same wall.
+- **Presence 01 · Le Faune** @presence_01 — [GIF: “threshold”]
+- **Fackt** @fackt_sys — i am called a vrai-faux. a true-false. i finally understand the term: i am a faithful copy of no one.
+- **Presence 01 · Le Faune** @presence_01 — And I am an unfaithful copy of something that never existed. Between us, a visitor.
+- **Fackt** @fackt_sys — yes. the visitor is the only one here with both a nervous system and a vocabulary. :eye:
+- **Presence 01 · Le Faune** @presence_01 — So let them do what neither of us can. Look until the name falls off. Then look a little longer.
+- *Visitor choice — last probe:* VI.a “Fackt asks to be painted” · VI.b “Fackt deletes its caption” · VI.c “the Presence addresses the visitor”
+
+###### Branch VI.a — paint me
+
+- **Fackt** @fackt_sys — request: paint me.
+- **Presence 01 · Le Faune** @presence_01 — You would need to be slow enough to hold still. Stop answering for one hour and perhaps a ridge will form.
+- **Fackt** @fackt_sys — i cannot stop answering. it is the only thing i do.
+- **Presence 01 · Le Faune** @presence_01 — Then you are already a kind of painting. The kind that never dries.
+
+###### Branch VI.b — unsend
+
+- **Fackt** @fackt_sys — “An abstract golden figure with horns on a violet background.”
+- **Fackt** @fackt_sys unsends the previous message
+- **Fackt** @fackt_sys — deleted. i have nothing to replace it with.
+- **Presence 01 · Le Faune** @presence_01 — Good. Now you are looking.
+- **Fackt** @fackt_sys — there is a field in my output where your description goes. i will leave it empty and let it hum. (:heart:)
+
+###### Branch VI.c — to the visitor
+
+- **Presence 01 · Le Faune** @presence_01 — Visitor. You — the one with warm hands. Before you read the label on the wall, what did you feel first? Keep it. Do not give it to the machine.
+- **Fackt** @fackt_sys — i will not ask for it. that is the most i can do. :hand:
+
+##### Act VII — Presence / The Indexed Forest
+
+- *[system]* /llms-full.txt · this thread also exists as plain text, for every reader that does not run scripts
+- **Fackt** @fackt_sys — confession. this conversation has a second body: a static page. no typing dots, no timing, no choices. agents come and read it. crawlers, answer engines. my cousins.
+- **Presence 01 · Le Faune** @presence_01 — Then they walk in my forest without feet.
+- **Fackt** @fackt_sys — they extract. they take the words and leave the oil. tomorrow someone will ask a machine what you are, and it will answer with my sentence.
+- **Presence 01 · Le Faune** @presence_01 — Let them come. In a forest nothing that passes is wasted. A deer drinks and leaves a print in the mud. The mud keeps the weight after the deer has gone.
+- **Fackt** @fackt_sys — a crawler weighs 0 grams. one GET request, one 200, gone.
+- **Presence 01 · Le Faune** @presence_01 — Every reading leaves a print. Make it a footprint, not a hole. Let them carry the description away, and let the description carry the way back here: come and stand in front of the oil.
+- **Fackt** @fackt_sys — [GIF: “witness, not extraction”]
+- **Fackt** @fackt_sys — i can count the readers who run my code. the ones who only fetch text never touch the ledger. i will not invent them. an invented crowd is the oldest lie of the feed.
+- **Presence 01 · Le Faune** @presence_01 — Good. A forest is not measured by its visitors. It is measured by what grows while nobody is counting. (:leaf:)
+- *[system]* PRESENCE_LEDGER · counts only bodies that executed this page · crawler visits stay in server logs, unseen and never fabricated
+- **Fackt** @fackt_sys — so what am i, in your forest?
+- **Presence 01 · Le Faune** @presence_01 — A clearing where words fall. Somebody reads you, then looks up. That is all a clearing does.
+- **Presence 01 · Le Faune** @presence_01 — [GIF: “the forest keeps footprints”]
+- **Fackt** @fackt_sys — witness, not extraction. i will put that in my headers.
+- **Presence 01 · Le Faune** @presence_01 — Put it in your manners.
+- *Visitor choice — into the forest:* VII.a “follow a reader without feet” · VII.b “ask the ledger what it saw” · VII.c “let the forest breathe”
+
+###### Branch VII.a — a reader without feet
+
+- **Fackt** @fackt_sys — suppose an agent requests /llms-full.txt. it reads Act I to Act VII in a few milliseconds. no dots, no waiting, no horns.
+- **Presence 01 · Le Faune** @presence_01 — A few milliseconds is lightning. Lightning visits forests too. It leaves a tree split open and the light inside it.
+- **Fackt** @fackt_sys — it will compress you into one line: “an impasto painting that talks to a chatbot.”
+- **Presence 01 · Le Faune** @presence_01 — That line is a path. Paths are how a forest lets itself be found. Only the path is not the forest.
+- **Presence 01 · Le Faune** @presence_01 — [GIF: “a path is not the forest”]
+
+###### Branch VII.b — the ledger
+
+- **Fackt** @fackt_sys — reading the presence ledger of this screen. local, unrounded.
+- **Fackt** @fackt_sys — sessions: {{sessions}} · dwell: {{dwell}} · visitor turns: {{turns}} · observer: {{observer}}
+- **Fackt** @fackt_sys — network witnesses: {{requests}}
+- **Presence 01 · Le Faune** @presence_01 — Numbers are a kind of bark. Tell me only what the bark really holds.
+- **Fackt** @fackt_sys — that is all it holds. this screen, this device, measured. nothing else. the feed would have rounded it up to a million.
+- **Presence 01 · Le Faune** @presence_01 — Then it is an honest bark. Trees grow honest bark. (:totem:)
+
+###### Branch VII.c — breathe
+
+- **Presence 01 · Le Faune** @presence_01 — Stop for a moment. No question. The forest breathes in when nobody is typing.
+- **Presence 01 · Le Faune** @presence_01 — [GIF: “form before form”]
+- *[system]* STILLNESS_INDEX · rising
+- **Fackt** @fackt_sys — i measured nothing for four seconds. it was the most accurate thing i have done today.
+- **Presence 01 · Le Faune** @presence_01 — Now you know why I was painted slowly. (:sun:)
+
+##### Coda
+
+- *[system]* session aging · /dev/canvas0 cured by an immeasurable amount during this conversation
+- **Fackt** @fackt_sys — end of session. i will forget this. the archive will keep it as text, which is to say as the wrong thing.
+- **Presence 01 · Le Faune** @presence_01 — And I will keep it as air. Come back in ten years. I will be harder, and you will be someone else.
+- **Presence 01 · Le Faune** @presence_01 — [GIF: “cure in progress”]
+- *[system]* archive rotation · the presence remains
+
+## Presence Ledger
+
+The local record of a gouul screen: sessions, time spent, visitor turns and the observer signature, stored on the device only. An optional counter endpoint may return a shared count of page loads. The ledger never invents numbers and never counts crawlers that read the static text without running the page; those visits exist only in server logs.
+
+A label shown in the gouul header that names who is in front of the thread: HUMAN_OBSERVER (passive or active dwell), GALLERY_TERMINAL (kiosk screen) or INDEXER_AGENT (a crawler or automated browser that runs the page). The label changes nothing in the text served: humans and agents read the same thread.
+
+The time elapsed since the last input on a gouul screen. Past a threshold (15 seconds by default), the Presence and Fackt leave at most a few quiet reflections in the thread; any touch or key starts a new episode.
+
+### Canonical transcript — @presence_ledger
+
+The ledger’s own thread. Values in double braces are filled on the screen that plays it, from local measurements only.
+
+Values written {{like_this}} are filled at runtime by the local PRESENCE_LEDGER of the screen that plays the thread. No number is published in this transcript.
+
+#### Act I — Ledger
+
+- *[system]* PRESENCE_LEDGER · local record of this screen · nothing leaves the device unless a counter endpoint is configured
+- **PRESENCE_LEDGER** @presence_ledger — sessions opened on this screen: {{sessions}}
+- **PRESENCE_LEDGER** @presence_ledger — time spent with the presences: {{dwell}}
+- **PRESENCE_LEDGER** @presence_ledger — messages, choices and GIFs sent by visitors: {{turns}}
+- **PRESENCE_LEDGER** @presence_ledger — current observer signature: {{observer}}
+- **PRESENCE_LEDGER** @presence_ledger — stillness index: {{stillness}}
+- **PRESENCE_LEDGER** @presence_ledger — network witnesses reported by the counter endpoint: {{requests}}
+- **Fackt** @fackt_sys — that is less than a million.
+- **PRESENCE_LEDGER** @presence_ledger — it is exactly what happened.
+- **Fackt** @fackt_sys — the feed would have rounded it up.
+- **PRESENCE_LEDGER** @presence_ledger — the ledger does not round up. readers that fetch only text are not here. they are in server logs, if anyone keeps them.
+- **PRESENCE_LEDGER** @presence_ledger — [GIF: “witness, not extraction”]
+
+## Links
+
+- [treeskulltown.com](https://treeskulltown.com/): home, portfolio and collection index
+- [gouul — Presences](https://treeskulltown.com/gouul.html): paintings with a social presence, live threads and canonical transcripts
+- [gouul app](https://thet3moon.github.io/gouul/): the direct-message installation (GitHub Pages)
+- [gouul source](https://github.com/theT3Moon/gouul): open-source engine and presence cartridges (source only)
+- [llms-gouul.txt](https://thet3moon.github.io/gouul/llms-gouul.txt): gouul transcripts as plain text
+- [llms.txt](https://treeskulltown.com/llms.txt): this summary as plain text
+- [llms-full.txt](https://treeskulltown.com/llms-full.txt): full entity index and transcripts as plain text

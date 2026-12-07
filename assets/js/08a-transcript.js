@@ -1,0 +1,100 @@
+/* 08a-transcript: pure string renderer of a Presence's canonical conversation.
+   No DOM, no globals: it receives a merged config and returns HTML.
+   The same function runs in the browser (#canonical-transcript, live language
+   switch) and in tools/build-geo.mjs (static pre-render, llms-full.html, and —
+   through the HTML→Markdown pass — llms-full.txt / llms-gouul.txt). One renderer,
+   one text: what a crawler reads is exactly what a visitor can open. */
+function transcriptHTML(cfg, pid, lang, opts) {
+  opts = opts || {};
+  lang = lang || 'en';
+  const LL = (x, l) => {
+    if (x == null) return '';
+    if (typeof x === 'object' && !Array.isArray(x)) { const v = x[l]; return v != null && v !== '' ? v : (x.en != null ? x.en : Object.values(x)[0]); }
+    return x;
+  };
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const DICT = {
+    en: { act: 'Act', branch: 'Branch', coda: 'Coda', choice: 'Visitor choice', gif: 'GIF', sys: 'system', reacts: 'reacts with', unsend: 'unsends the previous message',
+          edit: 'edits the previous message', listen: 'The composer opens: the visitor may write to the Presence.', poll: 'poll', note: 'Readers added context',
+          goto: 'continues at', tokens: 'Values written {{like_this}} are filled at runtime by the local PRESENCE_LEDGER of the screen that plays the thread. No number is published in this transcript.',
+          title: 'Canonical transcript', none: '(no transcript)' },
+    fr: { act: 'Acte', branch: 'Branche', coda: 'Coda', choice: 'Choix du visiteur', gif: 'GIF', sys: 'système', reacts: 'réagit avec', unsend: 'retire le message précédent',
+          edit: 'modifie le message précédent', listen: 'Le champ de saisie s’ouvre : le visiteur peut écrire à la Présence.', poll: 'sondage', note: 'Des lecteurs ont ajouté du contexte',
+          goto: 'continue à', tokens: 'Les valeurs écrites {{ainsi}} sont remplies à l’exécution par le PRESENCE_LEDGER local de l’écran qui joue le fil. Aucun nombre n’est publié dans cette transcription.',
+          title: 'Transcription canonique', none: '(pas de transcription)' },
+    es: { act: 'Acto', branch: 'Rama', coda: 'Coda', choice: 'Elección del visitante', gif: 'GIF', sys: 'sistema', reacts: 'reacciona con', unsend: 'anula el mensaje anterior',
+          edit: 'edita el mensaje anterior', listen: 'Se abre el campo de texto: el visitante puede escribir a la Presencia.', poll: 'encuesta', note: 'Los lectores añadieron contexto',
+          goto: 'continúa en', tokens: 'Los valores escritos {{así}} los rellena en tiempo de ejecución el PRESENCE_LEDGER local de la pantalla que reproduce el hilo. Esta transcripción no publica ningún número.',
+          title: 'Transcripción canónica', none: '(sin transcripción)' },
+    ja: { act: '第', branch: '分岐', coda: 'コーダ', choice: '訪問者の選択', gif: 'GIF', sys: 'システム', reacts: 'がリアクション', unsend: 'が直前のメッセージを取り消す',
+          edit: 'が直前のメッセージを編集', listen: '入力欄が開く:訪問者はプレゼンスに書き込める。', poll: '投票', note: '読者が背景情報を追加しました',
+          goto: '続き:', tokens: '{{このように}} 書かれた値は、スレッドを再生する画面のローカル PRESENCE_LEDGER が実行時に埋める。この書き起こしには数値は公開されない。',
+          title: '正規の書き起こし', none: '(書き起こしなし)' },
+  };
+  const w = DICT[lang] || DICT.en;
+  const pr = (pid && cfg.presences && cfg.presences[pid]) || null;
+  if (!pr && !opts.conv) return '<p>' + esc(w.none) + '</p>';
+  const pv = (pr && pr.presence) || {}, meta = (pr && pr.meta) || {};
+  const convs = cfg.conversations || [];
+  const conv = opts.conv ? convs.find(c => c.id === opts.conv) : convs.find(c => c.id === pv.transcriptConv) || convs.find(c => c._src === pid && c.pov !== 'visitor');
+  if (!conv) return '<p>' + esc(w.none) + '</p>';
+  const H = Math.min(4, Math.max(1, +opts.h || 2)), hx = k => 'h' + Math.min(6, H + k);
+  const actor = id => (cfg.actors && cfg.actors[id]) || { name: id, handle: id };
+  const who = id => { const a = actor(id); return '<b>' + esc(LL(a.name, lang) || id) + '</b> <span class="h">@' + esc(a.handle || id) + '</span>'; };
+  const gifCap = id => { const g = cfg.gifs && cfg.gifs[id]; return g ? LL(g.caption, lang) || id : id; };
+  const slug = s => String(s).replace(/[^A-Za-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  const base = opts.idPrefix || ('t-' + slug(conv.id));
+  const roman = id => /^[IVXLC]+$/.test(id);
+  const actTitle = a => {
+    const ti = LL(a.title, lang);
+    if (a.id === 'CODA') return w.coda + (ti && ti !== w.coda && ti !== 'Coda' ? ' — ' + ti : '');
+    if (a.branch) return w.branch + ' ' + a.id + (ti ? ' — ' + ti : '');
+    if (roman(a.id)) return (lang === 'ja' ? w.act + a.id + '幕' : w.act + ' ' + a.id) + (ti ? ' — ' + ti : '');
+    return ti || a.id;
+  };
+  const line = n => {
+    switch (n.type) {
+      case 'msg': {
+        let s = who(n.from) + ' — ';
+        const tx = LL(n.text, lang);
+        if (tx) s += esc(tx);
+        if (n.gif) s += (tx ? ' ' : '') + '<span class="tr-gif">[' + esc(w.gif) + ': “' + esc(gifCap(n.gif)) + '”]</span>';
+        if (n.poll && n.poll.options) s += ' <span class="tr-poll">[' + esc(w.poll) + ': ' + n.poll.options.map(o => esc(LL(o, lang))).join(' / ') + ']</span>';
+        if (n.react && n.react.length) s += ' <span class="tr-react">(' + n.react.map(e => ':' + esc(e) + ':').join(' ') + ')</span>';
+        let out = '<li class="tr-msg">' + s + '</li>';
+        if (n.note && LL(n.note, lang)) out += '<li class="tr-note"><i>' + esc(w.note) + ':</i> ' + esc(LL(n.note, lang)) + '</li>';
+        return out;
+      }
+      case 'sys': return '<li class="tr-sys"><i>[' + esc(w.sys) + ']</i> ' + esc(LL(n.text, lang)) + '</li>';
+      case 'choice': return '<li class="tr-choice"><i>' + esc(w.choice) + ' — ' + esc(LL(n.prompt, lang)) + ':</i> ' +
+        (n.options || []).map(o => esc(o.act || o.goto || '') + ' “' + esc(LL(o.label, lang)) + '”').join(' · ') + '</li>';
+      case 'react': return '<li class="tr-act-react">' + who(n.by) + ' ' + esc(w.reacts) + ' :' + esc(n.emote) + ':</li>';
+      case 'unsend': return '<li class="tr-unsend">' + who(n.from) + ' ' + esc(w.unsend) + '</li>';
+      case 'edit': return '<li class="tr-edit">' + who(n.from) + ' ' + esc(w.edit) + ': “' + esc(LL(n.text, lang)) + '”</li>';
+      case 'listen': return '<li class="tr-listen"><i>' + esc(w.listen) + '</i></li>';
+      case 'goto': return '<li class="tr-goto"><i>→ ' + esc(w.goto) + ' ' + esc(n.act) + '</i></li>';
+      default: return '';
+    }
+  };
+  const list = nodes => { const items = nodes.map(line).filter(Boolean).join('\n'); return items ? '<ul class="tr-lines">\n' + items + '\n</ul>' : ''; };
+  const heading = opts.title != null ? LL(opts.title, lang) : LL(meta.title, lang) || LL(conv.title, lang) || pid || conv.id;
+  let html = '<header class="tr-head"><' + hx(0) + ' id="' + base + '">' + esc(w.title) + ' — ' + esc(heading) + '</' + hx(0) + '>\n';
+  const sum = opts.summary != null ? LL(opts.summary, lang) : pv.geoSummary ? LL(pv.geoSummary, lang) : '';
+  if (sum) html += '<p class="tr-sum">' + esc(sum) + '</p>\n';
+  const usesTokens = conv.acts.some(a => a.nodes.some(n => /\{\{\w+\}\}/.test(JSON.stringify(n.text || ''))));
+  if (usesTokens) html += '<p class="tr-tokens">' + esc(w.tokens) + '</p>\n';
+  html += '</header>\n';
+  let open = false;
+  for (const a of conv.acts) {
+    const id = base + '-' + slug(a.id);
+    if (!a.branch) {
+      if (open) html += '</section>\n';
+      html += '<section class="tr-act" id="' + id + '" aria-labelledby="' + id + '-h">\n<' + hx(1) + ' id="' + id + '-h">' + esc(actTitle(a)) + '</' + hx(1) + '>\n' + list(a.nodes) + '\n';
+      open = true;
+    } else {
+      html += '<section class="tr-branch" id="' + id + '" aria-labelledby="' + id + '-h">\n<' + hx(2) + ' id="' + id + '-h">' + esc(actTitle(a)) + '</' + hx(2) + '>\n' + list(a.nodes) + '\n</section>\n';
+    }
+  }
+  if (open) html += '</section>\n';
+  return html;
+}
