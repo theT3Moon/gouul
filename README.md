@@ -15,7 +15,7 @@ Today, Gouul survives as a relic private-messaging network that should have disa
 Deux lieux, séparés. Pas-à-pas complet : **[UPLOAD.md](UPLOAD.md)**.
 
 - **GitHub `theT3Moon/gouul`** (ce dépôt, GitHub Pages activé) : l'app (`index.html`, `assets/`, `data/`, `presences/`, `llms-gouul.txt`, `404.html`), servie sur `https://thet3moon.github.io/gouul/`.
-- **treeskulltown.com** : seulement les fichiers de `site/` (`gouul.html`, `gouul.css`, `llms*`, `schema-graph.jsonld`, `sitemap-gouul.xml`) et `home.html`. Aucun JavaScript de l'app sur le site.
+- **treeskulltown.com** : seulement les fichiers HTML/CSS de `site/` (`gouul.html`, `gouul.css`, `llms.html`, `LLMS-full.html`, `llms-full.html`); `llms.txt`, `llms-full.txt` et `schema-graph.jsonld` sont à la racine du dépôt, servis par GitHub Pages et `home.html`. Aucun JavaScript de l'app sur le site.
 - **Toiles** : photos en raw dans `theT3Moon/treeskulltown-assets`.
 
 Contrôle avant envoi : `node tools/validate.mjs` (0 erreur) puis `node tools/build-geo.mjs`.

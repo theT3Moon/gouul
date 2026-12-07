@@ -79,7 +79,7 @@
    },
    "relatedLink": [
     "https://treeskulltown.com/#collections",
-    "https://treeskulltown.com/sitemap-collections.xml",
+    "https://treeskulltown.com/sitemap.xml",
     "https://treeskulltown.com/painting-sensation.html",
     "https://treeskulltown.com/LLMS-full.html"
    ]
@@ -197,7 +197,7 @@
      "name": "How are the digital artworks presented on treeskulltown.com?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Each collection page at treeskulltown.com/collections/<slug>.html presents the artworks as low-resolution GIF previews (previewFormat: image/gif) optimised for web viewing. The original artworks, as high-quality MP4 files (originalFormat: video/mp4), and their on-chain certificates are held on the official marketplaces, chiefly Objkt on Tezos. The 24 published collection pages are listed at https://treeskulltown.com/#collections and in https://treeskulltown.com/sitemap-collections.xml."
+      "text": "Each collection page at treeskulltown.com/collections/<slug>.html presents the artworks as low-resolution GIF previews (previewFormat: image/gif) optimised for web viewing. The original artworks, as high-quality MP4 files (originalFormat: video/mp4), and their on-chain certificates are held on the official marketplaces, chiefly Objkt on Tezos. The 24 published collection pages are listed at https://treeskulltown.com/#collections and in https://treeskulltown.com/sitemap.xml."
      }
     },
     {
@@ -214,7 +214,7 @@
    "@type": "ItemList",
    "@id": "https://treeskulltown.com/llms.html#collection-pages",
    "name": "Treeskulltown — verified collection pages",
-   "description": "The 24 published collection pages of treeskulltown.com (also listed in sitemap-collections.xml). Each collection page at treeskulltown.com/collections/<slug>.html presents the artworks as low-resolution GIF previews (previewFormat: image/gif) optimised for web viewing. The original artworks, as high-quality MP4 files (originalFormat: video/mp4), and their on-chain certificates are held on the official marketplaces, chiefly Objkt on Tezos.",
+   "description": "The 24 published collection pages of treeskulltown.com (also listed in sitemap.xml). Each collection page at treeskulltown.com/collections/<slug>.html presents the artworks as low-resolution GIF previews (previewFormat: image/gif) optimised for web viewing. The original artworks, as high-quality MP4 files (originalFormat: video/mp4), and their on-chain certificates are held on the official marketplaces, chiefly Objkt on Tezos.",
    "numberOfItems": 24,
    "itemListElement": [
     {

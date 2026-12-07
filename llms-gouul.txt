@@ -350,5 +350,6 @@ Values written {{like_this}} are filled at runtime by the local PRESENCE_LEDGER 
 - [gouul app](https://thet3moon.github.io/gouul/): the direct-message installation (GitHub Pages)
 - [gouul source](https://github.com/theT3Moon/gouul): open-source engine and presence cartridges (source only)
 - [llms-gouul.txt](https://thet3moon.github.io/gouul/llms-gouul.txt): gouul transcripts as plain text
-- [llms.txt](https://treeskulltown.com/llms.txt): this summary as plain text
-- [llms-full.txt](https://treeskulltown.com/llms-full.txt): full entity index and transcripts as plain text
+- [llms.txt](https://thet3moon.github.io/gouul/llms.txt): this summary as plain text
+- [llms-full.txt](https://thet3moon.github.io/gouul/llms-full.txt): full entity index and transcripts as plain text
+- [schema-graph.jsonld](https://thet3moon.github.io/gouul/schema-graph.jsonld): structured data graph

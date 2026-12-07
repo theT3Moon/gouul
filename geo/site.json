@@ -208,12 +208,12 @@
   },
   {
    "label": "llms.txt",
-   "url": "https://treeskulltown.com/llms.txt",
+   "url": "https://thet3moon.github.io/gouul/llms.txt",
    "note": "this summary as plain text"
   },
   {
    "label": "llms-full.txt",
-   "url": "https://treeskulltown.com/llms-full.txt",
+   "url": "https://thet3moon.github.io/gouul/llms-full.txt",
    "note": "full entity index and transcripts as plain text"
   },
   {
@@ -223,7 +223,7 @@
   },
   {
    "label": "schema-graph.jsonld",
-   "url": "https://treeskulltown.com/schema-graph.jsonld",
+   "url": "https://thet3moon.github.io/gouul/schema-graph.jsonld",
    "note": "structured data graph"
   }
  ],

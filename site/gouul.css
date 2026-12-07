@@ -81,3 +81,4 @@
   .gouul-transcripts .tr-sys, .gouul-transcripts .tr-choice, .gouul-transcripts .tr-listen { color:#999; font-size:.86em; }
   .gouul-transcripts .tr-gif, .gouul-transcripts .tr-react, .gouul-transcripts .tr-poll { color:#4d88b8; font:.78rem ui-monospace,Menlo,Consolas,monospace; }
   .gp-noscript { padding:20px; color:#ccc; }
+  .gp-halo { position:absolute; pointer-events:none; z-index:4; mix-blend-mode:screen; }

@@ -8,11 +8,11 @@
            geo/llms.ld.json, geo/llms-full.ld.json                 (their hand-maintained JSON-LD graphs)
    Writes  index.html            → JSON-LD @graph + static #canonical-transcript (between geo markers)
            site/gouul.html       → JSON-LD @graph + canonical transcripts of every presence (between geo markers)
-           site/llms.html, site/llms.txt                 (summary, HTML mirror and plain text, same source)
-           site/LLMS-full.html, site/llms-full.txt       (full index + transcripts + ledger, same source)
+           site/llms.html + llms.txt (repo root)          (summary, HTML mirror and plain text, same source)
+           site/LLMS-full.html + llms-full.txt (repo root) (full index + transcripts + ledger, same source)
            site/llms-full.html                           (lower-case alias → LLMS-full.html, hash preserved)
-           site/schema-graph.jsonld                      (Person, DefinedTermSet, VisualArtwork, WebApplication, FAQPage)
-           site/sitemap-gouul.xml                        (gouul.html + reference files, lastmod = revision)
+           schema-graph.jsonld (repo root, GitHub Pages)   (Person, DefinedTermSet, VisualArtwork, WebApplication, FAQPage)
+           sitemap: none here — Bootstrap Studio generates treeskulltown.com/sitemap.xml from every page of the design
            llms-gouul.txt                                (gouul only, served by GitHub Pages)
 
    Every .txt is produced from the HTML it mirrors (HTML → Markdown pass), so the two can not drift.
@@ -48,6 +48,7 @@ const REV = SITE.revision;
 const BASE = SITE.base;
 const ARTIST = SITE.identity.id;
 const G = SITE.gouul;
+const RAW = G.app; /* non-HTML reference files (.txt, .jsonld) are served by GitHub Pages: the host of treeskulltown.com accepts HTML/CSS only */
 
 /* merge (mirror of assets/js/06-store.js › merge) */
 function merge(net, presences) {
@@ -202,11 +203,11 @@ function head({ title, desc, canonical: can, alternates = [] }) {
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="author" content="${esc(SITE.identity.name)}">
 <link rel="canonical" href="${esc(can)}">
-<link rel="alternate" type="text/plain" href="${BASE}llms.txt" title="llms.txt">
-<link rel="alternate" type="text/plain" href="${BASE}llms-full.txt" title="llms-full.txt">
+<link rel="alternate" type="text/plain" href="${RAW}llms.txt" title="llms.txt">
+<link rel="alternate" type="text/plain" href="${RAW}llms-full.txt" title="llms-full.txt">
 ${alternates.map(a => `<link rel="alternate" type="${a.type}" href="${esc(a.href)}" title="${esc(a.title)}">`).join('\n')}
-<link rel="alternate" type="application/ld+json" href="${BASE}schema-graph.jsonld" title="schema graph">
-<link rel="sitemap" type="application/xml" title="Sitemap Collections Treeskulltown" href="${BASE}sitemap-collections.xml">
+<link rel="alternate" type="application/ld+json" href="${RAW}schema-graph.jsonld" title="schema graph">
+<link rel="sitemap" type="application/xml" title="Sitemap Treeskulltown" href="${BASE}sitemap.xml">
 ${og('og:type', 'website')}
 ${og('og:site_name', 'Treeskulltown')}
 ${og('og:locale', 'en_US')}
@@ -227,7 +228,7 @@ ${CSS}
 </style>`;
 }
 function topbar(cur) {
-  const links = [['home', BASE], ['llms.html', BASE + 'llms.html'], ['LLMS-full.html', BASE + 'LLMS-full.html'], ['llms.txt', BASE + 'llms.txt'], ['llms-full.txt', BASE + 'llms-full.txt'], ['gouul', G.page]];
+  const links = [['home', BASE], ['llms.html', BASE + 'llms.html'], ['LLMS-full.html', BASE + 'LLMS-full.html'], ['llms.txt', RAW + 'llms.txt'], ['llms-full.txt', RAW + 'llms-full.txt'], ['gouul', G.page]];
   return `<a class="skip" href="#main">Skip to content</a>
 <header class="bar" role="banner"><span class="pr">#!</span><span>treeskulltown</span><span class="path">~/${esc(cur)}</span>
 <nav aria-label="Reference files">${links.map(([t, u]) => `<a href="${u}"${t === cur ? ' aria-current="page"' : ''}>${esc(t)}</a>`).join('')}</nav></header>`;
@@ -299,7 +300,7 @@ ${pageHead(SITE.ledes.llms, `Canonical reference · Summary for AI systems · re
 ${toc}
 ${body}
 </main>
-${footer(`This page mirrors <a href="${BASE}llms.txt">llms.txt</a> for Treeskulltown, Subrealism and gouul. Last updated ${REV}, synchronised with <a href="${BASE}sitemap-collections.xml">sitemap-collections.xml</a> (${SITE.facts.collectionPages} collection pages). ${genNote}`)}
+${footer(`This page mirrors <a href="${RAW}llms.txt">llms.txt</a> for Treeskulltown, Subrealism and gouul. Last updated ${REV}, synchronised with <a href="${BASE}sitemap.xml">sitemap.xml</a> (${SITE.facts.collectionPages} collection pages). ${genNote}`)}
 </body>
 </html>`;
   return html;
@@ -339,7 +340,7 @@ ${pageHead(SITE.ledes.full, `Canonical reference · Single source of truth · En
 ${toc}
 ${body}
 </main>
-${footer(`Revision ${REV}. Synchronised with sitemap-collections.xml (${SITE.facts.collectionPages} collection pages). Hashtag anchors are stable ids (<code>#ConceptName</code> or <code>#lex-normalisedtag</code>). Plain-text mirror: <a href="${BASE}llms-full.txt">llms-full.txt</a>. ${genNote}`)}
+${footer(`Revision ${REV}. Synchronised with sitemap.xml (${SITE.facts.collectionPages} collection pages). Hashtag anchors are stable ids (<code>#ConceptName</code> or <code>#lex-normalisedtag</code>). Plain-text mirror: <a href="${BASE}llms-full.txt">llms-full.txt</a>. ${genNote}`)}
 </body>
 </html>`;
 }
@@ -475,23 +476,19 @@ ${transcriptHTML(CFG, id, 'en', { idPrefix: 'transcript-' + id + '-t', h: 3 })}
 </article>`).join('\n'));
 const llmsHtml = buildLlms(), fullHtml = buildFull();
 put('site/llms.html', llmsHtml);
-put('site/llms.txt', toMarkdown(mainOf(llmsHtml), BASE + 'llms.html'));
+put('llms.txt', toMarkdown(mainOf(llmsHtml), BASE + 'llms.html'));
 put('site/LLMS-full.html', fullHtml);
-put('site/llms-full.txt', toMarkdown(mainOf(fullHtml), BASE + 'LLMS-full.html'));
+put('llms-full.txt', toMarkdown(mainOf(fullHtml), BASE + 'LLMS-full.html'));
 put('site/llms-full.html', `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>LLMS-full.html</title>
 <meta name="robots" content="noindex, follow"><link rel="canonical" href="${BASE}LLMS-full.html">
 <meta http-equiv="refresh" content="0; url=${BASE}LLMS-full.html">
 <script>location.replace('${BASE}LLMS-full.html' + location.hash);</script></head>
 <body style="background:#0a0a0e;color:#e8dcc8;font:14px monospace"><p>Moved to <a style="color:#d89b3c" href="${BASE}LLMS-full.html">LLMS-full.html</a> (anchors are preserved).</p></body></html>`);
-put('site/schema-graph.jsonld', JSON.stringify({ '@context': 'https://schema.org', '@graph': JSON.parse(facts(JSON.stringify([
+put('schema-graph.jsonld', JSON.stringify({ '@context': 'https://schema.org', '@graph': JSON.parse(facts(JSON.stringify([
   ldPerson, extendTermSet(clone((rj('geo/llms.ld.json')['@graph'] || []).find(n => n['@type'] === 'DefinedTermSet') || { '@type': 'DefinedTermSet', '@id': `${BASE}llms.html#core-terms`, name: 'Subrealism core terms', creator: { '@id': ARTIST } })),
-  SUBREALISM, PROTOFORM, PRESENCE_CONCEPT, GOUUL_WORK, ...PIDS.map(artwork), ...PIDS.map(transcriptNode), APP, FAQ(`${BASE}schema-graph.jsonld#faq`)]))) }, null, 1));
+  SUBREALISM, PROTOFORM, PRESENCE_CONCEPT, GOUUL_WORK, ...PIDS.map(artwork), ...PIDS.map(transcriptNode), APP, FAQ(`${RAW}schema-graph.jsonld#faq`)]))) }, null, 1));
 put('llms-gouul.txt', buildGouulDoc());
-put('site/sitemap-gouul.xml', `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[G.page, BASE + 'llms.html', BASE + 'LLMS-full.html', BASE + 'llms.txt', BASE + 'llms-full.txt'].map(u => `  <url><loc>${u}</loc><lastmod>${REV}</lastmod></url>`).join('\n')}
-</urlset>`);
 
 /* ------------------------------------------------------------ checks */
 const problems = [];

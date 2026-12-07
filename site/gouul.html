@@ -267,7 +267,7 @@
 }
 </script>
 <!-- geo:jsonld:end -->
-<link rel="alternate" type="text/plain" href="https://treeskulltown.com/llms.txt" title="llms.txt">
+<link rel="alternate" type="text/plain" href="https://thet3moon.github.io/gouul/llms.txt" title="llms.txt">
 <link rel="alternate" type="text/plain" href="https://thet3moon.github.io/gouul/llms-gouul.txt" title="gouul for language models">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="gouul.css?v=3">
@@ -702,6 +702,128 @@
     <div class="footer-legal"><a href="terms.html">Terms of Service</a> / <a href="privacy.html">Privacy Policy</a></div>
   </footer>
 
+<script id="gouul-halo">
+/* ---- HALO: a white light that lives in the painting's white margin and follows the thread ----
+   One canvas per painting, laid over the figure (pointer-events: none, screen blend).
+   - The white band is measured on the photo itself (CORS copy of the raw image, 4 edges scanned
+     inward until the paper ends); fallback 2.2 % of the short side.
+   - The light travels on the mid-line of that band (a closed rectangular loop, parameter s ∈ [0,1)).
+   - Thread pulses from the iframe drive it:
+       presence typing → breathes faster · presence speaks → one fast lap, brightness ∝ length
+       Fackt / other speaks → glides to the side facing the network and pulses there (it listens)
+       visitor writes → white flash · stillness reflection → dims, slows to a crawl
+   - prefers-reduced-motion: a still, softly breathing glow; offscreen or hidden tab: no frames. */
+(function () {
+  'use strict';
+  var HALOS = [], reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, PAD = 46;
+  function lum(d, i) { return .2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2]; }
+  function measure(src, done) {
+    var im = new Image(); im.crossOrigin = 'anonymous';
+    im.onload = function () {
+      try {
+        var W = 240, H = Math.max(1, Math.round(W * im.naturalHeight / im.naturalWidth)), c = document.createElement('canvas');
+        c.width = W; c.height = H; var x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, W, H);
+        var d = x.getImageData(0, 0, W, H).data, px = function (X, Y) { return (Y * W + X) * 4; };
+        var isPaper = function (i) { var r = d[i], g = d[i + 1], b = d[i + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b); return lum(d, i) > 150 && mx - mn < 60; };
+        var scan = function (n, step) { var out = []; for (var k = 0; k < 9; k++) { var t = .2 + k * .075, depth = 0; while (depth < n * .2 && isPaper(step(t, depth))) depth++; out.push(depth); } out.sort(function (a, b) { return a - b; }); return out[4]; };
+        var top = scan(H, function (t, k) { return px(Math.round(t * (W - 1)), k); }), bottom = scan(H, function (t, k) { return px(Math.round(t * (W - 1)), H - 1 - k); });
+        var left = scan(W, function (t, k) { return px(k, Math.round(t * (H - 1))); }), right = scan(W, function (t, k) { return px(W - 1 - k, Math.round(t * (H - 1))); });
+        var B = { t: top / H, r: right / W, b: bottom / H, l: left / W }, vals = [B.t, B.r, B.b, B.l].filter(function (v) { return v > .004; }).sort();
+        var med = vals.length ? vals[vals.length >> 1] : 0;   /* a side lost in shadow or glare borrows the typical band width */
+        ['t', 'r', 'b', 'l'].forEach(function (k) { if (med && B[k] < med * .45) B[k] = med; });
+        done(med ? B : null);
+      } catch (e) { done(null); }
+    };
+    im.onerror = function () { done(null); };
+    im.src = src;
+  }
+  function Halo(img) {
+    var fig = img.parentNode, cv = document.createElement('canvas'), ctx = cv.getContext('2d');
+    cv.className = 'gp-halo'; cv.setAttribute('aria-hidden', 'true'); fig.appendChild(cv);
+    var S = { s: Math.random(), v: .010, vBase: .010, g: .35, gBase: .35, lap: 0, target: null, hold: 0, flash: 0, band: null, w: 0, h: 0, dpr: 1, seen: true, last: 0 };
+    measure(img.currentSrc || img.src, function (b) { S.band = b; });
+    function layout() {
+      var w = img.offsetWidth, h = img.offsetHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (w === S.w && h === S.h && dpr === S.dpr) return;
+      S.w = w; S.h = h; S.dpr = dpr;
+      cv.style.left = (img.offsetLeft - PAD) + 'px'; cv.style.top = (img.offsetTop - PAD) + 'px';
+      cv.style.width = (w + 2 * PAD) + 'px'; cv.style.height = (h + 2 * PAD) + 'px';
+      cv.width = Math.round((w + 2 * PAD) * dpr); cv.height = Math.round((h + 2 * PAD) * dpr);
+    }
+    function loop() {   /* mid-line of the white band, in canvas px */
+      var b = S.band || { t: .022, r: .022, b: .022, l: .022 }, w = S.w, h = S.h, k = Math.min(w, h) * .022;
+      var t = (b.t * h || k) / 2, r = (b.r * w || k) / 2, bo = (b.b * h || k) / 2, l = (b.l * w || k) / 2;
+      return { x0: PAD + l, y0: PAD + t, x1: PAD + w - r, y1: PAD + h - bo, th: Math.max(3, Math.min(b.t * h, b.r * w, b.b * h, b.l * w) || k) };
+    }
+    function at(L, s) {
+      var W = L.x1 - L.x0, H = L.y1 - L.y0, P = 2 * (W + H), d = ((s % 1) + 1) % 1 * P;
+      if (d < W) return [L.x0 + d, L.y0]; d -= W;
+      if (d < H) return [L.x1, L.y0 + d]; d -= H;
+      if (d < W) return [L.x1 - d, L.y1]; d -= W;
+      return [L.x0, L.y1 - d];
+    }
+    function facing(L) { var W = L.x1 - L.x0, H = L.y1 - L.y0, P = 2 * (W + H); return (W + H * .5) / P; } /* middle of the right edge: towards the network */
+    function frame(now) {
+      if (!S.seen || document.hidden) { S.last = 0; return requestAnimationFrame(frame); }
+      layout(); if (!S.w) return requestAnimationFrame(frame);
+      var dt = S.last ? Math.min(.05, (now - S.last) / 1000) : .016; S.last = now;
+      var L = loop();
+      /* motion */
+      if (reduce) { S.v = 0; }
+      else if (S.lap > 0) { var step = Math.min(S.lap, dt * .42); S.s += step; S.lap -= step; }
+      else if (S.target != null) { var d = ((S.target - S.s) % 1 + 1.5) % 1 - .5; S.s += d * Math.min(1, dt * 2.2); if (Math.abs(d) < .002) { S.hold -= dt; if (S.hold <= 0) S.target = null; } }
+      else S.s += S.v * dt;
+      S.v += (S.vBase - S.v) * Math.min(1, dt * .6); S.g += (S.gBase - S.g) * Math.min(1, dt * .5); S.flash = Math.max(0, S.flash - dt * 1.6);
+      var breath = .82 + .18 * Math.sin(now / (reduce ? 2600 : 1400)), G = Math.min(1.4, S.g * breath + S.flash);
+      /* draw */
+      var c = ctx, dpr = S.dpr; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, S.w + 2 * PAD, S.h + 2 * PAD);
+      c.globalCompositeOperation = 'lighter';
+      if (S.flash > .02 || G > .7) {   /* the whole band glows a little when the painting speaks or a visitor writes */
+        c.lineWidth = L.th; c.strokeStyle = 'rgba(255,255,255,' + (.10 * Math.min(1, S.flash + (G - .7))).toFixed(3) + ')';
+        c.shadowColor = 'rgba(255,250,235,.9)'; c.shadowBlur = 18; c.strokeRect(L.x0, L.y0, L.x1 - L.x0, L.y1 - L.y0); c.shadowBlur = 0;
+      }
+      var N = reduce ? 1 : 26, per = 2 * ((L.x1 - L.x0) + (L.y1 - L.y0)), gap = 7 / per;
+      for (var i = N - 1; i >= 0; i--) {
+        var p = at(L, S.s - i * gap * (1 + S.v * 40)), a = (1 - i / N), r = (L.th * 1.25 + 7 * G) * (.45 + .55 * a);
+        var gr = c.createRadialGradient(p[0], p[1], 0, p[0], p[1], r * 3);
+        gr.addColorStop(0, 'rgba(255,255,255,' + (.85 * a * a * G).toFixed(3) + ')');
+        gr.addColorStop(.25, 'rgba(255,246,228,' + (.35 * a * a * G).toFixed(3) + ')');
+        gr.addColorStop(1, 'rgba(255,240,220,0)');
+        c.fillStyle = gr; c.beginPath(); c.arc(p[0], p[1], r * 3, 0, 6.2832); c.fill();
+      }
+      requestAnimationFrame(frame);
+    }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { S.seen = es[0].isIntersecting; }, { threshold: 0 }).observe(fig);
+    requestAnimationFrame(frame);
+    return {
+      img: img, state: S,
+      pulse: function (d) {
+        var chars = Math.min(400, +d.chars || 0);
+        switch (d.ev) {
+          case 'typing': if (d.kind === 'presence') { S.vBase = .010; S.v = .05; S.g = Math.max(S.g, .6); } else { S.target = facing(loop()); S.hold = 1.2; S.g = Math.max(S.g, .5); } break;
+          case 'say':
+            if (d.kind === 'presence') { S.target = null; S.lap = Math.max(S.lap, chars > 140 ? 2 : 1); S.g = .8 + chars / 500; }
+            else { S.target = facing(loop()); S.hold = 2.4; S.g = Math.max(S.g, .45 + chars / 900); }
+            break;
+          case 'visitor': S.flash = 1; S.v = .08; break;
+          case 'still': S.target = null; S.v = .002; S.g = .2; S.gBase = .28; setTimeout(function () { S.gBase = .35; }, 9000); break;
+        }
+      }
+    };
+  }
+  window.GOUUL_HALO = {
+    attach: function (img) {
+      if (!img || img.__halo || img.classList.contains('missing')) return;
+      img.__halo = Halo(img); HALOS.push(img.__halo);
+    },
+    pulse: function (frameEl, d) {
+      var stage = frameEl && frameEl.closest('.gouul-stage'), img = stage && stage.querySelector('.gp-canvas img');
+      if (img && img.__halo) img.__halo.pulse(d);
+    }
+  };
+})();
+
+</script>
 <script id="gouul-page">
 /* gouul page controller — treeskulltown.com/gouul.html
    1. language switch (EN/FR/ES/JA) for curatorial text + every embedded network (postMessage)
@@ -741,6 +863,7 @@
     if (!frame) return;
     if (d.type === 'ready' && d.lang !== lang) post(frame, { type: 'lang', lang: lang });
     if (d.type === 'lang' && d.lang !== lang) setLang(d.lang, frame);
+    if (d.type === 'pulse' && window.GOUUL_HALO) GOUUL_HALO.pulse(frame, d);
   });
 
   /* ---- cable: painting → network ---- */
@@ -780,7 +903,9 @@
     var img = post.querySelector('.gp-canvas img');
     if (img) {
       var fail = function () { img.classList.add('missing'); if (!img.parentNode.querySelector('.ghost')) img.parentNode.insertBefore(mlGhost(), img); requestAnimationFrame(drawAll); };
-      if (img.complete && img.naturalWidth === 0 && img.src) fail(); img.addEventListener('error', fail); img.addEventListener('load', function () { requestAnimationFrame(drawAll); });
+      var halo = function () { if (window.GOUUL_HALO && img.naturalWidth) GOUUL_HALO.attach(img); };
+      if (img.complete && img.naturalWidth === 0 && img.src) fail(); else if (img.complete) halo();
+      img.addEventListener('error', fail); img.addEventListener('load', function () { halo(); requestAnimationFrame(drawAll); });
     }
     var f = post.querySelector('iframe'); if (f && io) io.observe(f);
   }

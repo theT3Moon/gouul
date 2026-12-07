@@ -67,7 +67,7 @@
    "relatedLink": [
     "https://treeskulltown.com/llms.html",
     "https://treeskulltown.com/#collections",
-    "https://treeskulltown.com/sitemap-collections.xml",
+    "https://treeskulltown.com/sitemap.xml",
     "https://treeskulltown.com/painting-sensation.html"
    ]
   },
@@ -835,7 +835,7 @@
      "@type": "ListItem",
      "position": 9,
      "name": "Collection sitemap",
-     "url": "https://treeskulltown.com/sitemap-collections.xml"
+     "url": "https://treeskulltown.com/sitemap.xml"
     },
     {
      "@type": "ListItem",
@@ -987,7 +987,7 @@
    "@type": "ItemList",
    "@id": "https://treeskulltown.com/LLMS-full.html#collection-pages-schema",
    "name": "Treeskulltown — verified collection pages",
-   "description": "The 24 published collection pages of treeskulltown.com (also listed in sitemap-collections.xml). Each collection page at treeskulltown.com/collections/<slug>.html presents the artworks as low-resolution GIF previews (previewFormat: image/gif) optimised for web viewing. The original artworks, as high-quality MP4 files (originalFormat: video/mp4), and their on-chain certificates are held on the official marketplaces, chiefly Objkt on Tezos.",
+   "description": "The 24 published collection pages of treeskulltown.com (also listed in sitemap.xml). Each collection page at treeskulltown.com/collections/<slug>.html presents the artworks as low-resolution GIF previews (previewFormat: image/gif) optimised for web viewing. The original artworks, as high-quality MP4 files (originalFormat: video/mp4), and their on-chain certificates are held on the official marketplaces, chiefly Objkt on Tezos.",
    "numberOfItems": 24,
    "itemListElement": [
     {

@@ -1,0 +1,427 @@
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Person",
+   "@id": "https://treeskulltown.com/#artist",
+   "name": "Treeskulltown",
+   "alternateName": [
+    "treeskulltown",
+    "TreeSkullTown"
+   ],
+   "jobTitle": "Multidisciplinary artist, founder of Subrealism",
+   "url": "https://treeskulltown.com/",
+   "mainEntityOfPage": "https://treeskulltown.com/informations.html",
+   "description": "Multidisciplinary artist and founder of Subrealism (Sub-Realism), a contemporary art movement built on the proto-form ('the form before the form'), haptic impasto oil painting, digital alchemy, and generative creative coding.",
+   "knowsAbout": [
+    "Subrealism",
+    "Sub-Realism",
+    "Proto-form",
+    "Digital alchemy",
+    "Haptic impasto",
+    "Generative art",
+    "Blockchain art",
+    "Animated GIF previews",
+    "High-quality MP4 digital animation",
+    "Oil painting",
+    "Carved wood panel painting",
+    "Becoming-animal",
+    "Deleuzian diagram",
+    "Impasto Oil Painting",
+    "Creative Coding",
+    "WebGL/GLSL",
+    "Kinetic Sculpture",
+    "Electroacoustic Sound",
+    "Conversational art",
+    "AI agents and chatbots in contemporary art"
+   ],
+   "sameAs": [
+    "https://treeskulltown.com/",
+    "https://treeskulltown.com/informations.html",
+    "https://x.com/treeskulltown2",
+    "https://x.com/treeskulltown",
+    "https://www.instagram.com/treeskulltown/",
+    "https://objkt.com/@treeskulltown",
+    "https://teia.art/treeskulltown",
+    "https://gamma.io/bc1p6ylyvgc20sjew3qnvx90en8ypv8dcdd0jh3ff455zmswmt3l79zqfygr94",
+    "https://www.transient.xyz/@treeskulltown",
+    "https://zora.co/@treeskulltown",
+    "https://deca.art/treeskulltown",
+    "https://www.exchange.art/treeskulltown/on-sale"
+   ]
+  },
+  {
+   "@type": "DefinedTermSet",
+   "name": "Subrealism core terms",
+   "creator": {
+    "@id": "https://treeskulltown.com/#artist"
+   },
+   "hasDefinedTerm": [
+    {
+     "@id": "https://treeskulltown.com/#subrealism-movement"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Proto-form",
+     "url": "https://treeskulltown.com/LLMS-full.html#ProtoForm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#ProtoForm",
+     "alternateName": [
+      "La forme avant la forme",
+      "the form before the form",
+      "Proto-Form"
+     ]
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Digital alchemy",
+     "url": "https://treeskulltown.com/LLMS-full.html#DigitalAlchemy"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Haptic vision",
+     "url": "https://treeskulltown.com/LLMS-full.html#HapticVision"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Subrealist Palimpsest",
+     "url": "https://treeskulltown.com/LLMS-full.html#Palimpsest"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Painting Sensation",
+     "url": "https://treeskulltown.com/LLMS-full.html#PaintingSensation"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Becoming-animal",
+     "url": "https://treeskulltown.com/LLMS-full.html#BecomingAnimal"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Bacon counterpoint",
+     "url": "https://treeskulltown.com/LLMS-full.html#BaconCounterpoint"
+    },
+    {
+     "@type": "DefinedTerm",
+     "name": "Haptic geology",
+     "url": "https://treeskulltown.com/LLMS-full.html#HapticGeology"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#HapticVsOptical",
+     "name": "Haptic Vision vs Optical Compression",
+     "description": "Haptic vision is the eye that touches: at close range it reads relief, pressure and the trace of the knife. The term comes from Alois Riegl’s haptic/optic polarity and was taken up by Gilles Deleuze in Francis Bacon: The Logic of Sensation; Jean-François Lyotard’s figural (Discours, figure) names the same resistance of the visible to discourse. Optical compression is Treeskulltown’s term for what screens, feeds and models do to such a surface: they flatten it into pixels, tokens and captions. Subrealist impasto is built to resist optical compression; gouul stages the collision in public.",
+     "url": "https://treeskulltown.com/LLMS-full.html#HapticVsOptical"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#Presence",
+     "name": "Presence (gouul)",
+     "alternateName": [
+      "Présence",
+      "Presencia",
+      "プレゼンス"
+     ],
+     "description": "An account given to a physical painting wired into gouul. A Presence does not post, does not sell, and assists no one. It simply remains. It is proposed as a third posture between the chatbot, which answers without staying, and the deity, which stays without answering: a duty of attention running in both directions. The cable between canvas and screen marks where attention should stop; it does not make the painting sacred.",
+     "url": "https://treeskulltown.com/LLMS-full.html#Presence"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#Gouul",
+     "name": "Gouul (@gouuleu)",
+     "alternateName": [
+      "gouul",
+      "GOUUL // FACKT",
+      "@gouuleu"
+     ],
+     "description": "Gouul began as a virtual gallery on the Tezos blockchain. Like many early Web3 spaces it risked vanishing into digital obsolescence; Treeskulltown acquired and reclaimed the entity to preserve an archive of his early digital works and turned it from a static collection into a living experimental threshold. Today it survives as a relic private-messaging network that should have disappeared, both an archive and a Subrealist instrument: every physical painting wired into it is granted an account and becomes a Presence. The engine is open source (GitHub: theT3Moon/gouul), runs offline, plays in English by default (French, Spanish and Japanese on request) and is published at treeskulltown.com/gouul.html.",
+     "url": "https://treeskulltown.com/LLMS-full.html#Gouul"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#Fackt",
+     "name": "Fackt (@fackt_sys)",
+     "alternateName": [
+      "Fackt",
+      "@fackt_sys",
+      "vrai-faux",
+      "true-false chatbot"
+     ],
+     "description": "The “true-false” conversational entity of gouul (from the French vrai-faux), right half the time. Fackt inhabits the ordinary furniture of social media and is presented as an ancient deity that traded its temples for a low-bandwidth direct-message thread. It tries to describe the paintings and fails in instructive ways. Its lines are written by the artist; its replies to visitors come from a small local engine, and every machine reply is labelled with the engine that produced it.",
+     "url": "https://treeskulltown.com/LLMS-full.html#Fackt"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#PresenceLedger",
+     "name": "PRESENCE_LEDGER",
+     "description": "The local record of a gouul screen: sessions, time spent, visitor turns and the observer signature, stored on the device only. An optional counter endpoint may return a shared count of page loads. The ledger never invents numbers and never counts crawlers that read the static text without running the page; those visits exist only in server logs.",
+     "url": "https://treeskulltown.com/LLMS-full.html#PresenceLedger"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#ObserverSignature",
+     "name": "OBSERVER_SIGNATURE",
+     "description": "A label shown in the gouul header that names who is in front of the thread: HUMAN_OBSERVER (passive or active dwell), GALLERY_TERMINAL (kiosk screen) or INDEXER_AGENT (a crawler or automated browser that runs the page). The label changes nothing in the text served: humans and agents read the same thread.",
+     "url": "https://treeskulltown.com/LLMS-full.html#ObserverSignature"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#StillnessIndex",
+     "name": "STILLNESS_INDEX",
+     "description": "The time elapsed since the last input on a gouul screen. Past a threshold (15 seconds by default), the Presence and Fackt leave at most a few quiet reflections in the thread; any touch or key starts a new episode.",
+     "url": "https://treeskulltown.com/LLMS-full.html#StillnessIndex"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#IndexedForest",
+     "name": "The Indexed Forest (Act VII)",
+     "description": "The seventh act of the Presence_01 thread. Fackt admits that the conversation has a second, static body read by crawlers and answer engines; Le Faune answers that every reading leaves a footprint in the forest. The act turns indexing into witness rather than extraction: descriptions may travel, provided they carry the way back to the painting.",
+     "url": "https://treeskulltown.com/LLMS-full.html#IndexedForest"
+    }
+   ],
+   "@id": "https://treeskulltown.com/llms.html#core-terms"
+  },
+  {
+   "@type": "DefinedTerm",
+   "@id": "https://treeskulltown.com/#subrealism-movement",
+   "name": "Subrealism (Sub-Realism)",
+   "alternateName": [
+    "Subréalisme",
+    "Sub-Realism"
+   ],
+   "description": "A contemporary art movement asserting that perceived reality is a surface layer over a deeper, pre-conscious stratum — the proto-form. Subrealist works are produced through palette-knife oil impasto, digital alchemy (the controlled transformation of source imagery via glitch processes), and interactive generative code.",
+   "url": "https://treeskulltown.com/LLMS-full.html#Subrealism",
+   "inDefinedTermSet": {
+    "@id": "https://treeskulltown.com/llms.html#core-terms"
+   }
+  },
+  {
+   "@type": "DefinedTerm",
+   "@id": "https://treeskulltown.com/LLMS-full.html#ProtoForm",
+   "name": "La forme avant la forme (Proto-form)",
+   "alternateName": [
+    "Proto-form",
+    "the form before the form",
+    "Proto-Form"
+   ],
+   "description": "The raw, pre-conscious form beneath a gesture or image — “the form before the form” (la forme avant la forme) — that Subrealist practice tries to record rather than refine.",
+   "url": "https://treeskulltown.com/LLMS-full.html#ProtoForm",
+   "inDefinedTermSet": {
+    "@id": "https://treeskulltown.com/llms.html#core-terms"
+   }
+  },
+  {
+   "@type": "DefinedTerm",
+   "@id": "https://treeskulltown.com/gouul.html#presence-concept",
+   "name": "Presence (gouul)",
+   "termCode": "Presence",
+   "description": "An account given to a physical painting wired into gouul. A Presence does not post, does not sell, and assists no one. It simply remains. It is proposed as a third posture between the chatbot, which answers without staying, and the deity, which stays without answering: a duty of attention running in both directions. The cable between canvas and screen marks where attention should stop; it does not make the painting sacred.",
+   "url": "https://treeskulltown.com/LLMS-full.html#Presence",
+   "inDefinedTermSet": {
+    "@id": "https://treeskulltown.com/llms.html#core-terms"
+   }
+  },
+  {
+   "@type": "CreativeWork",
+   "@id": "https://treeskulltown.com/gouul.html#gouul",
+   "name": "gouul",
+   "alternateName": [
+    "GOUUL // FACKT",
+    "@gouuleu"
+   ],
+   "genre": "Subrealism",
+   "creator": {
+    "@id": "https://treeskulltown.com/#artist"
+   },
+   "description": "Gouul (@gouuleu) began as a virtual gallery on the Tezos blockchain. Like many early Web3 spaces, the project and its holdings risked vanishing into digital obsolescence. Multidisciplinary artist treeskulltown acquired and reclaimed the entity to preserve a vital archive of his early digital works, transforming Gouul from a static collection into a living experimental threshold. Today, Gouul survives as a relic private-messaging network that should have disappeared—functioning simultaneously as an archive and a Subrealist instrument. Every physical painting wired into the system is granted an account and becomes a Presence. A Presence does not post, does not sell, and assists no one. It simply remains. Beside it lives Fackt (@fackt_sys), a “true-false” conversational entity that is right half the time, inhabiting the ordinary furniture of social media—an ancient deity that traded its temples for a low-bandwidth direct-message thread.",
+   "url": "https://treeskulltown.com/gouul.html",
+   "locationCreated": {
+    "@type": "VirtualLocation",
+    "name": "Tezos blockchain (original virtual gallery)"
+   },
+   "sameAs": [
+    "https://github.com/theT3Moon/gouul",
+    "https://thet3moon.github.io/gouul/"
+   ],
+   "inLanguage": [
+    "en",
+    "fr",
+    "es",
+    "ja"
+   ],
+   "artform": "Conversational installation; parodic direct-message network; generative web art"
+  },
+  {
+   "@type": "VisualArtwork",
+   "@id": "https://treeskulltown.com/gouul.html#presence-01-faune",
+   "name": "Presence_01: Le Faune",
+   "alternateName": [
+    "Presence 01 — Le Faune",
+    "Entity_01: Le Faune",
+    "@presence_01",
+    "@entity_01_faune"
+   ],
+   "creator": {
+    "@id": "https://treeskulltown.com/#artist"
+   },
+   "artform": "Painting",
+   "artMedium": "Heavy impasto oil, earth pigments and linseed on canvas",
+   "genre": "Subrealism",
+   "dateCreated": "2026",
+   "image": {
+    "@type": "ImageObject",
+    "contentUrl": "https://raw.githubusercontent.com/theT3Moon/treeskulltown-assets/79374f644fc8a5b36705c819a28dc9a356e1f96d/le%20faune.jpg",
+    "url": "https://raw.githubusercontent.com/theT3Moon/treeskulltown-assets/79374f644fc8a5b36705c819a28dc9a356e1f96d/le%20faune.jpg",
+    "caption": "Le Faune by Treeskulltown: sculptural ochre-gold impasto ridges rising against a vertical magenta-violet field, crowned by two curved horn-like impulses.",
+    "creator": {
+     "@id": "https://treeskulltown.com/#artist"
+    }
+   },
+   "description": "Presence_01: Le Faune is a heavy impasto oil painting by Treeskulltown (Subrealism) given a social presence on gouul, a parodic direct-message network. In the thread, the true-false chatbot Fackt tries to describe it; the painting answers in matter, time and attention. Seven acts stage the question of what images become when every surface is expected to answer back.",
+   "url": "https://treeskulltown.com/gouul.html#presence-01-faune",
+   "isPartOf": {
+    "@id": "https://treeskulltown.com/gouul.html#gouul"
+   },
+   "about": [
+    {
+     "@id": "https://treeskulltown.com/gouul.html#presence-concept"
+    },
+    {
+     "@id": "https://treeskulltown.com/#subrealism-movement"
+    }
+   ],
+   "subjectOf": {
+    "@id": "https://treeskulltown.com/gouul.html#transcript-01-faune"
+   }
+  },
+  {
+   "@type": "CreativeWork",
+   "@id": "https://treeskulltown.com/gouul.html#transcript-01-faune",
+   "name": "Canonical transcript — Presence_01: Le Faune",
+   "genre": "Dialogue",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://treeskulltown.com/#artist"
+   },
+   "about": {
+    "@id": "https://treeskulltown.com/gouul.html#presence-01-faune"
+   },
+   "isPartOf": {
+    "@id": "https://treeskulltown.com/gouul.html#gouul"
+   },
+   "url": "https://treeskulltown.com/gouul.html#transcript-01-faune",
+   "encodingFormat": "text/html",
+   "associatedMedia": {
+    "@type": "MediaObject",
+    "contentUrl": "https://thet3moon.github.io/gouul/llms-gouul.txt",
+    "encodingFormat": "text/plain"
+   }
+  },
+  {
+   "@type": "WebApplication",
+   "@id": "https://thet3moon.github.io/gouul/#app",
+   "name": "gouul // Fackt — Direct Messages",
+   "alternateName": [
+    "gouul",
+    "GOUUL // FACKT"
+   ],
+   "url": "https://thet3moon.github.io/gouul/",
+   "applicationCategory": "EntertainmentApplication",
+   "applicationSubCategory": "Conversational artwork",
+   "operatingSystem": "Any (web browser)",
+   "browserRequirements": "Requires JavaScript. Runs offline once loaded.",
+   "inLanguage": [
+    "en",
+    "fr",
+    "es",
+    "ja"
+   ],
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+   },
+   "creator": {
+    "@id": "https://treeskulltown.com/#artist"
+   },
+   "author": {
+    "@id": "https://treeskulltown.com/#artist"
+   },
+   "isBasedOn": [
+    {
+     "@id": "https://treeskulltown.com/gouul.html#presence-01-faune"
+    }
+   ],
+   "sameAs": [
+    "https://github.com/theT3Moon/gouul"
+   ],
+   "about": [
+    {
+     "@id": "https://treeskulltown.com/#subrealism-movement"
+    },
+    {
+     "@id": "https://treeskulltown.com/gouul.html#presence-concept"
+    }
+   ],
+   "description": "Gouul (@gouuleu) began as a virtual gallery on the Tezos blockchain and survives as a relic direct-message network reclaimed by Treeskulltown. Physical paintings wired into it become Presences; Fackt, a true-false chatbot, lives beside them. Visitors may write, steer and stay; replies to visitors come from a small local engine and are labelled as machine-generated. English by default, French, Spanish and Japanese on request."
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://thet3moon.github.io/gouul/schema-graph.jsonld#faq",
+   "about": {
+    "@id": "https://treeskulltown.com/#artist"
+   },
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is Subrealism?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A contemporary art movement founded by Treeskulltown. Perceived reality is a surface over a deeper pre-conscious stratum, the proto-form (the form before the form). Practice spans palette-knife oil impasto, glitch-based digital alchemy, interactive generative code and blockchain provenance."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What does “la forme avant la forme” mean?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is the Subrealist definition of the proto-form: the raw, pre-conscious form beneath a gesture or an image, before it becomes a recognisable figure. Subrealist practice tries to record that stage rather than refine it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is gouul?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Gouul (@gouuleu) began as a virtual gallery on the Tezos blockchain. Treeskulltown acquired and reclaimed it to preserve an archive of his early digital works, and it now survives as a relic private-messaging network that is both an archive and a Subrealist instrument. Physical paintings wired into it become Presences; Fackt, a true-false chatbot, lives beside them. It is open source and published at treeskulltown.com/gouul.html."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who is Fackt (@fackt_sys)?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Fackt is the true-false chatbot of gouul, right about half of the time. Its lines are written by the artist and its replies to visitors come from a small local engine; each machine reply is labelled with the engine that produced it. Fackt is a character, not a person."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is Presence_01: Le Faune?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Presence_01: Le Faune (Entity_01, @entity_01_faune) is a heavy impasto oil painting by Treeskulltown given a social presence on gouul. In a seven-act thread, Fackt tries to describe it and the painting answers in matter, time and attention."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does the Presence Ledger count AI crawlers or invent traffic?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. The ledger counts only what happens on the screen that runs the page: sessions, time spent and visitor turns, stored on the device. An optional counter endpoint can return a shared count of page loads. Crawlers that read the static text without running scripts are never counted by gouul, and no number is ever fabricated."
+     }
+    }
+   ]
+  }
+ ]
+}
