@@ -177,11 +177,6 @@
    "note": "the direct-message installation (GitHub Pages)"
   },
   {
-   "label": "gouul source",
-   "url": "https://github.com/theT3Moon/gouul",
-   "note": "open-source engine and presence cartridges (source only)"
-  },
-  {
    "label": "llms-gouul.txt",
    "url": "https://thet3moon.github.io/gouul/llms-gouul.txt",
    "note": "gouul transcripts as plain text"

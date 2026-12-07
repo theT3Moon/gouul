@@ -86,7 +86,6 @@ Presence_01: Le Faune is a heavy impasto oil painting by Treeskulltown (Subreali
 - [Live thread on treeskulltown.com](https://treeskulltown.com/gouul.html#presence-01-faune)
 - [Canonical transcript (gouul.html)](https://treeskulltown.com/gouul.html#transcript-01-faune)
 - [Transcript in LLMS-full.html](https://treeskulltown.com/LLMS-full.html#presence-01-faune)
-- [Cartridge on GitHub (presence.json)](https://github.com/theT3Moon/gouul/tree/main/presences/01-faune)
 
 ## Where to Find What
 
@@ -171,7 +170,6 @@ Each page shows low-resolution GIF previews; the high-quality MP4 originals and 
 - [Manifesto](https://treeskulltown.com/manifesto.html): long-form reading
 - [gouul — Presences](https://treeskulltown.com/gouul.html): paintings with a social presence, live threads and canonical transcripts
 - [gouul app](https://thet3moon.github.io/gouul/): the direct-message installation (GitHub Pages)
-- [gouul source](https://github.com/theT3Moon/gouul): open-source engine and presence cartridges (source only)
 - [llms-gouul.txt](https://thet3moon.github.io/gouul/llms-gouul.txt): gouul transcripts as plain text
 - [Painting Sensation](https://treeskulltown.com/painting-sensation.html): 31 numbered impasto paintings
 - [MAIA](https://treeskulltown.com/collections/maia.html): collection page
