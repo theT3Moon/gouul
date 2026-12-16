@@ -59,7 +59,7 @@ function merge(net, presences) {
     c.actors[p.actorId] = Object.assign({}, p.actor, { _src: id });
     for (const k in p.gifs || {}) c.gifs[k] = Object.assign({}, p.gifs[k], { _src: id });
     for (const cv of p.conversations || []) c.conversations.push(Object.assign({}, cv, { _src: id }));
-    c.presences[id] = { id, actorId: p.actorId, meta: p.meta || {}, presence: p.presence || {}, brain: p.brain || {}, semantic: p.semantic || {}, stillness: p.stillness || {} };
+    c.presences[id] = { id, actorId: p.actorId, meta: p.meta || {}, presence: p.presence || {}, brain: p.brain || {}, semantic: p.semantic || {}, stillness: p.stillness || {}, ...(p.quantum ? { quantum: p.quantum } : {}) };
   }
   return c;
 }
@@ -426,7 +426,7 @@ const mainOf = html => { const m = html.match(/<main[^>]*>([\s\S]*?)<\/main>/); 
 
 /* --------------------------------------------------------- llms-gouul.txt */
 function buildGouulDoc() {
-  const keep = ['haptic-vs-optical', 'presence', 'gouul', 'fackt', 'presence-ledger', 'observer-signature', 'stillness-index', 'indexed-forest', 'subrealism', 'proto-form'];
+  const keep = ['haptic-vs-optical', 'presence', 'gouul', 'fackt', 'presence-02-oracle', 'quantum-superposition-art', 'quantum-fackt', 'presence-ledger', 'observer-signature', 'stillness-index', 'indexed-forest', 'quantum-forest', 'subrealism', 'proto-form'];
   const h = `<main><header class="page-head"><h1>Gouul (@gouuleu) — Presences by Treeskulltown</h1>
 <blockquote class="axiom"><p>${esc(SITE.axiom)}</p></blockquote>
 ${SITE.gouulPresentation.map(x => `<p>${esc(x)}</p>`).join('\n')}
@@ -464,7 +464,7 @@ const defaultPid = (() => { const c = CFG.conversations.find(x => x.id === CFG.a
 
 /* --------------------------------------------------------------- build */
 inject('index.html', 'jsonld', ldScript(appGraph()));
-inject('index.html', 'transcript', transcriptHTML(CFG, defaultPid, 'en', { idPrefix: 'canonical-transcript-' + defaultPid }));
+inject('index.html', 'transcript', PIDS.map(pid => transcriptHTML(CFG, pid, 'en', { idPrefix: 'canonical-transcript-' + pid })).join('\n'));   /* every presence, for readers that do not run scripts; the app re-renders the current one */
 inject('site/gouul.html', 'jsonld', ldScript(siteGraph()));
 inject('site/gouul.html', 'transcript', PIDS.map(id => `<article id="transcript-${id}" lang="en" data-presence="${id}">
 <details><summary>${esc(presName(id))} · Fackt × ${esc(EN(actorOf(id).name))} — transcript</summary>

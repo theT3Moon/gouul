@@ -145,3 +145,178 @@ const BRAIN = (() => {
   }
   return { reply, semantic, context, detect, terms, score, reset: () => index.clear() };
 })();
+
+/* QUANTUM_FACKT (V4 · QUANTUM_ORACLE) — Fackt’s second state, Fackt_β, beside a Presence whose
+   cartridge carries a `quantum` block (presences/02-oracle). Nothing here is quantum: it is a
+   small classical state machine that stages the vocabulary honestly.
+   ─ State (localStorage, this device only; key quantum.storageKey):
+       theta ∈ [0, π]   Bloch polar angle. amplitudes α = cos(θ/2) |present⟩, β = sin(θ/2) |void⟩,
+                        so P(present) = α² (Born rule) and α² + β² = 1 by construction.
+       psi_coherence    1 = undisturbed. each observation multiplies it by .82; it relaxes back
+                        toward 1 when nobody interacts (stillness > 20 s).
+       observed_count   observations of Fackt_β: opening its thread, a visitor turn, a visitor choice.
+       entangled_echoes_from_faune   packets forwarded by Fackt_α: every line Fackt says in the
+                        thread of quantum.entangledWith (01-faune) on this device. Carried between
+                        the two iframes of treeskulltown.com/gouul.html by BroadcastChannel and the
+                        shared localStorage — an ordinary classical channel, and the thread says so.
+       research_journal open questions filed by inquiries (concept ids + Fackt’s own question;
+                        the visitor’s words are never stored). Exportable as JSON from the drawer.
+     Every mutation is read-modify-write on localStorage, so two frames never overwrite counters.
+   ─ Inquiry (visitor interjection in the thread, or an `inquire` node in the script):
+       1. corpus scan: the visitor’s words are scored (BRAIN.score) against the art nodes and the
+          science nodes of quantum.matrix; without a match, a rotation driven by the journal picks
+          the pair, preferring pairs never filed on this device (non-repetition);
+       2. the latest packet from Fackt_α, if fresh (< 15 min), is shown as telemetry;
+       3. Fackt composes a reflection in all four languages from one template + two axioms + one
+          question (same indices in every language, so a language switch keeps the same thought);
+       4. it invites the Presence, which answers with the line of the node the question came from;
+       5. the question is filed in the research journal and announced as a `sys` line.
+   ─ Badge: each Fackt line in a quantum thread carries
+       engine:quantum-fackt · |ψ⟩=α|present⟩+β|void⟩ · P(present)=α² · entangled:@<handle>
+     computed at delivery time, stored on the entry. */
+const QFACKT = (() => {
+  const TAU2 = Math.PI / 2, ECHO_TTL = 15 * 60 * 1000;
+  let Q = null, PID = null, KEY = null, bc = null, lastRelax = Date.now();
+  const fresh = () => ({ v: 4, theta: TAU2, phi: 0, psi_coherence: 1, observed_count: 0, entangled_echoes_from_faune: 0, lastEcho: null, lastObs: 0, quoted: 0, research_journal: [] });
+  const qcfg = pid => { const pr = pid && CONFIG && CONFIG.presences && CONFIG.presences[pid]; return pr && pr.quantum && pr.quantum.enabled !== false ? pr.quantum : null; };
+  function load() {
+    let s = null; try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    s = Object.assign(fresh(), s && s.v === 4 ? s : {});
+    if (!Array.isArray(s.research_journal)) s.research_journal = [];
+    return s;
+  }
+  function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function mut(fn) { if (!KEY) return null; const s = load(); const r = fn(s); save(s); return r === undefined ? s : r; }
+  const state = () => (KEY ? load() : fresh());
+
+  function init() {
+    for (const id in (CONFIG && CONFIG.presences) || {}) { const q = qcfg(id); if (q) { Q = q; PID = id; break; } }
+    if (!Q) return;
+    KEY = Q.storageKey || 'gouul.quantum.v4';
+    try { if ('BroadcastChannel' in window) { bc = new BroadcastChannel('gouul.entanglement'); bc.onmessage = () => refreshUI(); } } catch (e) { bc = null; }
+    addEventListener('storage', e => { if (e.key === KEY) refreshUI(); });
+    setInterval(relax, 5000);
+  }
+  const active = pid => !!Q && pid === PID;
+  const isQuantumConv = conv => !!(conv && active(conv._src));
+  const otherHandle = () => { const pr = Q && CONFIG.presences[Q.entangledWith]; const a = pr && CONFIG.actors[pr.actorId]; return a ? a.handle : 'presence_01'; };
+  function amps(s) { const a = Math.cos(s.theta / 2), b = Math.sin(s.theta / 2); return { a, b, p: a * a }; }
+  function psiText(s) { const m = amps(s || state()); return '|ψ⟩=' + m.a.toFixed(2) + '|present⟩+' + m.b.toFixed(2) + '|void⟩'; }
+  function badge(s) { s = s || state(); return psiText(s) + ' · P(present)=' + amps(s).p.toFixed(2) + ' · entangled:@' + otherHandle(); }
+
+  /* ---- dynamics ---- */
+  function observe(kind) {
+    if (!Q) return;
+    mut(s => { s.observed_count++; s.theta = Math.max(0.02, s.theta * 0.78); s.psi_coherence = Math.max(0.05, s.psi_coherence * 0.82); s.lastObs = Date.now(); });
+    refreshUI();
+  }
+  function relax() {
+    if (!Q) return;
+    const now = Date.now(), dt = Math.min(60, (now - lastRelax) / 1000); lastRelax = now;
+    const s = load();
+    if (now - (s.lastObs || 0) < 20000) return;
+    const k = 1 - Math.pow(0.994, dt);           /* ~3 % per 5 s toward the even superposition */
+    const th = s.theta + (TAU2 - s.theta) * k, co = s.psi_coherence + (1 - s.psi_coherence) * k * 0.7;
+    if (Math.abs(th - s.theta) < 1e-4 && Math.abs(co - s.psi_coherence) < 1e-4) return;
+    mut(x => { x.theta = x.theta + (TAU2 - x.theta) * k; x.psi_coherence = x.psi_coherence + (1 - x.psi_coherence) * k * 0.7; x.phi = (x.phi + 0.04 * x.psi_coherence) % (Math.PI * 2); });
+  }
+  /* Fackt_α speaks on /dev/canvas0 → one packet on this device (counted once, by the speaking frame) */
+  function onDeliver(conv, from, entry) {
+    if (!Q || !conv) return;
+    if (isQuantumConv(conv) && from === Q.actor && Q.badge !== false) entry.q = badge();
+    if (conv._src === Q.entangledWith && from === Q.actor && entry.text) {
+      const text = {}; for (const l of LANGS) { const t = String(L(entry.text, l) || '').replace(/:[a-z0-9_]+:/gi, '').trim(); text[l] = t.length > 110 ? t.slice(0, 108) + '…' : t; }
+      if (!text.en) return;
+      mut(s => { s.entangled_echoes_from_faune++; s.lastEcho = { text, ts: Date.now() }; s.phi = (s.phi + Math.PI / 7) % (Math.PI * 2); });
+      try { bc && bc.postMessage({ t: 'echo' }); } catch (e) {}
+    }
+  }
+
+  /* ---- inquiry ---- */
+  const ML = fn => Object.fromEntries(LANGS.map(l => [l, fn(l)]));
+  const fillT = (tpl, map) => String(tpl).replace(/\{\{(\w+)\}\}/g, (m, k) => map[k] != null ? map[k] : m);
+  function bestNode(list, f, lang) { let best = -1, bs = 0; list.forEach((n, i) => { const sc = BRAIN.score(n.k, f, lang); if (sc > bs) { bs = sc; best = i; } }); return bs >= 1 ? best : -1; }
+  function compose(input) {
+    const M = Q.matrix || {}, art = M.art || [], sci = M.science || [], T = Q.templates || {};
+    if (!art.length || !sci.length) return null;
+    const s = state(), filed = new Set(s.research_journal.map(j => j.id)), n0 = s.research_journal.length;
+    const lang = input ? BRAIN.detect(input, LANG) : LANG, f = input ? String(input).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '') : '';
+    let ai = input ? bestNode(art, f, lang) : -1, si = input ? bestNode(sci, f, lang) : -1;
+    /* candidates: keep a matched node fixed, rotate the free one; prefer combinations not yet filed */
+    const cands = [];
+    for (let i = 0; i < art.length; i++) for (let j = 0; j < sci.length; j++) {
+      if (ai >= 0 && i !== ai) continue; if (si >= 0 && j !== si) continue;
+      for (const src of ['a', 's']) for (let k = 0; k < 2; k++) cands.push({ i, j, src, k, id: art[i].id + '|' + sci[j].id + '|' + src + k });
+    }
+    const off = (s.observed_count * 7 + n0 * 5 + (input ? input.length : 3)) % cands.length;
+    const ordered = cands.slice(off).concat(cands.slice(0, off));
+    const c = ordered.find(x => !filed.has(x.id)) || ordered[0];
+    const A = art[c.i], S = sci[c.j], qNode = c.src === 'a' ? A : S;
+    const pickIdx = (arr, seed) => arr && arr.length ? seed % arr.length : 0;
+    const axA = pickIdx(L(A.ax, 'en'), n0 + c.j), axS = pickIdx(L(S.ax, 'en'), n0 + c.i), tIdx = pickIdx(L(T.reflect, 'en'), n0 + c.i + c.j);
+    const q = ML(l => (L(qNode.q, l) || [])[c.k % Math.max(1, (L(qNode.q, l) || []).length)] || '');
+    const fackt = ML(l => fillT((L(T.reflect, l) || [''])[tIdx] || '', { A: A.name, S: S.name, axA: (L(A.ax, l) || [])[axA] || '', axS: (L(S.ax, l) || [])[axS] || '', q: q[l] }));
+    const oracle = ML(l => (L(qNode.o, l) || [''])[(n0 + c.k) % Math.max(1, (L(qNode.o, l) || []).length)] || '');
+    let echo = null;
+    if (s.lastEcho && s.lastEcho.ts > (s.quoted || 0) && Date.now() - s.lastEcho.ts < ECHO_TTL && T.echo) {
+      const ei = n0 % Math.max(1, (L(T.echo, 'en') || []).length);
+      echo = ML(l => fillT((L(T.echo, l) || [''])[ei] || '', { echo: L(s.lastEcho.text, l) || s.lastEcho.text.en }));
+    }
+    return { c, A, S, q, fackt, oracle, echo, echoTs: echo ? s.lastEcho.ts : 0 };
+  }
+  async function run(conv, rt, tok, input) {
+    if (!Q || !isQuantumConv(conv)) return;
+    const r = compose(input); if (!r) return;
+    if (r.echo) { pushEntry(conv, rt, { k: 'sys', text: r.echo }); mut(s => { s.quoted = r.echoTs; }); await sleep(1200, tok); }
+    await deliver(conv, rt, tok, Q.actor, { text: r.fackt, via: 'quantum-fackt:' + r.A.id + '×' + r.S.id });
+    await sleep(readPause(String(L(r.fackt)).length) * .6, tok);
+    const oracle = CONFIG.presences[PID].actorId;
+    if (conv.members.includes(oracle) && L(r.oracle)) { await deliver(conv, rt, tok, oracle, { text: r.oracle, via: 'quantum-fackt:invited' }); await sleep(readPause(String(L(r.oracle)).length) * .6, tok); }
+    const n = mut(s => {
+      const no = (s.research_journal.reduce((m, j) => Math.max(m, j.n || 0), 0)) + 1;
+      s.research_journal.push({ id: r.c.id, n: no, t: Date.now(), art: r.A.id, science: r.S.id, by: input ? 'visitor' : 'script', q: r.q });
+      if (s.research_journal.length > 200) s.research_journal.splice(0, s.research_journal.length - 200);
+      return no;
+    });
+    pushEntry(conv, rt, { k: 'sys', text: ML(l => fillT(L(Q.templates.log, l) || '', { n, q: r.q[l] })) });
+    refreshUI();
+    await sleep(700, tok);
+  }
+
+  /* ---- runtime tokens for scripts: {{psi}} {{observed}} {{echoes}} {{questions}} ---- */
+  function values(lang) {
+    const s = state(), fmt = n => { try { return Number(n || 0).toLocaleString(lang); } catch (e) { return String(n || 0); } };
+    return { psi: psiText(s), observed: fmt(s.observed_count), echoes: fmt(s.entangled_echoes_from_faune), questions: fmt(s.research_journal.length) };
+  }
+
+  /* ---- drawer: Fackt’s research log ---- */
+  function drawerPanel() {
+    const s = state(), m = amps(s), box = h('div', { class: 'qlog' });
+    box.append(h('h4', { text: t('qLogTitle') }),
+      h('div', { class: 'lrow' }, h('span', { text: 'Fackt_β' }), h('b', { class: 'qpsi', text: psiText(s) })),
+      h('div', { class: 'lrow' }, h('span', { text: 'P(present)' }), h('b', { text: m.p.toFixed(2) })),
+      h('div', { class: 'lrow' }, h('span', { text: t('qCoherence') }), h('b', { text: s.psi_coherence.toFixed(2) })),
+      h('div', { class: 'lrow' }, h('span', { text: t('qObserved') }), h('b', { text: String(s.observed_count) })),
+      h('div', { class: 'lrow' }, h('span', { text: t('qEchoes') }), h('b', { text: String(s.entangled_echoes_from_faune) })));
+    const list = s.research_journal.slice(-12).reverse();
+    if (!list.length) box.append(h('p', { class: 'small text-secondary mt-2 mb-1', text: t('qLogEmpty') }));
+    else box.append(h('ol', { class: 'qlist', reversed: '' }, list.map(j => h('li', { value: j.n },
+      h('span', { class: 'qq', text: L(j.q) }), h('span', { class: 'qtag', text: j.art + ' × ' + j.science + ' · ' + j.by + ' · ' + new Date(j.t).toLocaleDateString(LANG) })))));
+    box.append(h('p', { class: 'small text-secondary mt-2 mb-1', text: t('qLogNote') }));
+    box.append(h('button', { type: 'button', class: 'opt', text: t('qExport'), onclick: exportLog }));
+    if (!(typeof PV3 !== 'undefined' && PV3.kioskLocked())) box.append(h('button', { type: 'button', class: 'opt dng', text: t('qClear'), onclick: () => { if (KEY) { try { localStorage.removeItem(KEY); } catch (e) {} } toast(t('qCleared')); refreshUI(); } }));
+    return box;
+  }
+  function exportLog() {
+    const s = state(), out = { generator: 'gouul QUANTUM_FACKT', exported: new Date().toISOString(), presence: PID, entangledWith: Q && Q.entangledWith,
+      state: { psi: psiText(s), P_present: +amps(s).p.toFixed(4), psi_coherence: +s.psi_coherence.toFixed(4), observed_count: s.observed_count, entangled_echoes_from_faune: s.entangled_echoes_from_faune },
+      research_journal: s.research_journal };
+    const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' })), download: 'fackt-research-log.json' });
+    document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function refreshUI() {
+    const d = typeof $ === 'function' && $('#drawer');
+    if (d && d.classList.contains('show') && typeof renderDrawer === 'function') renderDrawer();
+  }
+  return { init, active, isQuantumConv, observe, onDeliver, run, values, badge, psiText, drawerPanel, state, exportLog };
+})();

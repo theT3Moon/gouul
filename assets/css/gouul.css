@@ -302,3 +302,16 @@ body.kiosk #logo { touch-action: manipulation; }
 @media (max-width: 575.98px) { .obsig { display: none !important; } }
 .composer:has(#vcnt:not(:empty)) #cnt { display: none; }
 a.rail-btn { text-decoration: none; } body.kiosk .rail-home { display: none !important; }
+
+/* V4 · QUANTUM_FACKT — ψ badge and research log (drawer) */
+.via.qbadge { color: #7fa9e6; letter-spacing: .01em; }
+.qlog { margin-top: 14px; }
+.qlog .qpsi { font: .72rem ui-monospace, Menlo, Consolas, monospace; color: #9cc0f0; }
+.qlog .qlist { padding-left: 1.4rem; margin: 8px 0 0; font-size: .82rem; }
+.qlog .qlist li { margin: 0 0 8px; }
+.qlog .qlist .qq { display: block; color: var(--fg, #e6e6e6); }
+.qlog .qlist .qtag { display: block; font: .66rem ui-monospace, Menlo, Consolas, monospace; color: #7d8794; }
+.qlog .lrow { display: flex; justify-content: space-between; gap: 1em; border-bottom: 1px dotted var(--line); padding: .25em 16px; font: .72rem/1.5 var(--mono); }
+.qlog .lrow span { color: var(--tx3); }
+.qlog .qlist, .qlog > p { padding-left: 16px; padding-right: 16px; }
+.qlog .qlist { padding-left: 2.2rem; }

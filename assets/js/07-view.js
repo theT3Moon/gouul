@@ -144,6 +144,7 @@ function buildRow(entry, conv, rt, opts = {}) {
     if (L(a.footer)) foot.append(h('span', { text: L(a.footer) }));
     if (a.truthIndex && entry.p != null) foot.append(h('span', { class: 'via', text: 'p(true)=' + Number(entry.p).toFixed(2) }));
     if (entry.via) foot.append(h('span', { class: 'via', title: t('aiDisclosure'), text: 'engine:' + entry.via + (entry.lang && entry.lang !== LANG ? ' · ' + entry.lang : '') }));
+    if (entry.q) foot.append(h('span', { class: 'via qbadge', title: t('qDisclosure'), text: (entry.via ? '' : 'engine:quantum-fackt · ') + entry.q }));
     if (entry.edited) foot.append(h('span', { text: t('edited') }));
     if (L(a.translate) && entry.text) foot.append(h('a', { text: t('seeTrans'), onclick: ev => { ev.stopPropagation(); const c = ev.target.closest('.col'), ex = c.querySelector('.trans'); if (ex) ex.remove(); else c.append(h('div', { class: 'trans', text: L(a.translate) })); } }));
     col.append(foot);
@@ -225,6 +226,7 @@ function renderDrawer() {
       h('div', { text: m.cable ? 'cable → ' + m.cable : '' }), h('p', { class: 'mt-2 mb-0', text: L(m.curatorial) })));
   }
   if (typeof PV3 !== 'undefined') d.append(PV3.drawerPanel());
+  if (typeof QFACKT !== 'undefined' && pr && QFACKT.active(pr.id)) d.append(QFACKT.drawerPanel());
   d.append(h('h4', { text: t('members') }));
   for (const m of conv.members) { const a = actorOf(m); d.append(h('div', { class: 'mem' }, h('img', { class: 'px', src: avatarURL(m), alt: '' }), h('div', {}, h('b', { text: nameOf(m) }), ' ', verifiedBadge(a), h('p', { text: '@' + a.handle + (L(a.bio) ? ' — ' + L(a.bio) : '') })))); }
   const rt = rtOf(conv.id), media = rt.log.filter(e => e.k === 'msg' && e.gif && !e.unsent).slice(-9).reverse();

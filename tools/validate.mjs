@@ -4,16 +4,21 @@
    Checks cartridges, actors, GIF generators, node references, multilingual completeness,
    the V3 presence block (canonicalUrl, medium, dimensions, geoSummary, counterEndpoint,
    stillnessSeconds, transcriptConv), the semantic responder, stillness reflections,
-   ledger tokens and app.presence. */
+   ledger tokens and app.presence.
+   V4: the `quantum` block (QUANTUM_FACKT: actor, storageKey, entangledWith, art × science matrix,
+   templates and their slots), `inquire` nodes (only in threads of a quantum presence) and the
+   quantum tokens {{psi}} {{observed}} {{echoes}} {{questions}} (only if a quantum presence exists). */
 import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LANGS = ['en', 'fr', 'es', 'ja'];
-const TYPES = ['msg', 'sys', 'wait', 'choice', 'goto', 'unsend', 'edit', 'react', 'listen', 'end'];
+const TYPES = ['msg', 'sys', 'wait', 'choice', 'goto', 'unsend', 'edit', 'react', 'listen', 'end', 'inquire'];
 const GENS = (readFileSync(join(root, 'assets/js/02-gifbase.js'), 'utf8').match(/^\s{2}([a-z_]+): \{ name:/gm) || []).map(s => s.trim().split(':')[0]);
 const TOKENS = ['sessions', 'dwell', 'turns', 'observer', 'stillness', 'requests'];
+const QTOKENS = ['psi', 'observed', 'echoes', 'questions'];
+const quantumPids = new Set();
 const URL_RE = /^https:\/\/[^\s"<>]+$/;
 const errors = [], warnings = [];
 const fatal = m => errors.push(m), warn = m => warnings.push(m);
@@ -63,6 +68,38 @@ for (const id of net.presences || []) {
     });
     (sem.respondents || []).forEach(r => { if (!(sem.fallback || {})[r]) warn(`${id}.semantic.fallback: no fallback for ${r}`); });
   }
+  /* ---- V4 quantum block ---- */
+  const q = p.quantum;
+  if (q && q.enabled !== false) {
+    quantumPids.add(id);
+    if (!net.actors[q.actor]) fatal(`${id}.quantum.actor: unknown network actor ${q.actor}`);
+    if (!q.storageKey || typeof q.storageKey !== 'string') fatal(`${id}.quantum.storageKey: string required`);
+    if (q.entangledWith && !(net.presences || []).includes(q.entangledWith)) fatal(`${id}.quantum.entangledWith: ${q.entangledWith} is not a registered presence`);
+    if (q.entangledWith === id) fatal(`${id}.quantum.entangledWith: a presence cannot be entangled with itself`);
+    const M = q.matrix || {};
+    for (const side of ['art', 'science']) {
+      const list = M[side] || [], seen = new Set();
+      if (list.length < 2) fatal(`${id}.quantum.matrix.${side}: at least two nodes required`);
+      list.forEach((n, i) => {
+        const at = `${id}.quantum.matrix.${side}[${i}] (${n.id})`;
+        if (!n.id || seen.has(n.id)) fatal(`${at}: missing or duplicate id`); seen.add(n.id);
+        if (!n.name) fatal(`${at}: name required`); if (!n.ref) warn(`${at}: no ref (source)`);
+        for (const k of ['k', 'ax', 'q', 'o']) { if (!isML(n[k])) fatal(`${at}.${k}: multilingual list required`); else { mlCheck(n[k], `${at}.${k}`);
+          const lens = LANGS.map(l => (n[k][l] || []).length); if (k !== 'k' && new Set(lens).size > 1) warn(`${at}.${k}: languages have different counts (${lens.join('/')}) — the same index is used in every language`); } }
+      });
+    }
+    const TP = q.templates || {};
+    const slots = { reflect: ['A', 'S', 'axA', 'axS', 'q'], echo: ['echo'], log: ['n', 'q'] };
+    for (const k in slots) {
+      if (!isML(TP[k])) { fatal(`${id}.quantum.templates.${k}: multilingual template required`); continue; }
+      mlCheck(TP[k], `${id}.quantum.templates.${k}`);
+      for (const l of LANGS) for (const tpl of [].concat(TP[k][l] || [])) {
+        for (const m of String(tpl).matchAll(/\{\{(\w+)\}\}/g)) if (!slots[k].includes(m[1])) fatal(`${id}.quantum.templates.${k}.${l}: unknown slot {{${m[1]}}}`);
+        if (k === 'reflect') for (const need of ['axA', 'axS', 'q']) if (!String(tpl).includes(`{{${need}}}`)) warn(`${id}.quantum.templates.reflect.${l}: a template omits {{${need}}}`);
+      }
+      if (Array.isArray(TP[k].en)) { const lens = LANGS.map(l => (TP[k][l] || []).length); if (new Set(lens).size > 1) fatal(`${id}.quantum.templates.${k}: languages have different counts (${lens.join('/')})`); }
+    }
+  }
   for (const who in p.stillness || {}) { if (who !== p.actorId && !net.actors[who]) fatal(`${id}.stillness: unknown actor ${who}`); mlCheck(p.stillness[who], `${id}.stillness.${who}`); }
 }
 /* ---- app.presence ---- */
@@ -88,7 +125,10 @@ for (const c of convs) {
     if (!TYPES.includes(n.type)) return fatal(`${w}: type ${n.type}`);
     if (['msg', 'unsend', 'edit'].includes(n.type) && !actors[n.from]) fatal(`${w}: actor ${n.from}`);
     if (n.gif && !gifs[n.gif]) fatal(`${w}: gif ${n.gif}`);
-    if (n.text) { mlCheck(n.text, w); for (const t of JSON.stringify(n.text).matchAll(/\{\{(\w+)\}\}/g)) if (!TOKENS.includes(t[1])) fatal(`${w}: unknown ledger token {{${t[1]}}}`); }
+    if (n.text) { mlCheck(n.text, w); for (const t of JSON.stringify(n.text).matchAll(/\{\{(\w+)\}\}/g)) {
+      if (QTOKENS.includes(t[1])) { if (!quantumPids.size) fatal(`${w}: quantum token {{${t[1]}}} but no presence has a quantum block`); }
+      else if (!TOKENS.includes(t[1])) fatal(`${w}: unknown ledger token {{${t[1]}}}`); } }
+    if (n.type === 'inquire') { if (!c._src || !quantumPids.has(c._src)) fatal(`${w}: inquire node outside the thread of a quantum presence`); if (n.from && !actors[n.from]) fatal(`${w}: actor ${n.from}`); }
     (n.react || []).forEach(r => { if (!emotes[r]) warn(`${w}: emote ${r}`); });
     if (n.type === 'choice') (n.options || []).forEach(o => { if (!acts.has(o.act || o.goto)) fatal(`${w}: target ${o.act || o.goto}`); });
     if (n.type === 'goto' && !acts.has(n.act)) fatal(`${w}: goto ${n.act}`);

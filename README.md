@@ -34,13 +34,13 @@ En local : `python3 -m http.server` puis `http://localhost:8000/` (le `file://` 
 ## 3. Nouvelle Présence (prochaine toile)
 
 ```bash
-node tools/new-presence.mjs 02-sensation              # titre déduit : « Sensation »
-node tools/new-presence.mjs 02-sensation "Sensation"  # titre explicite
-# → presences/02-sensation/presence.json (schéma V3)  + ajouté à data/network.json
+node tools/new-presence.mjs 03-sensation              # titre déduit : « Sensation »
+node tools/new-presence.mjs 03-sensation "Sensation"  # titre explicite
+# → presences/03-sensation/presence.json (schéma V3)  + ajouté à data/network.json
 node tools/validate.mjs && node tools/build-geo.mjs
 ```
 
-Ensuite, place la photo dans `presences/02-sensation/painting.jpg`. Écris le texte curatorial, le script et le cerveau dans le God Mode (onglets *Presences* et *Presence · V3*) ou directement dans le JSON, puis exporte, relance `build-geo`, commit et push. On peut aussi tout faire depuis le God Mode : *Presences → + presence*, puis *Export*.
+Ensuite, place la photo dans `presences/03-sensation/painting.jpg`. Écris le texte curatorial, le script et le cerveau dans le God Mode (onglets *Presences* et *Presence · V3*) ou directement dans le JSON, puis exporte, relance `build-geo`, commit et push. On peut aussi tout faire depuis le God Mode : *Presences → + presence*, puis *Export*.
 
 Le bloc V3 `presence` d'une cartouche :
 
@@ -132,6 +132,17 @@ Chaque réponse est marquée `engine:intent|semantic:<thème>|memory|fallback|ll
 - **STILLNESS_INDEX** : temps écoulé depuis la dernière saisie. Au-delà de `stillnessSeconds` (15 s par défaut), le Faune et Fackt laissent au plus `stillnessMaxPerEpisode` réflexions discrètes (`presence.json › stillness`), espacées de `stillnessCooldownSeconds`. Un geste ouvre un nouvel épisode.
 - **Kiosque** : `?kiosk=1`, ou la case *kiosk* du God Mode (*Presence · V3*). Le texte libre est verrouillé (les suggestions restent touchables), la touche `G` et le bouton God Mode sont masqués. **Cinq touches rapides sur le logo gouul** déverrouillent pour la session ; cinq de plus reverrouillent.
 - **Transcription** : touche `T` ou bouton journal du rail. Elle est rendue dans la langue courante, depuis la cartouche, par la même fonction que `build-geo`.
+
+## 6 quater. V4 — QUANTUM_ORACLE : Présence 02 · L'Oracle et Fackt_β
+
+- **Cartouche** `presences/02-oracle/presence.json` (schéma V4) : L'Oracle, huile en empâtement sur toile de lin, câblée sur `/dev/canvas1`. Fil `p02-fackt` : 7 actes + coda, 21 branches, 154 messages en EN/FR/ES/JA, 13 notes « Readers added context » qui corrigent la physique chaque fois que Fackt force la métaphore. Fil `p02-you` : le visiteur parle à l'Oracle (cerveau à intentions).
+- **Bloc `quantum`** (lu par `QFACKT`, fin de `assets/js/05-brain.js`) : `actor`, `storageKey`, `entangledWith: "01-faune"`, matrice `art` (Subréalisme, Lyotard, Deleuze, Riegl, Kandinsky, nommer/paréidolie) × `science` (superposition, règle de Born, décohérence, intrication/non-signalement, complémentarité, mécanique quantique relationnelle), gabarits `reflect` / `echo` / `log`.
+- **État local** (localStorage, cet appareil seulement) : angle de Bloch → badge `|ψ⟩=α|present⟩+β|void⟩ · P(present)=α²` sous chaque ligne de Fackt dans le fil de l'Oracle ; `psi_coherence` (baisse à chaque observation, remonte dans l'immobilité) ; `observed_count` ; `entangled_echoes_from_faune` (chaque ligne de Fackt dans le fil du Faune, transmise entre les deux iframes de gouul.html par BroadcastChannel + localStorage — un canal classique, et le fil le dit) ; `research_journal` (questions de Fackt, jamais les mots du visiteur). Tiroir ⓘ → « Journal de recherche de Fackt » : export JSON, réinitialisation.
+- **Enquête** : une interjection du visiteur dans le fil de l'Oracle, ou un nœud `{"type":"inquire"}` du script, déclenche : télémétrie du dernier paquet de Fackt_α (s'il a moins de 15 min) → réflexion composée (gabarit + 2 axiomes + 1 question, mêmes indices dans les 4 langues) → réponse de l'Oracle → question classée dans le journal.
+- **Fil réseau `@entanglement_bus`** (`data/network.json`) : Fackt_α et Fackt_β échangent des paquets ; jetons `{{psi}} {{observed}} {{echoes}} {{questions}}` remplis à l'exécution.
+- **GIF procéduraux** : `bloch_sphere`, `double_slit`, `oracle_veil` (02-gifbase.js). Émotes `:veil:` et `:psi:`.
+- **Halo** : `meta.painting.halo.fallback` (0.035 pour l'Oracle) si la photo ne peut pas être lue.
+- **Invariant** : `presences/01-faune/presence.json` n'est pas modifié par V4 (vérifié octet par octet au build).
 
 ## 6 ter. GEO / SEO (white-hat)
 

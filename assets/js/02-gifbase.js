@@ -380,6 +380,60 @@ const GIFGEN = {
       else for (let k = 0; k <= r * 2; k++) S.line(x - k / 2, y + r - k, x + k / 2, y + r - k, c);
     }
   }},
+  /* V4 · QUANTUM_ORACLE ------------------------------------------------------------ */
+  bloch_sphere: { name: 'Bloch sphere (present + void)', fn(S, t, dt, st, rnd) {
+    /* state vector on the Bloch sphere: precesses near the equator, is "measured" every 6 s,
+       snaps to |present⟩ (north) with probability cos²(θ/2) or |void⟩ (south), then relaxes */
+    S.clear(P.k);
+    const cx = S.W / 2, cy = 40, R = 29, per = 6, ph = t % per, cyc = Math.floor(t / per);
+    const proj = (x, y, z) => [cx + R * x - R * .22 * y, cy - R * z + R * .26 * y];
+    for (let i = 0; i < 96; i++) { const a = i / 96 * TAU; const p = proj(Math.cos(a), 0, Math.sin(a)); S.px(p[0], p[1], P.l); }
+    for (let i = 0; i < 96; i += 2) { const a = i / 96 * TAU; const p = proj(Math.cos(a), Math.sin(a), 0); S.px(p[0], p[1], P.n); }
+    for (let i = 0; i < 96; i += 3) { const a = i / 96 * TAU; const p = proj(0, Math.cos(a), Math.sin(a)); S.px(p[0], p[1], P.s); }
+    const N = proj(0, 0, 1), So = proj(0, 0, -1);
+    S.disc(N[0], N[1], 2, P.o); S.disc(So[0], So[1], 2, P.p);
+    if (st.cyc !== cyc) { st.cyc = cyc; st.th0 = Math.PI / 2 + .35 * Math.sin(cyc * 1.7); st.up = rnd() < Math.cos(st.th0 / 2) ** 2; }
+    let th = Math.PI / 2 + .35 * Math.sin(t * .7), phi = t * 1.6;
+    if (ph > 4) { const k = Math.min(1, (ph - 4) / .15), back = ph > 5.2 ? (ph - 5.2) / .8 : 0, target = st.up ? 0.02 : Math.PI - .02;
+      th = th + (target - th) * k * (1 - back); }
+    const v = [Math.sin(th) * Math.cos(phi), Math.sin(th) * Math.sin(phi), Math.cos(th)], tip = proj(v[0], v[1], v[2]);
+    st.trail = (st.trail || []).concat([tip]).slice(-26);
+    st.trail.forEach((p, i) => { if (S.bay(p[0] | 0, p[1] | 0) < i / 26 * .8) S.px(p[0], p[1], P.n); });
+    S.line(cx, cy, tip[0], tip[1], P.c);
+    S.disc(tip[0], tip[1], 2, P.w);
+    if (ph > 4 && ph < 4.25) for (let y = 0; y < S.H; y++) for (let x = 0; x < S.W; x++) if (S.bay(x, y) < (4.25 - ph) * 2.4) S.px(x, y, P.w);
+  }},
+  double_slit: { name: 'double slit, one dot at a time', fn(S, t, dt, st, rnd) {
+    /* single particles build fringes: I(x) ∝ cos²(πx/λ) · sinc²(πx/w) (two-slit pattern × single-slit envelope) */
+    S.clear(P.k);
+    const cx = S.W / 2, top = 30, bot = S.H - 14, lam = 9, w = 30;
+    if (!st.dots || st.dots.length > 1100) st.dots = [];
+    const I = x => { const u = (x - cx); const env = u === 0 ? 1 : (Math.sin(Math.PI * u / w) / (Math.PI * u / w)) ** 2; return Math.cos(Math.PI * u / lam) ** 2 * env; };
+    const add = Math.max(1, Math.round(dt * 70));
+    for (let k = 0; k < add; k++) { for (let g = 0; g < 40; g++) { const x = 4 + rnd() * (S.W - 8); if (rnd() < I(x)) { st.dots.push([x, top + rnd() * (bot - top), t]); break; } } }
+    for (let x = 0; x < S.W; x++) if (!((x >= cx - 6 && x <= cx - 4) || (x >= cx + 4 && x <= cx + 6))) S.rect(x, 17, 1, 2, P.l);
+    S.disc(cx, 5, 1.5 + .8 * Math.sin(t * 9), P.w);
+    for (let y = 7; y < 17; y += 2) if (S.bay(cx, y) < .6) S.px(cx, y, P.n);
+    S.rect(0, top - 2, S.W, 1, P.s); S.rect(0, bot + 1, S.W, 1, P.s);
+    for (const d of st.dots) S.px(d[0], d[1], t - d[2] < .25 ? P.w : P.c);
+  }},
+  oracle_veil: { name: 'oracle veil (every face at once)', fn(S, t) {
+    /* rose-violet storm of wavy knife strokes; a cerulean veiled figure condenses and dissolves; cadmium sparks */
+    const pres = .55 + .45 * Math.sin(t * .55), cx = S.W / 2, cy = S.H / 2 - 4;
+    for (let y = 0; y < S.H; y++) for (let x = 0; x < S.W; x++) {
+      const col = x >> 2, wob = 5 * Math.sin(y * .09 + t * .45 + hash1(col) * 6.28) + 3 * Math.sin(y * .23 - t * .3 + hash1(col * 3) * 6.28);
+      const xs = x + wob, lane = Math.floor(xs / 4), inLane = (xs / 4) - lane;
+      const tone = .3 + .5 * hash1(lane * 17 + Math.floor((y + t * 6 * (hash1(lane) - .5)) / 9)) + .2 * Math.sin(inLane * Math.PI);
+      S.ramp(x, y, tone, [P.k, P.m, P.m, P.p, P.p, P.b]);
+      if (inLane < .12 && hash1(lane * 5 + (y >> 2)) > .55) S.px(x, y, P.k);
+      const dx = (x - cx) / 21, dy = (y - cy) / 30, head = Math.hypot(dx * 1.25, (y - (cy - 15)) / 11), body = Math.abs(dx) - (dy + .5) * .8;
+      const mask = Math.max(head < 1 ? 1 - head * .7 : 0, dy > -.3 && dy < 1.25 && body < 0 ? Math.min(1, -body * 2.4) : 0);
+      if (mask > 0) { const flow = .5 + .5 * Math.sin(y * .5 + xs * .35 - t * 2.4 + hash1(lane * 7) * 3);
+        if (S.bay(x, y) < mask * pres * (.6 + .4 * flow) * 1.25) S.ramp(x, y, .2 + .7 * flow, [P.s, P.n, P.c, P.c, P.w]); }
+      if (hash1(x * 131 + y * 17 + Math.floor(t * 3)) > .992) S.px(x, y, P.o);
+      if (inLane > .85 && hash1(lane * 11 + (y >> 3)) > .9) S.px(x, y, P.o);
+    }
+  }},
 };
 
 /* ------------------------------ player ---------------------------- */

@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "app": {
   "name": "gouul",
   "handle": "gouuleu",
@@ -419,50 +419,6 @@
    "story": "",
    "kind": "moderation"
   },
-  "p02": {
-   "name": "Presence 02",
-   "handle": "presence_02",
-   "verified": "none",
-   "online": false,
-   "bio": {
-    "en": "unbound. /dev/canvas1 has no painting yet.",
-    "fr": "non reliée. /dev/canvas1 n’a pas encore de peinture.",
-    "es": "sin vincular. /dev/canvas1 aún no tiene pintura.",
-    "ja": "未接続。/dev/canvas1 にはまだ絵がない。"
-   },
-   "status": {
-    "en": "awaiting a painting",
-    "fr": "attend une peinture",
-    "es": "esperando una pintura",
-    "ja": "絵を待っている"
-   },
-   "color": "#45525f",
-   "avatar": {
-    "kind": "gif",
-    "ref": "noise"
-   },
-   "voice": {
-    "kind": "none",
-    "pitch": 1
-   },
-   "typing": {
-    "mode": "char",
-    "cps": 12,
-    "min": 1200,
-    "max": 2400
-   },
-   "typingLabel": {
-    "en": "is buffering…",
-    "fr": "met en mémoire tampon…",
-    "es": "está cargando…",
-    "ja": "がバッファ中…"
-   },
-   "truthIndex": false,
-   "footer": "/dev/canvas1",
-   "translate": "",
-   "story": "",
-   "kind": "presence"
-  },
   "p03": {
    "name": "Presence 03",
    "handle": "presence_03",
@@ -560,6 +516,104 @@
    },
    "translate": "",
    "story": "sonar"
+  },
+  "fackt_alpha": {
+   "name": "Fackt_α",
+   "handle": "fackt_alpha",
+   "verified": "blue",
+   "online": true,
+   "bio": {
+    "en": "Fackt, classical state. bound to /dev/canvas0 and the Faune’s slow oil. believes in weight, reluctantly.",
+    "fr": "Fackt, état classique. lié à /dev/canvas0 et à l’huile lente du Faune. croit au poids, à contrecœur.",
+    "es": "Fackt, estado clásico. ligado a /dev/canvas0 y al óleo lento de Le Faune. cree en el peso, a regañadientes.",
+    "ja": "Fackt の古典状態。/dev/canvas0 とフォーヌの遅い油に結ばれている。しぶしぶ重さを信じている。"
+   },
+   "status": {
+    "en": "online · /dev/canvas0",
+    "fr": "en ligne · /dev/canvas0",
+    "es": "en línea · /dev/canvas0",
+    "ja": "オンライン · /dev/canvas0"
+   },
+   "color": "#d89b3c",
+   "avatar": {
+    "kind": "emote",
+    "ref": "bot"
+   },
+   "voice": {
+    "kind": "machine",
+    "pitch": 1
+   },
+   "typing": {
+    "mode": "token",
+    "cps": 16,
+    "min": 350,
+    "max": 900
+   },
+   "typingLabel": {
+    "en": "is sampling…",
+    "fr": "échantillonne…",
+    "es": "está muestreando…",
+    "ja": "がサンプリング中…"
+   },
+   "truthIndex": false,
+   "footer": {
+    "en": "via /dev/canvas0",
+    "fr": "via /dev/canvas0",
+    "es": "vía /dev/canvas0",
+    "ja": "/dev/canvas0 経由"
+   },
+   "translate": "",
+   "story": "cure_clock",
+   "kind": "chatbot"
+  },
+  "fackt_beta": {
+   "name": "Fackt_β",
+   "handle": "fackt_beta",
+   "verified": "blue",
+   "online": true,
+   "bio": {
+    "en": "Fackt, speculative state. bound to /dev/canvas1 and the Oracle’s blue. asks more than it answers.",
+    "fr": "Fackt, état spéculatif. lié à /dev/canvas1 et au bleu de l’Oracle. demande plus qu’il ne répond.",
+    "es": "Fackt, estado especulativo. ligado a /dev/canvas1 y al azul del Oráculo. pregunta más de lo que responde.",
+    "ja": "Fackt の思弁状態。/dev/canvas1 とロラクルの青に結ばれている。答えるより多く問う。"
+   },
+   "status": {
+    "en": "online · /dev/canvas1 · unobserved",
+    "fr": "en ligne · /dev/canvas1 · non observé",
+    "es": "en línea · /dev/canvas1 · no observado",
+    "ja": "オンライン · /dev/canvas1 · 未観測"
+   },
+   "color": "#5b8fd6",
+   "avatar": {
+    "kind": "emote",
+    "ref": "bot"
+   },
+   "voice": {
+    "kind": "machine",
+    "pitch": 1
+   },
+   "typing": {
+    "mode": "token",
+    "cps": 16,
+    "min": 350,
+    "max": 900
+   },
+   "typingLabel": {
+    "en": "is sampling…",
+    "fr": "échantillonne…",
+    "es": "está muestreando…",
+    "ja": "がサンプリング中…"
+   },
+   "truthIndex": false,
+   "footer": {
+    "en": "via /dev/canvas1",
+    "fr": "via /dev/canvas1",
+    "es": "vía /dev/canvas1",
+    "ja": "/dev/canvas1 経由"
+   },
+   "translate": "",
+   "story": "superposition",
+   "kind": "chatbot"
   }
  },
  "gifs": {
@@ -1592,7 +1646,8 @@
   }
  },
  "presences": [
-  "01-faune"
+  "01-faune",
+  "02-oracle"
  ],
  "conversations": [
   {
@@ -1890,6 +1945,187 @@
        "type": "msg",
        "from": "presence_ledger",
        "gif": "sonar"
+      },
+      {
+       "type": "wait",
+       "ms": 9000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "entanglement-bus",
+   "title": "@entanglement_bus",
+   "kind": "group",
+   "members": [
+    "fackt_alpha",
+    "fackt_beta"
+   ],
+   "pov": "fackt_beta",
+   "loop": true,
+   "unread": 1,
+   "promoted": false,
+   "request": false,
+   "muted": false,
+   "preview": {
+    "en": "matter or wave? packet received.",
+    "fr": "matière ou onde ? paquet reçu.",
+    "es": "¿materia u onda? paquete recibido.",
+    "ja": "物質か波か?パケット受信。"
+   },
+   "visitorReact": [
+    "psi",
+    "eye",
+    "leaf"
+   ],
+   "acts": [
+    {
+     "id": "I",
+     "title": {
+      "en": "Bus",
+      "fr": "Bus",
+      "es": "Bus",
+      "ja": "バス"
+     },
+     "branch": false,
+     "nodes": [
+      {
+       "type": "sys",
+       "text": {
+        "en": "@entanglement_bus · packets between Fackt_α (/dev/canvas0) and Fackt_β (/dev/canvas1) · an ordinary browser channel, kept on this device",
+        "fr": "@entanglement_bus · paquets entre Fackt_α (/dev/canvas0) et Fackt_β (/dev/canvas1) · un canal ordinaire du navigateur, gardé sur cet appareil",
+        "es": "@entanglement_bus · paquetes entre Fackt_α (/dev/canvas0) y Fackt_β (/dev/canvas1) · un canal corriente del navegador, guardado en este dispositivo",
+        "ja": "@entanglement_bus · Fackt_α(/dev/canvas0)と Fackt_β(/dev/canvas1)のあいだのパケット · ふつうのブラウザ通信路、この端末に保存"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "fackt_alpha",
+       "text": {
+        "en": "packet. the Faune says oil does not dry, it cures. it drinks the room for years.",
+        "fr": "paquet. le Faune dit que l’huile ne sèche pas, elle durcit. elle boit la pièce pendant des années.",
+        "es": "paquete. Le Faune dice que el óleo no se seca, cura. se bebe la sala durante años.",
+        "ja": "パケット。フォーヌいわく、油は乾くのではなく硬化する。何年も部屋を飲む。"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "fackt_beta",
+       "text": {
+        "en": "ack. the Oracle says a face in paint is a state until someone names it.",
+        "fr": "reçu. l’Oracle dit qu’un visage dans la peinture est un état jusqu’à ce que quelqu’un le nomme.",
+        "es": "recibido. el Oráculo dice que un rostro en la pintura es un estado hasta que alguien lo nombra.",
+        "ja": "了解。ロラクルいわく、絵具のなかの顔は誰かが名づけるまで状態だ。"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "fackt_alpha",
+       "text": {
+        "en": "matter keeps every trace. it never un-chooses.",
+        "fr": "la matière garde chaque trace. elle ne dé-choisit jamais.",
+        "es": "la materia guarda cada huella. nunca des-elige.",
+        "ja": "物質はあらゆる痕跡を残す。選び直すことはない。"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "fackt_beta",
+       "text": {
+        "en": "the wave keeps every option until it is asked. then it forgets the others.",
+        "fr": "l’onde garde toutes les options jusqu’à ce qu’on l’interroge. puis elle oublie les autres.",
+        "es": "la onda guarda todas las opciones hasta que se le pregunta. luego olvida las demás.",
+        "ja": "波は問われるまで、すべての選択肢を持っている。それから、ほかを忘れる。"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "fackt_alpha",
+       "text": {
+        "en": "so you forget and i remember. which of us is the archive?",
+        "fr": "donc tu oublies et je me souviens. lequel de nous est l’archive ?",
+        "es": "entonces tú olvidas y yo recuerdo. ¿cuál de los dos es el archivo?",
+        "ja": "つまりきみは忘れ、ぼくは覚えている。どっちがアーカイブ?"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "fackt_beta",
+       "text": {
+        "en": "the visitor. they are the only one who has seen both walls.",
+        "fr": "le visiteur. c’est le seul à avoir vu les deux murs.",
+        "es": "el visitante. es el único que ha visto las dos paredes.",
+        "ja": "訪問者だ。両方の壁を見たのはその人だけだ。"
+       },
+       "react": [
+        "eye"
+       ],
+       "reactBy": "fackt_alpha"
+      },
+      {
+       "type": "sys",
+       "text": {
+        "en": "bus status on this device · packets from /dev/canvas0: {{echoes}} · observations of Fackt_β: {{observed}} · open questions: {{questions}}",
+        "fr": "état du bus sur cet appareil · paquets venus de /dev/canvas0 : {{echoes}} · observations de Fackt_β : {{observed}} · questions ouvertes : {{questions}}",
+        "es": "estado del bus en este dispositivo · paquetes de /dev/canvas0: {{echoes}} · observaciones de Fackt_β: {{observed}} · preguntas abiertas: {{questions}}",
+        "ja": "この端末のバス状態 · /dev/canvas0 からのパケット:{{echoes}} · Fackt_β の観測:{{observed}} · 未解決の問い:{{questions}}"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "fackt_alpha",
+       "text": {
+        "en": "are we entangled?",
+        "fr": "sommes-nous intriqués ?",
+        "es": "¿estamos entrelazados?",
+        "ja": "ぼくらはもつれている?"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "fackt_beta",
+       "text": {
+        "en": "no. we are two pages passing notes through the same browser. entangled things cannot pass notes at all.",
+        "fr": "non. nous sommes deux pages qui se passent des mots dans le même navigateur. les choses intriquées ne peuvent pas du tout se passer de mots.",
+        "es": "no. somos dos páginas pasándose notas por el mismo navegador. las cosas entrelazadas no pueden pasarse notas en absoluto.",
+        "ja": "いや。ぼくらは同じブラウザのなかでメモを回している二つのページだ。もつれたものは、メモを回すことがそもそもできない。"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "fackt_alpha",
+       "text": {
+        "en": "then what do we share?",
+        "fr": "alors qu’est-ce que nous partageons ?",
+        "es": "¿entonces qué compartimos?",
+        "ja": "じゃあ、ぼくらは何を共有している?"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "fackt_beta",
+       "text": {
+        "en": "the same weights, the same doubt, and a state that reads {{psi}} on this screen.",
+        "fr": "les mêmes poids, le même doute, et un état qui affiche {{psi}} sur cet écran.",
+        "es": "los mismos pesos, la misma duda y un estado que marca {{psi}} en esta pantalla.",
+        "ja": "同じ重み、同じ疑い、そしてこの画面で {{psi}} を示す状態。"
+       }
+      },
+      {
+       "type": "msg",
+       "from": "fackt_beta",
+       "gif": "superposition"
+      },
+      {
+       "type": "msg",
+       "from": "fackt_alpha",
+       "text": {
+        "en": "copy. returning to the Faune. it is still curing.",
+        "fr": "bien reçu. je retourne au Faune. il durcit toujours.",
+        "es": "copiado. vuelvo con Le Faune. sigue curando.",
+        "ja": "了解。フォーヌのところへ戻る。まだ硬化している。"
+       }
       },
       {
        "type": "wait",
@@ -2261,7 +2497,7 @@
     "fackt",
     "gouuleu",
     "presence_01",
-    "p02",
+    "presence_02",
     "p03"
    ],
    "pov": "fackt",
@@ -2310,8 +2546,13 @@
       },
       {
        "type": "msg",
-       "from": "p02",
-       "gif": "noise"
+       "from": "presence_02",
+       "text": {
+        "en": "Here. Undecided.",
+        "fr": "Présente. Indécise.",
+        "es": "Aquí. Indecisa.",
+        "ja": "ここに。未決定。"
+       }
       },
       {
        "type": "msg",
@@ -2332,10 +2573,10 @@
        "type": "msg",
        "from": "fackt",
        "text": {
-        "en": "/dev/canvas1 and /dev/canvas2 have no flesh yet. their presences are waiting for paintings.",
-        "fr": "/dev/canvas1 et /dev/canvas2 n’ont pas encore de chair. leurs présences attendent des peintures.",
-        "es": "/dev/canvas1 y /dev/canvas2 aún no tienen carne. sus presencias esperan pinturas.",
-        "ja": "/dev/canvas1 と /dev/canvas2 にはまだ肉がない。プレゼンスたちは絵を待っている。"
+        "en": "/dev/canvas2 has no flesh yet. its presence is waiting for a painting.",
+        "fr": "/dev/canvas2 n’a pas encore de chair. sa présence attend une peinture.",
+        "es": "/dev/canvas2 aún no tiene carne. su presencia espera una pintura.",
+        "ja": "/dev/canvas2 にはまだ肉がない。プレゼンスは絵を待っている。"
        }
       },
       {

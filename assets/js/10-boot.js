@@ -55,6 +55,7 @@ async function start() {
     `[ ok ] brain · local engine + semantic responder${CONFIG.app.llm && CONFIG.app.llm.enabled ? ' + llm endpoint' : ''}${LOCAL_EDITS ? ' · <em>local God Mode edits active</em>' : ''}`,
     `[warn] synth asleep until the glass is touched`,
   ], true);
+  if (typeof QFACKT !== 'undefined') QFACKT.init();   /* before the first thread opens: opening a quantum thread is an observation */
   if (first) openConv(first);
   PV3.init();
   postParent({ type: 'ready', lang: LANG, presence: EMBED.presence });

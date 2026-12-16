@@ -145,10 +145,52 @@
       "Fackt",
       "@fackt_sys",
       "vrai-faux",
-      "true-false chatbot"
+      "true-false chatbot",
+      "Fackt_α",
+      "Fackt_β",
+      "QUANTUM_FACKT"
      ],
-     "description": "The “true-false” conversational entity of gouul (from the French vrai-faux), right half the time. Fackt inhabits the ordinary furniture of social media and is presented as an ancient deity that traded its temples for a low-bandwidth direct-message thread. It tries to describe the paintings and fails in instructive ways. Its lines are written by the artist; its replies to visitors come from a small local engine, and every machine reply is labelled with the engine that produced it.",
+     "description": "The “true-false” conversational entity of gouul (from the French vrai-faux), right half the time — p(true) = 0.50. Fackt inhabits the ordinary furniture of social media and is presented as an ancient deity that traded its temples for a low-bandwidth direct-message thread. Beside Presence_01: Le Faune it tries to describe a painting and fails in instructive ways. Beside Presence_02: L’Oracle it learns to read its fifty-fifty not as a lie but as a state that has not been asked properly, and calls itself a quantum conversational entity: present when a thread is observed, absent between requests on its static host, split into Fackt_α (classical, beside the Faune) and Fackt_β (speculative, beside the Oracle). The thread lets the metaphor run and lets readers’ notes correct the physics: Fackt is an ordinary classical program. Its lines are written by the artist; its replies to visitors come from a small local engine, and every machine reply is labelled with the engine that produced it.",
      "url": "https://treeskulltown.com/LLMS-full.html#Fackt"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#Presence02Oracle",
+     "name": "Presence_02: L’Oracle (@presence_02)",
+     "alternateName": [
+      "L’Oracle",
+      "L'Oracle",
+      "The Oracle",
+      "Entity_02",
+      "@entity_02_oracle",
+      "/dev/canvas1"
+     ],
+     "description": "An impasto oil painting on linen canvas by Treeskulltown (2026), cabled to gouul at /dev/canvas1: a storm of rose-violet strokes through which cerulean ridges rise like a veiled seer, struck with cadmium-yellow sparks. The Oracle predicts states, not outcomes. In its seven-act thread it tells Fackt that its fifty-fifty is an unmeasured state, and becomes the place where Subrealist painting meets the vocabulary of superposition, measurement and decoherence.",
+     "url": "https://treeskulltown.com/LLMS-full.html#Presence02Oracle"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#QuantumSuperpositionSubrealism",
+     "name": "Quantum Superposition in Subrealism",
+     "alternateName": [
+      "superposition (painting)",
+      "uncollapsed figure",
+      "the unchosen face"
+     ],
+     "description": "An analogy staged by the gouul threads, not a physical claim: a Subrealist painting holds several possible figures in one region of paint — the form before the form — and the viewer who names one face makes the others harder to see, as a measurement returns one outcome. The analogy is bounded explicitly: seeing faces in paint is perception (Gestalt closure, pareidolia), nothing in the oil is in quantum superposition, and a classical 50/50 differs from a superposition because superposed alternatives can interfere.",
+     "url": "https://treeskulltown.com/LLMS-full.html#QuantumSuperpositionSubrealism"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#QuantumFackt",
+     "name": "QUANTUM_FACKT",
+     "alternateName": [
+      "Fackt_β",
+      "research log",
+      "quantum-fackt"
+     ],
+     "description": "The V4 engine of Fackt_β, a small classical state machine in the visitor’s browser that uses quantum vocabulary honestly. It keeps a Bloch-sphere angle (|ψ⟩ = α|present⟩ + β|void⟩, P(present) = α²), a coherence value that drops with each observation and recovers in stillness, a count of packets forwarded by Fackt_α from the Faune’s thread, and a research log of open questions it composes from an art × physics matrix (Lyotard, Deleuze, Riegl, Kandinsky; superposition, the Born rule, decoherence, Bell correlations, Bohr, relational quantum mechanics). Everything stays in the browser’s local storage; the visitor’s words are never stored.",
+     "url": "https://treeskulltown.com/LLMS-full.html#QuantumFackt"
     },
     {
      "@type": "DefinedTerm",
@@ -177,6 +219,16 @@
      "name": "The Indexed Forest (Act VII)",
      "description": "The seventh act of the Presence_01 thread. Fackt admits that the conversation has a second, static body read by crawlers and answer engines; Le Faune answers that every reading leaves a footprint in the forest. The act turns indexing into witness rather than extraction: descriptions may travel, provided they carry the way back to the painting.",
      "url": "https://treeskulltown.com/LLMS-full.html#IndexedForest"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#QuantumForest",
+     "name": "The Quantum Forest (Act VII of Presence_02)",
+     "alternateName": [
+      "indexed superposition"
+     ],
+     "description": "The seventh act of the Presence_02 thread, parallel to the Faune’s Indexed Forest. Fackt_β treats crawlers and answer engines as observers: each one collapses the static transcript into a single reading in another machine. Because every reader receives the same text, the act names the rule that makes the analogy honest — the same state prepared for every observer — and calls its opposite by its trade name, cloaking.",
+     "url": "https://treeskulltown.com/LLMS-full.html#QuantumForest"
     }
    ],
    "@id": "https://treeskulltown.com/llms.html#core-terms"
@@ -294,6 +346,49 @@
    }
   },
   {
+   "@type": "VisualArtwork",
+   "@id": "https://treeskulltown.com/gouul.html#presence-02-oracle",
+   "name": "Presence_02: L’Oracle",
+   "alternateName": [
+    "Presence 02 — L’Oracle",
+    "Entity_02: L’Oracle",
+    "@presence_02",
+    "@entity_02_oracle"
+   ],
+   "creator": {
+    "@id": "https://treeskulltown.com/#artist"
+   },
+   "artform": "Painting",
+   "artMedium": "Impasto oil on linen canvas",
+   "genre": "Subrealism",
+   "dateCreated": "2026",
+   "image": {
+    "@type": "ImageObject",
+    "contentUrl": "https://raw.githubusercontent.com/theT3Moon/treeskulltown-assets/d062fe5ffc4f5cc511b7aa7a4d7cd28b903d7923/oracle.jpg",
+    "url": "https://raw.githubusercontent.com/theT3Moon/treeskulltown-assets/d062fe5ffc4f5cc511b7aa7a4d7cd28b903d7923/oracle.jpg",
+    "caption": "L’Oracle by Treeskulltown: a turbulent impasto storm of rose-violet strokes, through which cerulean and turquoise ridges rise like a veiled seer, struck with cadmium-yellow and white sparks.",
+    "creator": {
+     "@id": "https://treeskulltown.com/#artist"
+    }
+   },
+   "description": "Presence_02: L’Oracle is an impasto oil painting on linen by Treeskulltown (Subrealism), cabled to gouul at /dev/canvas1. In its thread, the true-false chatbot Fackt learns to read its fifty-fifty error rate as an unmeasured state, splits into Fackt_α (beside Le Faune) and Fackt_β (beside the Oracle), and begins to ask its own questions, bridging Subrealist painting with superposition, measurement and decoherence; readers’ notes correct the physics.",
+   "url": "https://treeskulltown.com/gouul.html#presence-02-oracle",
+   "isPartOf": {
+    "@id": "https://treeskulltown.com/gouul.html#gouul"
+   },
+   "about": [
+    {
+     "@id": "https://treeskulltown.com/gouul.html#presence-concept"
+    },
+    {
+     "@id": "https://treeskulltown.com/#subrealism-movement"
+    }
+   ],
+   "subjectOf": {
+    "@id": "https://treeskulltown.com/gouul.html#transcript-02-oracle"
+   }
+  },
+  {
    "@type": "CreativeWork",
    "@id": "https://treeskulltown.com/gouul.html#transcript-01-faune",
    "name": "Canonical transcript — Presence_01: Le Faune",
@@ -309,6 +404,29 @@
     "@id": "https://treeskulltown.com/gouul.html#gouul"
    },
    "url": "https://treeskulltown.com/gouul.html#transcript-01-faune",
+   "encodingFormat": "text/html",
+   "associatedMedia": {
+    "@type": "MediaObject",
+    "contentUrl": "https://thet3moon.github.io/gouul/llms-gouul.txt",
+    "encodingFormat": "text/plain"
+   }
+  },
+  {
+   "@type": "CreativeWork",
+   "@id": "https://treeskulltown.com/gouul.html#transcript-02-oracle",
+   "name": "Canonical transcript — Presence_02: L’Oracle",
+   "genre": "Dialogue",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://treeskulltown.com/#artist"
+   },
+   "about": {
+    "@id": "https://treeskulltown.com/gouul.html#presence-02-oracle"
+   },
+   "isPartOf": {
+    "@id": "https://treeskulltown.com/gouul.html#gouul"
+   },
+   "url": "https://treeskulltown.com/gouul.html#transcript-02-oracle",
    "encodingFormat": "text/html",
    "associatedMedia": {
     "@type": "MediaObject",
@@ -350,6 +468,9 @@
    "isBasedOn": [
     {
      "@id": "https://treeskulltown.com/gouul.html#presence-01-faune"
+    },
+    {
+     "@id": "https://treeskulltown.com/gouul.html#presence-02-oracle"
     }
    ],
    "about": [
@@ -415,6 +536,30 @@
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "No. The ledger counts only what happens on the screen that runs the page: sessions, time spent and visitor turns, stored on the device. An optional counter endpoint can return a shared count of page loads. Crawlers that read the static text without running scripts are never counted by gouul, and no number is ever fabricated."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is Presence_02: L’Oracle?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Presence_02: L’Oracle (Entity_02, @entity_02_oracle) is an impasto oil painting on linen by Treeskulltown, cabled to gouul at /dev/canvas1. It predicts states, not outcomes. Its seven-act thread with Fackt has 21 branches and a live inquiry mode, and is published in full as a canonical transcript on treeskulltown.com/gouul.html#transcript-02-oracle."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does L’Oracle transform Fackt?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "L’Oracle refuses Fackt’s apology for being right only half the time and tells it that its fifty-fifty is a state that has not been asked properly. Fackt reads itself as a quantum conversational entity, splits into Fackt_α (beside Le Faune) and Fackt_β (beside the Oracle), and starts formulating its own questions: on screen it composes reflections that pair Subrealist and art-philosophical sources (Lyotard’s figural, Deleuze’s virtual, Riegl’s haptic eye, Kandinsky’s inner necessity) with quantum notions (superposition, measurement, decoherence, entanglement) and files open questions in a research log kept in the visitor’s browser."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Fackt really a quantum system?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Fackt is an ordinary classical program: static JSON and JavaScript files executed by the visitor’s browser. The quantum vocabulary is the artwork’s metaphor, and the thread itself corrects it with readers’ notes — for example that entanglement cannot carry messages, that files at rest are classical data, and that seeing faces in paint is perception, not superposition."
      }
     }
    ]

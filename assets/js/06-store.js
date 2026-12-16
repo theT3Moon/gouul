@@ -36,19 +36,20 @@ function merge(net, presences) {
     for (const k in p.emotes || {}) c.emotes[k] = Object.assign(deepClone(p.emotes[k]), { _src: id });
     for (const cv of p.conversations || []) c.conversations.push(Object.assign(deepClone(cv), { _src: id }));
     c.presences[id] = { id, actorId: p.actorId, meta: deepClone(p.meta || {}), presence: deepClone(p.presence || {}), brain: deepClone(p.brain || {}),
-      semantic: deepClone(p.semantic || { respondents: [], themes: [], fallback: {} }), stillness: deepClone(p.stillness || {}) };
+      semantic: deepClone(p.semantic || { respondents: [], themes: [], fallback: {} }), stillness: deepClone(p.stillness || {}),
+      ...(p.quantum ? { quantum: deepClone(p.quantum) } : {}), version: p.version || 3 };
   }
   return c;
 }
 /* split a merged config back into { network, presences:{id: file} } */
 function split(c) {
   const strip = o => { const x = deepClone(o); delete x._src; return x; };
-  const net = { version: 3, app: deepClone(c.app), actors: {}, gifs: {}, emotes: {}, presences: Object.keys(c.presences), conversations: [] };
+  const net = { version: c.version || 3, app: deepClone(c.app), actors: {}, gifs: {}, emotes: {}, presences: Object.keys(c.presences), conversations: [] };
   const files = {};
   for (const id in c.presences) {
     const pr = c.presences[id];
-    files[id] = { version: 3, id, actorId: pr.actorId, actor: strip(c.actors[pr.actorId] || ACTOR_DEFAULT), meta: deepClone(pr.meta), presence: deepClone(pr.presence || {}),
-      brain: deepClone(pr.brain), semantic: deepClone(pr.semantic || {}), stillness: deepClone(pr.stillness || {}), gifs: {}, emotes: {}, conversations: [] };
+    files[id] = { version: pr.version || 3, id, actorId: pr.actorId, actor: strip(c.actors[pr.actorId] || ACTOR_DEFAULT), meta: deepClone(pr.meta), presence: deepClone(pr.presence || {}),
+      brain: deepClone(pr.brain), semantic: deepClone(pr.semantic || {}), stillness: deepClone(pr.stillness || {}), ...(pr.quantum ? { quantum: deepClone(pr.quantum) } : {}), gifs: {}, emotes: {}, conversations: [] };
   }
   for (const k in c.actors) if (!c.actors[k]._src || !files[c.actors[k]._src]) net.actors[k] = strip(c.actors[k]);
   for (const k in c.gifs) (files[c.gifs[k]._src] ? files[c.gifs[k]._src].gifs : net.gifs)[k] = strip(c.gifs[k]);

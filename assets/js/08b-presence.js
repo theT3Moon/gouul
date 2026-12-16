@@ -105,6 +105,7 @@ const PV3 = (() => {
     return {
       sessions: off ? dash : fmtNum(d.sessions, lang), dwell: off ? dash : fmtDur(d.dwellMs, lang), turns: off ? dash : fmtNum(d.turns, lang),
       observer: signature(), stillness: fmtDur(stillMs(), lang), requests: requestsText(lang),
+      ...(typeof QFACKT !== 'undefined' ? QFACKT.values(lang) : {}),
     };
   }
   const fillStr = (s, lang) => String(s).replace(/\{\{(\w+)\}\}/g, (m, k) => { const v = values(lang)[k]; return v != null ? v : m; });
@@ -169,6 +170,7 @@ const PV3 = (() => {
   async function drain(conv, rt, tok) {
     while (rt.queue && rt.queue.length) {
       const text = rt.queue.shift(), pid = conv._src; if (!pid) continue;
+      if (typeof QFACKT !== 'undefined' && QFACKT.active(pid)) { QFACKT.observe('visitor'); await QFACKT.run(conv, rt, tok, text); continue; }
       const res = BRAIN.semantic(pid, text, rt.brain);
       for (const r of res.replies) {
         if (!conv.members.includes(r.from)) continue;
