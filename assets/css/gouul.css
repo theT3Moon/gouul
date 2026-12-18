@@ -315,3 +315,6 @@ a.rail-btn { text-decoration: none; } body.kiosk .rail-home { display: none !imp
 .qlog .lrow span { color: var(--tx3); }
 .qlog .qlist, .qlog > p { padding-left: 16px; padding-right: 16px; }
 .qlog .qlist { padding-left: 2.2rem; }
+
+/* V5 · AUTONOMOUS_FACKT */
+.via.abadge { color: #e8a45c; letter-spacing: .01em; }

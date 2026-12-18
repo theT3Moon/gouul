@@ -52,6 +52,7 @@
   .gp-cable .core { fill:none; stroke:#3a3a3a; stroke-width:3; stroke-linecap:round; stroke-dasharray:2 10; animation:flow 1.2s linear infinite; }
   .gp-cable .plug { fill:#2a2a2a; stroke:#444; }
   .gp-cable .packet { fill:var(--oc); } .gp-cable .packet.back { fill:var(--cy); }
+  .gp-ash { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; display:block; }
   @keyframes flow { to { stroke-dashoffset:-24; } }
   .gp-foot { display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; margin-top:18px; font-size:.78rem; color:#888; text-transform:uppercase; letter-spacing:1px; }
   .gp-foot a { color:#ccc; border-bottom:1px solid #333; } .gp-foot a:hover { border-color:#fff; }

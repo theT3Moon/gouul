@@ -1,5 +1,12 @@
 # Notice de mise en ligne — Gouul (@gouuleu)
 
+## Mise à jour V5 · SACRED_FIRE (18/12/2026)
+
+**GitHub (`theT3Moon/gouul`)** : dézippe `gouul-github.zip` et remplace tout le contenu du dépôt (GitHub Desktop : copie par-dessus, *Commit*, *Push*). Nouveaux : `presences/03-fire/`. Modifiés : `assets/js/` (02, 04, 05, 06, 07, 08, 08a, 08b, 10), `assets/css/gouul.css`, `data/network.json`, `geo/site.json`, `tools/`, `index.html`, `llms*.txt`, `schema-graph.jsonld`, `site/`. Tu peux supprimer les vieux `site/llms.txt`, `site/llms-full.txt`, `site/schema-graph.jsonld` et `site/sitemap-gouul.xml` s'ils sont encore dans le dépôt.
+
+**treeskulltown.com (Bootstrap Studio)** : remplace `gouul.html`, `gouul.css` (désormais appelé avec `?v=5`), `llms.html`, `LLMS-full.html`, `llms-full.html`. `home.html` ne change pas. Puis Cloudflare → *Purge Everything*.
+
+
 Deux lieux séparés, deux archives :
 
 | Archive | Où | Contenu | Adresse publique |

@@ -19,6 +19,10 @@ const GENS = (readFileSync(join(root, 'assets/js/02-gifbase.js'), 'utf8').match(
 const TOKENS = ['sessions', 'dwell', 'turns', 'observer', 'stillness', 'requests'];
 const QTOKENS = ['psi', 'observed', 'echoes', 'questions'];
 const quantumPids = new Set();
+/* V5: AUTONOMOUS_FACKT tokens and presences */
+const ATOKENS = ['sparks', 'heat', 'reflections'];
+const autoPids = new Set();
+const LINK_MODES = ['cable', 'ash_procession'];
 const URL_RE = /^https:\/\/[^\s"<>]+$/;
 const errors = [], warnings = [];
 const fatal = m => errors.push(m), warn = m => warnings.push(m);
@@ -100,6 +104,38 @@ for (const id of net.presences || []) {
       if (Array.isArray(TP[k].en)) { const lens = LANGS.map(l => (TP[k][l] || []).length); if (new Set(lens).size > 1) fatal(`${id}.quantum.templates.${k}: languages have different counts (${lens.join('/')})`); }
     }
   }
+  /* ---- V5 autonomous block ---- */
+  const lk = p.meta && p.meta.link;
+  if (lk && !LINK_MODES.includes(lk.mode)) fatal(`${id}.meta.link.mode: ${lk.mode} (expected ${LINK_MODES.join(' | ')})`);
+  const au = p.autonomous;
+  if (au && au.enabled !== false) {
+    autoPids.add(id);
+    if (q) fatal(`${id}: a presence carries either a quantum block or an autonomous block, not both`);
+    if (!net.actors[au.actor]) fatal(`${id}.autonomous.actor: unknown network actor ${au.actor}`);
+    if (!au.storageKey || typeof au.storageKey !== 'string') fatal(`${id}.autonomous.storageKey: string required`);
+    const LX = au.lexicon || {};
+    if (!(LX.fire || []).length) fatal(`${id}.autonomous.lexicon.fire: at least one node required`);
+    if (!((LX.faune || []).length + (LX.oracle || []).length)) fatal(`${id}.autonomous.lexicon: faune or oracle nodes required`);
+    const nid = new Set();
+    for (const side of ['fire', 'faune', 'oracle']) (LX[side] || []).forEach((n, i) => {
+      const at = `${id}.autonomous.lexicon.${side}[${i}] (${n.id})`;
+      if (!n.id || nid.has(n.id)) fatal(`${at}: missing or duplicate id`); nid.add(n.id);
+      if (!n.name) fatal(`${at}: name required`);
+      for (const f of side === 'fire' ? ['k', 'ax', 'p', 'o'] : ['k', 'ax']) {
+        if (!isML(n[f])) { fatal(`${at}.${f}: multilingual list required`); continue; }
+        mlCheck(n[f], `${at}.${f}`);
+        if (Array.isArray(n[f].en) && f !== 'k') { const lens = LANGS.map(l => (n[f][l] || []).length); if (new Set(lens).size > 1) fatal(`${at}.${f}: languages have different counts (${lens.join('/')})`); }
+      }
+    });
+    const TP = au.templates || {}, slots = { reflect: ['F', 'X', 'axF', 'axX', 'p'], log: ['n', 'p'] };
+    for (const k of Object.keys(slots)) {
+      if (!isML(TP[k])) { fatal(`${id}.autonomous.templates.${k}: multilingual template required`); continue; }
+      mlCheck(TP[k], `${id}.autonomous.templates.${k}`);
+      for (const l of LANGS) for (const tpl of [].concat(TP[k][l] || []))
+        for (const m of String(tpl).matchAll(/\{\{(\w+)\}\}/g)) if (!slots[k].includes(m[1])) fatal(`${id}.autonomous.templates.${k}.${l}: unknown slot {{${m[1]}}}`);
+      if (Array.isArray(TP[k].en)) { const lens = LANGS.map(l => (TP[k][l] || []).length); if (new Set(lens).size > 1) fatal(`${id}.autonomous.templates.${k}: languages have different counts (${lens.join('/')})`); }
+    }
+  }
   for (const who in p.stillness || {}) { if (who !== p.actorId && !net.actors[who]) fatal(`${id}.stillness: unknown actor ${who}`); mlCheck(p.stillness[who], `${id}.stillness.${who}`); }
 }
 /* ---- app.presence ---- */
@@ -127,8 +163,9 @@ for (const c of convs) {
     if (n.gif && !gifs[n.gif]) fatal(`${w}: gif ${n.gif}`);
     if (n.text) { mlCheck(n.text, w); for (const t of JSON.stringify(n.text).matchAll(/\{\{(\w+)\}\}/g)) {
       if (QTOKENS.includes(t[1])) { if (!quantumPids.size) fatal(`${w}: quantum token {{${t[1]}}} but no presence has a quantum block`); }
+      else if (ATOKENS.includes(t[1])) { if (!autoPids.size) fatal(`${w}: autonomous token {{${t[1]}}} but no presence has an autonomous block`); }
       else if (!TOKENS.includes(t[1])) fatal(`${w}: unknown ledger token {{${t[1]}}}`); } }
-    if (n.type === 'inquire') { if (!c._src || !quantumPids.has(c._src)) fatal(`${w}: inquire node outside the thread of a quantum presence`); if (n.from && !actors[n.from]) fatal(`${w}: actor ${n.from}`); }
+    if (n.type === 'inquire') { if (!c._src || !(quantumPids.has(c._src) || autoPids.has(c._src))) fatal(`${w}: inquire node outside the thread of a quantum or autonomous presence`); if (n.from && !actors[n.from]) fatal(`${w}: actor ${n.from}`); }
     (n.react || []).forEach(r => { if (!emotes[r]) warn(`${w}: emote ${r}`); });
     if (n.type === 'choice') (n.options || []).forEach(o => { if (!acts.has(o.act || o.goto)) fatal(`${w}: target ${o.act || o.goto}`); });
     if (n.type === 'goto' && !acts.has(n.act)) fatal(`${w}: goto ${n.act}`);

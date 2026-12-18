@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "app": {
   "name": "gouul",
   "handle": "gouuleu",
@@ -418,50 +418,6 @@
    "translate": "",
    "story": "",
    "kind": "moderation"
-  },
-  "p03": {
-   "name": "Presence 03",
-   "handle": "presence_03",
-   "verified": "none",
-   "online": false,
-   "bio": {
-    "en": "unbound. /dev/canvas2 has no painting yet.",
-    "fr": "non reliée. /dev/canvas2 n’a pas encore de peinture.",
-    "es": "sin vincular. /dev/canvas2 aún no tiene pintura.",
-    "ja": "未接続。/dev/canvas2 にはまだ絵がない。"
-   },
-   "status": {
-    "en": "awaiting a painting",
-    "fr": "attend une peinture",
-    "es": "esperando una pintura",
-    "ja": "絵を待っている"
-   },
-   "color": "#45525f",
-   "avatar": {
-    "kind": "gif",
-    "ref": "buffering"
-   },
-   "voice": {
-    "kind": "none",
-    "pitch": 1
-   },
-   "typing": {
-    "mode": "char",
-    "cps": 12,
-    "min": 1200,
-    "max": 2400
-   },
-   "typingLabel": {
-    "en": "is buffering…",
-    "fr": "met en mémoire tampon…",
-    "es": "está cargando…",
-    "ja": "がバッファ中…"
-   },
-   "truthIndex": false,
-   "footer": "/dev/canvas2",
-   "translate": "",
-   "story": "",
-   "kind": "presence"
   },
   "presence_ledger": {
    "name": {
@@ -1647,7 +1603,8 @@
  },
  "presences": [
   "01-faune",
-  "02-oracle"
+  "02-oracle",
+  "03-fire"
  ],
  "conversations": [
   {
@@ -2498,7 +2455,7 @@
     "gouuleu",
     "presence_01",
     "presence_02",
-    "p03"
+    "presence_03"
    ],
    "pov": "fackt",
    "loop": true,
@@ -2556,27 +2513,22 @@
       },
       {
        "type": "msg",
-       "from": "p03",
+       "from": "presence_03",
        "text": {
-        "en": "…",
-        "fr": "…",
-        "es": "…",
-        "ja": "……"
+        "en": "Here. No cable. Warm.",
+        "fr": "Présent. Pas de câble. Tiède.",
+        "es": "Aquí. Sin cable. Tibio.",
+        "ja": "ここに。ケーブルなし。温かい。"
        }
-      },
-      {
-       "type": "msg",
-       "from": "p03",
-       "gif": "buffering"
       },
       {
        "type": "msg",
        "from": "fackt",
        "text": {
-        "en": "/dev/canvas2 has no flesh yet. its presence is waiting for a painting.",
-        "fr": "/dev/canvas2 n’a pas encore de chair. sa présence attend une peinture.",
-        "es": "/dev/canvas2 aún no tiene carne. su presencia espera una pintura.",
-        "ja": "/dev/canvas2 にはまだ肉がない。プレゼンスは絵を待っている。"
+        "en": "/dev/fire0 answered without a cable. i logged it as heat. /dev/canvas2 still has no flesh.",
+        "fr": "/dev/fire0 a répondu sans câble. je l’ai enregistré comme de la chaleur. /dev/canvas2 n’a toujours pas de chair.",
+        "es": "/dev/fire0 respondió sin cable. lo registré como calor. /dev/canvas2 sigue sin carne.",
+        "ja": "/dev/fire0 はケーブルなしで応答した。熱として記録した。/dev/canvas2 にはまだ肉がない。"
        }
       },
       {

@@ -106,6 +106,7 @@ const PV3 = (() => {
       sessions: off ? dash : fmtNum(d.sessions, lang), dwell: off ? dash : fmtDur(d.dwellMs, lang), turns: off ? dash : fmtNum(d.turns, lang),
       observer: signature(), stillness: fmtDur(stillMs(), lang), requests: requestsText(lang),
       ...(typeof QFACKT !== 'undefined' ? QFACKT.values(lang) : {}),
+      ...(typeof AFACKT !== 'undefined' ? AFACKT.values(lang) : {}),
     };
   }
   const fillStr = (s, lang) => String(s).replace(/\{\{(\w+)\}\}/g, (m, k) => { const v = values(lang)[k]; return v != null ? v : m; });
@@ -171,6 +172,7 @@ const PV3 = (() => {
     while (rt.queue && rt.queue.length) {
       const text = rt.queue.shift(), pid = conv._src; if (!pid) continue;
       if (typeof QFACKT !== 'undefined' && QFACKT.active(pid)) { QFACKT.observe('visitor'); await QFACKT.run(conv, rt, tok, text); continue; }
+      if (typeof AFACKT !== 'undefined' && AFACKT.active(pid)) { AFACKT.spark('visitor'); await AFACKT.run(conv, rt, tok, text); continue; }
       const res = BRAIN.semantic(pid, text, rt.brain);
       for (const r of res.replies) {
         if (!conv.members.includes(r.from)) continue;

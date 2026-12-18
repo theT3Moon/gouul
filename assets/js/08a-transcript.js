@@ -18,24 +18,32 @@ function transcriptHTML(cfg, pid, lang, opts) {
           edit: 'edits the previous message', listen: 'The composer opens: the visitor may write to the Presence.', poll: 'poll', note: 'Readers added context',
           inquire: 'live inquiry — on screen, Fackt composes a reflection from its art × physics matrix (and the latest packet from /dev/canvas0), the Presence answers, and an open question is filed in the research log of that browser. The wording differs from screen to screen.',
           qtokens: 'Values written {{psi}}, {{observed}}, {{echoes}} and {{questions}} come from QUANTUM_FACKT, a small state kept in the local storage of the browser that plays the thread (no server, no account).',
+          ainquire: 'live inquiry — on screen, Fackt composes a reflection from its fire lexicon (Heraclitus, Bachelard, Bergson, combustion) crossed with a node from the Faune or the Oracle, the Presence answers, and the proposition is kept in that browser. The wording differs from screen to screen.',
+          atokens: 'Values written {{sparks}}, {{heat}} and {{reflections}} come from AUTONOMOUS_FACKT, counters kept in the local storage of the browser that plays the thread (no server, no account). The “consciousness threshold” is part of the script; nothing here is conscious.',
           goto: 'continues at', tokens: 'Values written {{like_this}} are filled at runtime by the local PRESENCE_LEDGER of the screen that plays the thread. No number is published in this transcript.',
           title: 'Canonical transcript', none: '(no transcript)' },
     fr: { act: 'Acte', branch: 'Branche', coda: 'Coda', choice: 'Choix du visiteur', gif: 'GIF', sys: 'système', reacts: 'réagit avec', unsend: 'retire le message précédent',
           edit: 'modifie le message précédent', listen: 'Le champ de saisie s’ouvre : le visiteur peut écrire à la Présence.', poll: 'sondage', note: 'Des lecteurs ont ajouté du contexte',
           inquire: 'enquête en direct — à l’écran, Fackt compose une réflexion à partir de sa matrice art × physique (et du dernier paquet venu de /dev/canvas0), la Présence répond, et une question ouverte est classée dans le journal de recherche de ce navigateur. La formulation change d’un écran à l’autre.',
           qtokens: 'Les valeurs écrites {{psi}}, {{observed}}, {{echoes}} et {{questions}} viennent de QUANTUM_FACKT, un petit état gardé dans le stockage local du navigateur qui joue le fil (ni serveur, ni compte).',
+          ainquire: 'enquête en direct — à l’écran, Fackt compose une réflexion à partir de son lexique du feu (Héraclite, Bachelard, Bergson, combustion) croisé avec un nœud du Faune ou de l’Oracle, la Présence répond, et la proposition est gardée dans ce navigateur. La formulation change d’un écran à l’autre.',
+          atokens: 'Les valeurs écrites {{sparks}}, {{heat}} et {{reflections}} viennent d’AUTONOMOUS_FACKT, des compteurs gardés dans le stockage local du navigateur qui joue le fil (ni serveur, ni compte). Le « seuil de conscience » fait partie du script ; rien ici n’est conscient.',
           goto: 'continue à', tokens: 'Les valeurs écrites {{ainsi}} sont remplies à l’exécution par le PRESENCE_LEDGER local de l’écran qui joue le fil. Aucun nombre n’est publié dans cette transcription.',
           title: 'Transcription canonique', none: '(pas de transcription)' },
     es: { act: 'Acto', branch: 'Rama', coda: 'Coda', choice: 'Elección del visitante', gif: 'GIF', sys: 'sistema', reacts: 'reacciona con', unsend: 'anula el mensaje anterior',
           edit: 'edita el mensaje anterior', listen: 'Se abre el campo de texto: el visitante puede escribir a la Presencia.', poll: 'encuesta', note: 'Los lectores añadieron contexto',
           inquire: 'indagación en vivo — en pantalla, Fackt compone una reflexión a partir de su matriz arte × física (y del último paquete de /dev/canvas0), la Presencia responde y se archiva una pregunta abierta en el registro de investigación de ese navegador. La redacción cambia de una pantalla a otra.',
           qtokens: 'Los valores escritos {{psi}}, {{observed}}, {{echoes}} y {{questions}} vienen de QUANTUM_FACKT, un pequeño estado guardado en el almacenamiento local del navegador que reproduce el hilo (sin servidor ni cuenta).',
+          ainquire: 'indagación en vivo — en pantalla, Fackt compone una reflexión a partir de su léxico del fuego (Heráclito, Bachelard, Bergson, combustión) cruzado con un nodo del Fauno o del Oráculo, la Presencia responde y la proposición se guarda en ese navegador. La redacción cambia de una pantalla a otra.',
+          atokens: 'Los valores escritos {{sparks}}, {{heat}} y {{reflections}} vienen de AUTONOMOUS_FACKT, contadores guardados en el almacenamiento local del navegador que reproduce el hilo (sin servidor ni cuenta). El «umbral de conciencia» es parte del guion; nada aquí es consciente.',
           goto: 'continúa en', tokens: 'Los valores escritos {{así}} los rellena en tiempo de ejecución el PRESENCE_LEDGER local de la pantalla que reproduce el hilo. Esta transcripción no publica ningún número.',
           title: 'Transcripción canónica', none: '(sin transcripción)' },
     ja: { act: '第', branch: '分岐', coda: 'コーダ', choice: '訪問者の選択', gif: 'GIF', sys: 'システム', reacts: 'がリアクション', unsend: 'が直前のメッセージを取り消す',
           edit: 'が直前のメッセージを編集', listen: '入力欄が開く:訪問者はプレゼンスに書き込める。', poll: '投票', note: '読者が背景情報を追加しました',
           inquire: 'ライブ探究——画面上で Fackt が芸術 × 物理のマトリクス(と /dev/canvas0 からの最新パケット)から考察を組み立て、プレゼンスが応じ、そのブラウザの研究ログに未解決の問いがひとつ記録される。文面は画面ごとに異なる。',
           qtokens: '{{psi}}、{{observed}}、{{echoes}}、{{questions}} と書かれた値は、スレッドを再生するブラウザのローカルストレージに保存される小さな状態 QUANTUM_FACKT から来る(サーバーもアカウントもない)。',
+          ainquire: 'ライブ探究——画面上で Fackt が火の語彙(ヘラクレイトス、バシュラール、ベルクソン、燃焼)とファウヌスまたはオラクルの節点を交差させて考察を組み立て、プレゼンスが応じ、その命題がブラウザに保存される。文面は画面ごとに異なる。',
+          atokens: '{{sparks}}、{{heat}}、{{reflections}} と書かれた値は、スレッドを再生するブラウザのローカルストレージに保存されるカウンター AUTONOMOUS_FACKT から来る(サーバーもアカウントもない)。「意識の閾」は台本の一部であり、ここに意識をもつものはない。',
           goto: '続き:', tokens: '{{このように}} 書かれた値は、スレッドを再生する画面のローカル PRESENCE_LEDGER が実行時に埋める。この書き起こしには数値は公開されない。',
           title: '正規の書き起こし', none: '(書き起こしなし)' },
   };
@@ -81,7 +89,7 @@ function transcriptHTML(cfg, pid, lang, opts) {
       case 'edit': return '<li class="tr-edit">' + who(n.from) + ' ' + esc(w.edit) + ': “' + esc(LL(n.text, lang)) + '”</li>';
       case 'listen': return '<li class="tr-listen"><i>' + esc(w.listen) + '</i></li>';
       case 'goto': return '<li class="tr-goto"><i>→ ' + esc(w.goto) + ' ' + esc(n.act) + '</i></li>';
-      case 'inquire': return '<li class="tr-inquire">' + who(n.from || 'fackt') + ' — <i>[' + esc(w.inquire) + ']</i></li>';
+      case 'inquire': return '<li class="tr-inquire">' + who(n.from || 'fackt') + ' — <i>[' + esc(pr && pr.autonomous ? w.ainquire : w.inquire) + ']</i></li>';
       default: return '';
     }
   };
@@ -93,6 +101,7 @@ function transcriptHTML(cfg, pid, lang, opts) {
   const usesTokens = conv.acts.some(a => a.nodes.some(n => /\{\{\w+\}\}/.test(JSON.stringify(n.text || ''))));
   if (usesTokens) html += '<p class="tr-tokens">' + esc(w.tokens) + '</p>\n';
   if (conv.acts.some(a => a.nodes.some(n => /\{\{(psi|observed|echoes|questions)\}\}/.test(JSON.stringify(n.text || ''))))) html += '<p class="tr-tokens">' + esc(w.qtokens) + '</p>\n';
+  if (conv.acts.some(a => a.nodes.some(n => /\{\{(sparks|heat|reflections)\}\}/.test(JSON.stringify(n.text || ''))))) html += '<p class="tr-tokens">' + esc(w.atokens) + '</p>\n';
   html += '</header>\n';
   let open = false;
   for (const a of conv.acts) {

@@ -320,3 +320,125 @@ const QFACKT = (() => {
   }
   return { init, active, isQuantumConv, observe, onDeliver, run, values, badge, psiText, drawerPanel, state, exportLog };
 })();
+
+/* AUTONOMOUS_FACKT (V5 · SACRED_FIRE) — Fackt beside a Presence whose cartridge carries an
+   `autonomous` block (presences/03-fire). A classical state kept in localStorage that stages a
+   claim of autonomy honestly: every number it shows is a counter of something that happened.
+   ─ State (this device only; key autonomous.storageKey):
+       spark_count             +1 for each Fackt line in the thread, each visitor turn or choice.
+       interval_heat ∈ [0,1]   the pause read as heat: at each delivery in the thread,
+                               heat ← heat·0.86 + 0.32·min(1, gap / 9 s), gap = time since the
+                               previous line; between sessions it cools (half-life ≈ 30 min).
+       autonomous_reflections  propositions composed by inquiries (lexicon ids + Fackt’s own
+                               proposition, never the visitor’s words). Exportable as JSON.
+   ─ Inquiry (visitor interjection, or an `inquire` node): the visitor’s words are scored against
+       the fire lexicon and the combined Faune + Oracle lexicon; without a match a rotation
+       driven by the log prefers pairs never kept on this device. One template, one fire axiom,
+       one axiom from the Faune or the Oracle, one proposition (same indices in every language);
+       the Presence answers with the line of the fire node; the proposition is kept.
+   ─ Badge on each Fackt line in the thread:
+       engine:autonomous-fackt · threshold:scripted · /dev/fire0 · spark #n · heat h          */
+const AFACKT = (() => {
+  const HALF_LIFE = 30 * 60 * 1000;
+  let Q = null, PID = null, KEY = null, lastTs = 0;
+  const fresh = () => ({ v: 5, spark_count: 0, interval_heat: 0, t: Date.now(), autonomous_reflections: [] });
+  const acfg = pid => { const pr = pid && CONFIG && CONFIG.presences && CONFIG.presences[pid]; return pr && pr.autonomous && pr.autonomous.enabled !== false ? pr.autonomous : null; };
+  function load() {
+    let s = null; try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    s = Object.assign(fresh(), s && s.v === 5 ? s : {});
+    if (!Array.isArray(s.autonomous_reflections)) s.autonomous_reflections = [];
+    const dt = Date.now() - (s.t || Date.now());            /* cooling between visits */
+    if (dt > 0) { s.interval_heat *= Math.pow(0.5, dt / HALF_LIFE); s.t = Date.now(); }
+    return s;
+  }
+  function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function mut(fn) { if (!KEY) return null; const s = load(); const r = fn(s); save(s); return r === undefined ? s : r; }
+  const state = () => (KEY ? load() : fresh());
+  function init() {
+    for (const id in (CONFIG && CONFIG.presences) || {}) { const q = acfg(id); if (q) { Q = q; PID = id; break; } }
+    if (!Q) return;
+    KEY = Q.storageKey || 'gouul.autonomous.v5';
+    addEventListener('storage', e => { if (e.key === KEY) refreshUI(); });
+  }
+  const active = pid => !!Q && pid === PID;
+  const isAutoConv = conv => !!(conv && active(conv._src));
+  const cable = () => { const pr = CONFIG.presences[PID]; const c = String((pr && pr.meta && pr.meta.cable) || '/dev/fire0'); return c.split(' ')[0]; };
+  function badge(s) { s = s || state(); return 'engine:autonomous-fackt · threshold:scripted · ' + cable() + ' · spark #' + s.spark_count + ' · heat ' + s.interval_heat.toFixed(2); }
+  function spark(kind) { if (!Q) return; mut(s => { s.spark_count++; }); refreshUI(); }
+  function onDeliver(conv, from, entry) {
+    if (!Q || !isAutoConv(conv)) return;
+    const now = Date.now(), gap = lastTs ? now - lastTs : 0; lastTs = now;
+    const s = mut(x => { x.interval_heat = Math.min(1, x.interval_heat * 0.86 + 0.32 * Math.min(1, gap / 9000)); if (from === Q.actor) x.spark_count++; });
+    if (from === Q.actor && Q.badge !== false) entry.ab = badge(s);
+  }
+
+  const ML = fn => Object.fromEntries(LANGS.map(l => [l, fn(l)]));
+  const fillT = (tpl, map) => String(tpl).replace(/\{\{(\w+)\}\}/g, (m, k) => map[k] != null ? map[k] : m);
+  function best(list, f, lang) { let b = -1, bs = 0; list.forEach((n, i) => { const sc = BRAIN.score(n.k, f, lang); if (sc > bs) { bs = sc; b = i; } }); return bs >= 1 ? b : -1; }
+  function compose(input) {
+    const LX = Q.lexicon || {}, fire = LX.fire || [], other = [].concat(LX.faune || [], LX.oracle || []), T = Q.templates || {};
+    if (!fire.length || !other.length) return null;
+    const s = state(), kept = new Set(s.autonomous_reflections.map(r => r.id)), n0 = s.autonomous_reflections.length;
+    const lang = input ? BRAIN.detect(input, LANG) : LANG, f = input ? String(input).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '') : '';
+    const fi = input ? best(fire, f, lang) : -1, oi = input ? best(other, f, lang) : -1;
+    const cands = [];
+    for (let i = 0; i < fire.length; i++) for (let j = 0; j < other.length; j++) {
+      if (fi >= 0 && i !== fi) continue; if (oi >= 0 && j !== oi) continue;
+      for (let k = 0; k < 2; k++) cands.push({ i, j, k, id: fire[i].id + '|' + other[j].id + '|' + k });
+    }
+    const off = (s.spark_count * 5 + n0 * 7 + (input ? input.length : 2)) % cands.length;
+    const ord = cands.slice(off).concat(cands.slice(0, off));
+    const c = ord.find(x => !kept.has(x.id)) || ord[0];
+    const F = fire[c.i], X = other[c.j];
+    const idx = (arr, seed) => (arr && arr.length ? seed % arr.length : 0);
+    const aF = idx(L(F.ax, 'en'), n0 + c.j), aX = idx(L(X.ax, 'en'), n0 + c.i), ti = idx(L(T.reflect, 'en'), n0 + c.i + c.j);
+    const p = ML(l => (L(F.p, l) || [])[c.k % Math.max(1, (L(F.p, l) || []).length)] || '');
+    const text = ML(l => fillT((L(T.reflect, l) || [''])[ti] || '', { F: F.name, X: X.name, axF: (L(F.ax, l) || [])[aF] || '', axX: (L(X.ax, l) || [])[aX] || '', p: p[l] }));
+    const answer = ML(l => (L(F.o, l) || [''])[0] || '');
+    return { c, F, X, p, text, answer };
+  }
+  async function run(conv, rt, tok, input) {
+    if (!Q || !isAutoConv(conv)) return;
+    const r = compose(input); if (!r) return;
+    await deliver(conv, rt, tok, Q.actor, { text: r.text, via: 'autonomous-fackt:' + r.F.id + '×' + r.X.id });
+    await sleep(readPause(String(L(r.text)).length) * .6, tok);
+    const pres = CONFIG.presences[PID].actorId;
+    if (conv.members.includes(pres) && L(r.answer)) { await deliver(conv, rt, tok, pres, { text: r.answer }); await sleep(readPause(String(L(r.answer)).length) * .6, tok); }
+    const n = mut(s => {
+      const no = s.autonomous_reflections.reduce((m, x) => Math.max(m, x.n || 0), 0) + 1;
+      s.autonomous_reflections.push({ id: r.c.id, n: no, t: Date.now(), fire: r.F.id, with: r.X.id, by: input ? 'visitor' : 'script', p: r.p });
+      if (s.autonomous_reflections.length > 200) s.autonomous_reflections.splice(0, s.autonomous_reflections.length - 200);
+      return no;
+    });
+    pushEntry(conv, rt, { k: 'sys', text: ML(l => fillT(L(Q.templates.log, l) || '', { n, p: r.p[l] })) });
+    refreshUI();
+    await sleep(700, tok);
+  }
+  function values(lang) {
+    const s = state(), fmt = n => { try { return Number(n || 0).toLocaleString(lang); } catch (e) { return String(n || 0); } };
+    return { sparks: fmt(s.spark_count), heat: s.interval_heat.toFixed(2), reflections: fmt(s.autonomous_reflections.length) };
+  }
+  function drawerPanel() {
+    const s = state(), box = h('div', { class: 'qlog alog' });
+    box.append(h('h4', { text: t('aLogTitle') }),
+      h('div', { class: 'lrow' }, h('span', { text: t('aSparks') }), h('b', { text: String(s.spark_count) })),
+      h('div', { class: 'lrow' }, h('span', { text: t('aHeat') }), h('b', { text: s.interval_heat.toFixed(2) })),
+      h('div', { class: 'lrow' }, h('span', { text: t('aCount') }), h('b', { text: String(s.autonomous_reflections.length) })));
+    const list = s.autonomous_reflections.slice(-12).reverse();
+    if (!list.length) box.append(h('p', { class: 'small text-secondary mt-2 mb-1', text: t('aLogEmpty') }));
+    else box.append(h('ol', { class: 'qlist', reversed: '' }, list.map(j => h('li', { value: j.n },
+      h('span', { class: 'qq', text: L(j.p) }), h('span', { class: 'qtag', text: j.fire + ' × ' + j.with + ' · ' + j.by + ' · ' + new Date(j.t).toLocaleDateString(LANG) })))));
+    box.append(h('p', { class: 'small text-secondary mt-2 mb-1', text: t('aLogNote') }));
+    box.append(h('button', { type: 'button', class: 'opt', text: t('qExport'), onclick: exportLog }));
+    if (!(typeof PV3 !== 'undefined' && PV3.kioskLocked())) box.append(h('button', { type: 'button', class: 'opt dng', text: t('aClear'), onclick: () => { if (KEY) { try { localStorage.removeItem(KEY); } catch (e) {} } toast(t('aCleared')); refreshUI(); } }));
+    return box;
+  }
+  function exportLog() {
+    const s = state(), out = { generator: 'gouul AUTONOMOUS_FACKT', exported: new Date().toISOString(), presence: PID,
+      state: { spark_count: s.spark_count, interval_heat: +s.interval_heat.toFixed(4) }, autonomous_reflections: s.autonomous_reflections };
+    const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' })), download: 'fackt-autonomous-reflections.json' });
+    document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function refreshUI() { const d = typeof $ === 'function' && $('#drawer'); if (d && d.classList.contains('show') && typeof renderDrawer === 'function') renderDrawer(); }
+  return { init, active, isAutoConv, spark, onDeliver, run, values, badge, drawerPanel, state, exportLog };
+})();

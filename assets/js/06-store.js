@@ -37,7 +37,7 @@ function merge(net, presences) {
     for (const cv of p.conversations || []) c.conversations.push(Object.assign(deepClone(cv), { _src: id }));
     c.presences[id] = { id, actorId: p.actorId, meta: deepClone(p.meta || {}), presence: deepClone(p.presence || {}), brain: deepClone(p.brain || {}),
       semantic: deepClone(p.semantic || { respondents: [], themes: [], fallback: {} }), stillness: deepClone(p.stillness || {}),
-      ...(p.quantum ? { quantum: deepClone(p.quantum) } : {}), version: p.version || 3 };
+      ...(p.quantum ? { quantum: deepClone(p.quantum) } : {}), ...(p.autonomous ? { autonomous: deepClone(p.autonomous) } : {}), version: p.version || 3 };
   }
   return c;
 }
@@ -49,7 +49,7 @@ function split(c) {
   for (const id in c.presences) {
     const pr = c.presences[id];
     files[id] = { version: pr.version || 3, id, actorId: pr.actorId, actor: strip(c.actors[pr.actorId] || ACTOR_DEFAULT), meta: deepClone(pr.meta), presence: deepClone(pr.presence || {}),
-      brain: deepClone(pr.brain), semantic: deepClone(pr.semantic || {}), stillness: deepClone(pr.stillness || {}), ...(pr.quantum ? { quantum: deepClone(pr.quantum) } : {}), gifs: {}, emotes: {}, conversations: [] };
+      brain: deepClone(pr.brain), semantic: deepClone(pr.semantic || {}), stillness: deepClone(pr.stillness || {}), ...(pr.quantum ? { quantum: deepClone(pr.quantum) } : {}), ...(pr.autonomous ? { autonomous: deepClone(pr.autonomous) } : {}), gifs: {}, emotes: {}, conversations: [] };
   }
   for (const k in c.actors) if (!c.actors[k]._src || !files[c.actors[k]._src]) net.actors[k] = strip(c.actors[k]);
   for (const k in c.gifs) (files[c.gifs[k]._src] ? files[c.gifs[k]._src].gifs : net.gifs)[k] = strip(c.gifs[k]);

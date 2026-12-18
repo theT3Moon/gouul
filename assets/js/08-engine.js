@@ -78,6 +78,7 @@ async function deliver(conv, rt, tok, from, payload) {
   if (pause > 0) { signal(conv, 'typing', from); showTyping(conv, from); try { await sleep(pause, tok); } finally { hideTyping(conv); } }
   const entry = Object.assign({ k: 'msg', id: ++rt.nextId, from, text: '', gif: null, ts: Date.now(), reacts: {} }, payload);
   if (typeof QFACKT !== 'undefined') QFACKT.onDeliver(conv, from, entry);   /* V4: ψ badge in quantum threads, Fackt_α packets from 01-faune */
+  if (typeof AFACKT !== 'undefined') AFACKT.onDeliver(conv, from, entry);   /* V5: interval heat + autonomous badge in 03-fire */
   const resolved = String(L(entry.text) || '');
   const row = appendRow(entry, conv, rt, { typing: !!resolved, force: true });
   signal(conv, 'say', from, { chars: resolved.length, gif: !!entry.gif });
@@ -171,6 +172,7 @@ async function doListen(node, conv, rt, tok) {
     if (text == null) break;
     turns++; LAST_INPUT = Date.now(); bumpPresence(.1); if (typeof PV3 !== 'undefined') PV3.turn(); signal(conv, 'visitor', 'visitor');
     if (typeof QFACKT !== 'undefined' && QFACKT.active(pr.id)) QFACKT.observe('visitor');
+    if (typeof AFACKT !== 'undefined' && AFACKT.active(pr.id)) AFACKT.spark('visitor');
     pushEntry(conv, rt, { k: 'msg', from: conv.pov, text, reacts: {} }, { force: true }); AU.pop();
     const r = await BRAIN.reply(pr.id, text, rt.brain);
     await deliver(conv, rt, tok, other, { text: r.text, via: r.via, lang: r.lang });
@@ -188,7 +190,7 @@ async function execNode(node, conv, rt, tok) {
       const { i, by } = await awaitChoice(node, conv, tok), o = (node.options || [])[i];
       if (!o) return;
       pushEntry(conv, rt, { k: 'sys', text: LANGS.reduce((m, l) => (m[l] = L(UI[by === 'visitor' ? 'visitorSteer' : 'autoSteer'], l) + L(o.label, l), m), {}) });
-      if (by === 'visitor') { bumpPresence(.12); PV3.turn(); if (typeof QFACKT !== 'undefined' && QFACKT.isQuantumConv(conv)) QFACKT.observe('choice'); }
+      if (by === 'visitor') { bumpPresence(.12); PV3.turn(); if (typeof QFACKT !== 'undefined' && QFACKT.isQuantumConv(conv)) QFACKT.observe('choice'); if (typeof AFACKT !== 'undefined' && AFACKT.isAutoConv(conv)) AFACKT.spark('choice'); }
       if (o.goto) jumpTo(conv, rt, o.goto);
       else if (o.act) { const a = actById(conv, o.act); if (a) rt.frames.push({ act: a.id, i: 0 }); }
       return sleep(500, tok);
@@ -197,7 +199,10 @@ async function execNode(node, conv, rt, tok) {
     case 'unsend': { const e = lastMsgFrom(rt, node.from); if (!e) return; applyFx('glitch'); e.unsent = true; updateRow(e, conv, rt); renderInbox(); return sleep(1100, tok); }
     case 'edit': { const e = lastMsgFrom(rt, node.from); if (!e) return; e.text = node.text || ''; e.edited = true; updateRow(e, conv, rt); renderInbox(); return sleep(1300, tok); }
     case 'react': { const e = node.target === 'lastFrom' ? lastMsgFrom(rt, node.from) : lastMsgFrom(rt, null); if (e) addReaction(conv, rt, e, node.emote, node.by); return sleep(700, tok); }
-    case 'inquire': return typeof QFACKT !== 'undefined' && QFACKT.isQuantumConv(conv) ? QFACKT.run(conv, rt, tok, null) : undefined;
+    case 'inquire':
+      if (typeof QFACKT !== 'undefined' && QFACKT.isQuantumConv(conv)) return QFACKT.run(conv, rt, tok, null);
+      if (typeof AFACKT !== 'undefined' && AFACKT.isAutoConv(conv)) return AFACKT.run(conv, rt, tok, null);
+      return;
     case 'end': return;
     default: throw new Error('unknown node type ' + node.type);
   }

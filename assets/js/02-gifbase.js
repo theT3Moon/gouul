@@ -434,6 +434,58 @@ const GIFGEN = {
       if (inLane > .85 && hash1(lane * 11 + (y >> 3)) > .9) S.px(x, y, P.o);
     }
   }},
+  ash_procession: { name: 'ash procession (fibres pulled from the painted edge)', fn(S, t) {
+    /* left: a sienna/amber impasto edge; fibres leave it, curve across the dark interval, ash curls up */
+    S.clear(P.k);
+    const edge = Math.round(S.W * .24);
+    for (let y = 0; y < S.H; y++) for (let x = 0; x < edge + 3; x++) {
+      const v = .35 + .45 * hash1((x >> 1) * 37 + (y >> 2) * 91) + .2 * Math.sin(y * .21 + x * .4);
+      if (x < edge || hash1(y * 7 + x) > .5) S.ramp(x, y, v, [P.k, P.r, P.u, P.o, P.o, P.w]);
+    }
+    for (let f = 0; f < 16; f++) {
+      const y0 = 6 + hash1(f * 13) * (S.H - 12), amp = 4 + 10 * hash1(f * 5), ph = hash1(f * 3) * TAU, sp = .5 + hash1(f * 29);
+      const col = [P.o, P.w, P.r][f % 3];
+      for (let x = edge; x < S.W; x++) {
+        const s = (x - edge) / (S.W - edge), env = Math.sin(Math.PI * Math.min(1, s * 1.1));
+        const y = y0 + amp * env * Math.sin(s * 5 + ph + t * sp) - 10 * s * s;
+        const head = ((t * .25 * sp + hash1(f)) % 1);
+        if (Math.abs(s - head) < .08 || S.bay(x, y | 0) < .35 * env) S.px(x, y, col);
+      }
+    }
+    for (let i = 0; i < 60; i++) {
+      const life = (t * (.08 + .1 * hash1(i)) + hash1(i * 7)) % 1;
+      const x = edge + hash1(i * 3) * (S.W - edge) + 5 * Math.sin(life * 9 + i), y = S.H - life * (S.H + 8) + 3 * Math.sin(life * 13 + i);
+      S.px(x, y, life < .3 ? P.o : life < .6 ? P.b : life < .85 ? P.n : P.l);
+    }
+  }},
+  ember_glow: { name: 'ember glow (a coal breathing)', fn(S, t) {
+    /* a cracked coal fills the frame: plates of heat separated by dark fissures, the whole breathing */
+    const cx = S.W / 2, cy = S.H * .56, br = .55 + .45 * Math.sin(t * 1.3) * Math.sin(t * .37 + 1);
+    for (let y = 0; y < S.H; y++) for (let x = 0; x < S.W; x++) {
+      const d = Math.hypot((x - cx) / (S.W * .46), (y - cy) / (S.H * .34));
+      if (d > 1.15) { if (S.bay(x, y) < .05 * br * (1.6 - d)) S.px(x, y, P.r); continue; }
+      const wx = x + 3 * Math.sin(y * .19 + 1.3), wy = y + 3 * Math.sin(x * .17), gx = Math.floor(wx / 9), gy = Math.floor(wy / 7);
+      const fx = wx / 9 - gx, fy = wy / 7 - gy, edge = Math.min(fx, 1 - fx, fy, 1 - fy), cell = hash1(gx * 53 + gy * 17);
+      const heat = (1.05 - d) * (.45 + .55 * br) * (.65 + .35 * Math.sin(t * (1.2 + cell) + cell * 9)) + .25 * cell;
+      if (edge < .1) { S.ramp(x, y, heat * .5, [P.k, P.k, P.r, P.u]); continue; }
+      S.ramp(x, y, heat, [P.k, P.r, P.r, P.u, P.o, P.o, P.b, P.w]);
+    }
+    for (let i = 0; i < 18; i++) { const l = (t * .2 + hash1(i)) % 1; S.px(cx + (hash1(i * 9) - .5) * S.W * .8 + 4 * Math.sin(l * 8 + i), cy - S.H * .3 - l * S.H * .5, l < .4 ? P.o : l < .75 ? P.b : P.n); }
+  }},
+  flame_reverie: { name: 'flame reverie (Bachelard’s candle)', fn(S, t) {
+    S.clear(P.k);
+    const cx = S.W / 2, base = S.H * .78;
+    for (let y = 0; y < S.H; y++) for (let x = 0; x < S.W; x++) {
+      const h = (base - y) / 52; if (h < -.05 || h > 1.15) continue;
+      const sway = 3 * Math.sin(t * 1.7 + h * 3) * h + 1.5 * Math.sin(t * 4.1 + h * 9) * h;
+      const w = 9 * Math.sin(Math.PI * Math.min(1, Math.max(0, h + .05))) * (1 - h * .35);
+      const dx = Math.abs(x - cx - sway) / Math.max(.5, w);
+      if (dx < 1) { const core = 1 - dx; S.ramp(x, y, core * (1.1 - h * .6) + .1 * Math.sin(t * 6 + y * .4), [P.r, P.u, P.o, P.o, P.b, P.w]); }
+      else if (dx < 2.2 && S.bay(x, y) < (.18 * (2.2 - dx)) * (1 - h)) S.px(x, y, P.u);
+    }
+    S.rect(cx - 1, base, 2, 4, P.k); S.rect(cx - 7, base + 4, 14, S.H - base - 4, P.b);
+    for (let i = 0; i < 6; i++) { const l = (t * .12 + hash1(i * 4)) % 1; S.px(cx + 8 * Math.sin(l * 6 + i), base - 56 - l * 40, l < .5 ? P.n : P.l); }
+  }},
 };
 
 /* ------------------------------ player ---------------------------- */
