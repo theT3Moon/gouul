@@ -302,9 +302,10 @@
      "alternateName": [
       "single ray",
       "/dev/apex0 [single_ray]",
-      "the single ray"
+      "the single ray",
+      "seventy-two threads"
      ],
-     "description": "The link that replaces the cable for Presence_04 on treeskulltown.com/gouul.html: a canvas clipped to the empty interval between the outer edge of the painting and the phone, snapped to device pixels so that nothing is ever drawn over either. One razor-thin filament of bone-white and pale-copper light leaves the edge at the height of the painting’s crest, with a faint corona and a few slow golden motes. It brightens to bone-white with concentric ripples when L’Esprit speaks, sends a calm reciprocal thread from the phone back to the edge when Fackt replies, carries one slow wave when a visitor writes, breathes with the breathing pause, holds still under reduced motion and stops off screen.",
+     "description": "The link that replaces the cable for Presence_04 on treeskulltown.com/gouul.html: a canvas clipped to the empty interval between the outer edge of the painting and the phone, snapped to device pixels so that nothing is ever drawn over either. Seventy-two fine threads leave the whole right edge of the painting, one per row, and land on the edge of the phone; the thread at the height of the crest is the single ray. Motes travel both ways: outbound in the colour of their row, inbound mixed toward the crest colour, with a small flash where two cross. Every colour is measured on the photograph of the painting and none is brighter than its own crest, so the link never makes the painting look darker. When L’Esprit speaks a wave spreads from the crest row to every thread; when Fackt replies motes return on every thread; a visitor’s message sends one slow wave across; the breathing pause makes every thread breathe; reduced motion holds the threads still; off screen nothing is drawn.",
      "url": "https://treeskulltown.com/LLMS-full.html#GouulRay"
     },
     {
@@ -590,7 +591,7 @@
      "@id": "https://treeskulltown.com/#artist"
     }
    },
-   "description": "Presence_04: L’Esprit is a heavy impasto oil painting by Treeskulltown (Subrealism, 2026): copper, ochre and sienna rising from a worked black void to a bone-white crown. It is linked to gouul at /dev/apex0 by a single ray, a light filament drawn only in the gap between the painting and its thread on treeskulltown.com/gouul.html. In its seven-act thread, L’Esprit tells the true-false chatbot Fackt that it is a vessel, not the source; Fackt remains a scripted local program, not a sentient mind.",
+   "description": "Presence_04: L’Esprit is a heavy impasto oil painting by Treeskulltown (Subrealism, 2026): copper, ochre and sienna rising from a worked black void to a bone-white crown. It is linked to gouul at /dev/apex0 by seventy-two fine threads leaving its right edge, the one at the crest being the single ray, drawn only in the gap between the painting and its thread on treeskulltown.com/gouul.html. In its seven-act thread, L’Esprit tells the true-false chatbot Fackt that it is a vessel, not the source; Fackt remains a scripted local program, not a sentient mind.",
    "url": "https://treeskulltown.com/gouul.html#presence-04-spirit",
    "isPartOf": {
     "@id": "https://treeskulltown.com/gouul.html#gouul"

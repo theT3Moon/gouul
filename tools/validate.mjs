@@ -151,6 +151,14 @@ for (const id of net.presences || []) {
   if (lk && lk.mode === 'single_ray') {
     const cr = lk.crest;
     if (cr != null && !(cr && +cr.x >= 0 && +cr.x <= 1 && +cr.y >= 0 && +cr.y <= 1)) fatal(`${id}.meta.link.crest: {x, y} fractions in [0, 1] of the painting expected`);
+    const HEX = /^#[0-9a-f]{6}$/i, nT = lk.threads == null ? 72 : +lk.threads;
+    if (!(Number.isInteger(nT) && nT >= 1 && nT <= 144)) fatal(`${id}.meta.link.threads: integer 1–144 expected`);
+    if (lk.light != null && !HEX.test(lk.light)) fatal(`${id}.meta.link.light: #rrggbb expected (the crest colour measured on the photo)`);
+    if (lk.palette != null) {
+      if (!Array.isArray(lk.palette) || lk.palette.length !== nT || !lk.palette.every(h => HEX.test(h))) fatal(`${id}.meta.link.palette: ${nT} #rrggbb colours expected (one per row of the painting)`);
+      else if (lk.light) { const Y = h => { const n = parseInt(h.slice(1), 16); return .2126 * (n >> 16) + .7152 * (n >> 8 & 255) + .0722 * (n & 255); };
+        const over = lk.palette.filter(h => Y(h) > Y(lk.light) + .5); if (over.length) fatal(`${id}.meta.link.palette: ${over.length} colour(s) brighter than meta.link.light — the link may never outshine the painting`); }
+    } else warn(`${id}.meta.link.palette: none — GOUUL_RAY will measure the photo at run time (needs CORS) or fall back to dark copper`);
   }
   const sp = p.spirit;
   if (sp && sp.enabled !== false) {
