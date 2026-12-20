@@ -2354,22 +2354,35 @@
      crest = data-ray-crest="x,y" on the post (cartridge meta.link.crest), default 0.5,0.14.
      Every draw call is clipped to the band [xStart, xEnd] (stacked: [yStart, yEnd]) snapped INWARD to whole
      device pixels: no antialiased column may touch the painting or the phone. A band under 6 px draws nothing.
-     The beam is the straight segment A→B: point(u) = A + u · (B − A), u ∈ [0, 1].
+     The beam is the straight segment A→B: point(u) = A + u · (B − A), u ∈ [0, 1]; n = unit normal of AB.
 
-   Layers, back to front (globalCompositeOperation = lighter):
-     corona     the same segment stroked 3 times (14 / 6 / 2.5 px) at very low alpha — no shadowBlur
-     filament   1 device px, pale copper → bone-white as `glow` rises
-     ripples    L’Esprit speaks → concentric arcs centred on A, radius 0 → 0.75·|AB| over 2.6 s
-     threads    Fackt replies   → a reciprocal segment (14 % of |AB|) runs B → A and is removed when it reaches A
-     wave       visitor writes  → one gaussian brightening travels A → B in 3.2 s, then stillness
-     breath     `breathe` node  → corona width and alpha follow ½ − ½·cos(2π·t/ms) for each breath
-     motes      8–12 golden motes (seeded by presence id), ±22 px off the beam, drifting a few px per second
-   glow decays with τ = 3 s. prefers-reduced-motion: no travelling element, a steady beam that breathes
+   The exchange (two strands braided around the one ray):
+     outbound   motes born at the crest (u = 0) travel to the phone: bone-white → copper (the painting’s intention)
+     inbound    motes born at the glass (u = 1) travel to the crest: silver-blue → pale gold (Fackt’s reflection)
+     position   P(u) + n · a · sin(πu)^0.7 · sin(2π·k·u + φ + s·ωt)       s = +1 outbound, −1 inbound
+                the sin(πu) envelope pinches both strands onto the ray at A and B: they leave and arrive on it
+     streak     each mote is drawn as a segment from its position 4 frames back, then a core dot
+     crossing   the beam is cut in 48 cells; when an outbound and an inbound mote share a cell and are within
+                5 px of each other, one flash is born there (each mote flashes at most every 0.7 s)
+     reception  a mote that reaches its far end feeds that end’s glow (crest glow / glass glow), decay τ = 1.2 s;
+                the glow is a disc centred on A or B: the half that would fall on the painting or phone is clipped
+     ambient    1.4 outbound + 1.1 inbound motes per second; caps: 260 motes, 40 flashes
+   Pulses from the iframe (window.postMessage → GOUUL_RAY.pulse):
+     L’Esprit typing   outbound rate × 3 for 1.5 s, filament warms
+     L’Esprit speaks   36 + chars/8 outbound motes in a burst, concentric ripples from the crest, filament → bone-white
+     Fackt replies     28 + chars/10 inbound motes in a burst, a reciprocal thread runs B → A and stops at A
+     visitor writes    one slow wave A → B, and 10 motes each way born under the wave front
+     breathe node      corona and both rates follow ½ − ½·cos(2π·t/ms) for each breath
+     stillness         rates fall to ambient, flashes stop
+   Layers (globalCompositeOperation = lighter): corona (3 strokes, no shadowBlur) · filament (1 device px) ·
+   strands · flashes · ripples · thread · wave · end glows · dust motes (8–12, nearly still).
+   prefers-reduced-motion: nothing travels; the braid is drawn as two still dotted strands and the beam breathes
    (alpha only, 4 fps). Off screen (IntersectionObserver) or hidden tab: no frames. DPR capped at 2. */
 (function () {
   'use strict';
   var RM = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-  var BONE = [255, 247, 234], COPPER = [214, 158, 104], GOLD = [243, 214, 150];
+  var BONE = [255, 247, 234], COPPER = [214, 150, 96], GOLD = [243, 214, 150], SILVER = [160, 196, 240];
+  var MAX_MOTES = 260, MAX_FLASH = 40, CELLS = 48;
   var ALL = [];
   function rng(seed) { var h = 2166136261; for (var i = 0; i < seed.length; i++) { h ^= seed.charCodeAt(i); h = Math.imul(h, 16777619); }
     return function () { h += 0x6D2B79F5; var t = h; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -2383,9 +2396,11 @@
     var post = stage.closest('[data-presence]'), R = rng((post && post.getAttribute('data-presence')) || 'spirit');
     var crest = (function () { var v = String((post && post.getAttribute('data-ray-crest')) || '').split(',').map(Number);
       return { x: v[0] >= 0 && v[0] <= 1 ? v[0] : .5, y: v[1] >= 0 && v[1] <= 1 ? v[1] : .14 }; })();
-    var NM = 8 + Math.floor(R() * 5), motes = [];
-    for (var i = 0; i < NM; i++) motes.push({ u: .06 + .88 * R(), off: (R() - .5) * 44, ph: R() * 6.283, sp: .15 + .25 * R(), dr: (R() - .5) * .006, sz: .7 + 1.1 * R(), a: .25 + .4 * R() });
-    var G = null, glow = 0, ripples = [], threads = [], wave = null, breath = null, running = false, visible = true, raf = 0, last = 0, t0 = performance.now(), timer = 0;
+    var NM = 8 + Math.floor(R() * 5), dust = [];
+    for (var i = 0; i < NM; i++) dust.push({ u: .06 + .88 * R(), off: (R() - .5) * 44, ph: R() * 6.283, sp: .15 + .25 * R(), dr: (R() - .5) * .006, sz: .7 + 1.1 * R(), a: .22 + .35 * R() });
+    var G = null, glow = 0, ripples = [], threads = [], wave = null, breath = null, motes = [], flashes = [];
+    var rateOut = 1.4, rateIn = 1.1, boostOut = 0, boostIn = 0, accOut = 0, accIn = 0, endA = 0, endB = 0;
+    var running = false, visible = true, raf = 0, last = 0, t0 = performance.now(), timer = 0;
     function geo() {
       var fig = stage.querySelector('.gp-canvas'), ph = stage.querySelector('.gp-phone');
       var im = fig && (fig.querySelector('img:not(.missing)') || fig.querySelector('.ghost') || fig);
@@ -2403,6 +2418,7 @@
         g.bx = g.s1; g.by = clamp(g.ay, rp.top - rs.top + 48, rp.bottom - rs.top - 48);
       }
       g.len = Math.hypot(g.bx - g.ax, g.by - g.ay); g.nx = -(g.by - g.ay) / (g.len || 1); g.ny = (g.bx - g.ax) / (g.len || 1);
+      g.amp = clamp(g.len * .09, 7, 22);   /* braid radius scales with the gap */
       g.ok = g.s1 - g.s0 >= 6;
       return g;
     }
@@ -2423,44 +2439,105 @@
       if (G.stacked) ctx.rect(0, a, G.W, Math.max(0, z - a)); else ctx.rect(a, 0, Math.max(0, z - a), G.H);
       ctx.clip();
     }
-    function breathK(t) {   /* 0 → 1 → 0 over each breath of the `breathe` node */
+    function breathK() {   /* 0 → 1 → 0 over each breath of the `breathe` node */
       if (!breath) return 0;
       var e = (performance.now() - breath.t0) / breath.ms; if (e >= 1) { breath = null; return 0; }
       return .5 - .5 * Math.cos(e * 6.283);
     }
+    /* ---- the exchange ---- */
+    function spawn(dir, burst, u0) {
+      if (motes.length >= MAX_MOTES) return;
+      motes.push({ dir: dir, u: u0 != null ? u0 : (dir > 0 ? 0 : 1), v: burst ? .22 + .25 * R() : .10 + .12 * R(),
+        k: .8 + 1.6 * R(), ph: R() * 6.283, w: .8 + 1.4 * R(), a: (burst ? .7 : .45) + .3 * R(), sz: burst ? 1.1 + 1.5 * R() : .8 + 1.1 * R(), fl: -9 });
+    }
+    function off(m, u, t) { return G.amp * m.a * Math.pow(Math.sin(Math.PI * clamp(u, 0, 1)), .7) * Math.sin(6.283 * m.k * u + m.ph + m.dir * m.w * t); }
+    function posOf(m, u, t) { var p = P(u), o = off(m, u, t); return [p[0] + G.nx * o, p[1] + G.ny * o]; }
+    function stepExchange(dt, t) {
+      var bk = breathK(), calm = 1 + 1.2 * bk;
+      boostOut *= Math.exp(-dt / 1.5); boostIn *= Math.exp(-dt / 1.5);
+      accOut += dt * rateOut * calm * (1 + 2 * boostOut); accIn += dt * rateIn * calm * (1 + 2 * boostIn);
+      while (accOut >= 1) { accOut--; spawn(1, false); }
+      while (accIn >= 1) { accIn--; spawn(-1, false); }
+      var cells = {}, i, m;
+      for (i = 0; i < motes.length; i++) {
+        m = motes[i]; m.pu = m.u; m.u += m.dir * m.v * dt;
+        if (m.u >= 1 && m.dir > 0) { endB = Math.min(1.6, endB + .08 + .05 * m.a); motes.splice(i--, 1); continue; }
+        if (m.u <= 0 && m.dir < 0) { endA = Math.min(1.6, endA + .08 + .05 * m.a); motes.splice(i--, 1); continue; }
+        var c = Math.floor(m.u * CELLS); (cells[c] = cells[c] || []).push(m);
+      }
+      for (var key in cells) {   /* crossing: an outbound and an inbound mote meet in the same cell */
+        var L = cells[key]; if (L.length < 2 || flashes.length >= MAX_FLASH) continue;
+        for (var a = 0; a < L.length; a++) for (var b = a + 1; b < L.length; b++) {
+          var p = L[a], q = L[b]; if (p.dir === q.dir || t - p.fl < .7 || t - q.fl < .7) continue;
+          var pp = posOf(p, p.u, t), qq = posOf(q, q.u, t);
+          if (Math.abs(pp[0] - qq[0]) + Math.abs(pp[1] - qq[1]) < 5) {
+            p.fl = q.fl = t; flashes.push({ x: (pp[0] + qq[0]) / 2, y: (pp[1] + qq[1]) / 2, age: 0, dur: .55 + .3 * R(), r: 5 + 5 * Math.max(p.sz, q.sz) });
+            glow = Math.min(1, glow + .03);
+          }
+        }
+      }
+      for (i = 0; i < flashes.length; i++) if ((flashes[i].age += dt) > flashes[i].dur) flashes.splice(i--, 1);
+      endA *= Math.exp(-dt / 1.2); endB *= Math.exp(-dt / 1.2);
+    }
+    function drawEnd(u, k, col) {
+      if (k < .02) return; var p = P(u), r = 10 + 14 * Math.min(1, k);
+      var g = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], r);
+      g.addColorStop(0, rgba(col, .5 * Math.min(1, k))); g.addColorStop(1, rgba(col, 0));
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 6.283); ctx.fill();
+    }
     function draw(t) {
       ctx.clearRect(0, 0, G ? G.W : cv.width, G ? G.H : cv.height);
       if (!G || !G.ok) return;
-      var d = cv.width / Math.max(1, G.W);
+      var d = cv.width / Math.max(1, G.W), i;
       ctx.save(); clip();
       ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
-      var still = RM.matches ? .82 + .18 * Math.sin(t * 1.2) : 1, bk = breathK(t), I = (.55 + .45 * glow) * still;
-      var col = mix(COPPER, BONE, .3 + .7 * glow);
+      var still = RM.matches ? .82 + .18 * Math.sin(t * 1.2) : 1, bk = breathK(), I = (.6 + .4 * glow) * still;
+      var col = mix(COPPER, BONE, .35 + .65 * glow);
       /* corona */
-      [[14, .022], [6, .05], [2.5, .11]].forEach(function (c) { ctx.lineWidth = c[0] * (1 + .9 * bk); ctx.strokeStyle = rgba(col, c[1] * I * (1 + .8 * bk)); seg(0, 1); });
+      [[16, .026], [7, .06], [2.8, .13]].forEach(function (c) { ctx.lineWidth = c[0] * (1 + .9 * bk); ctx.strokeStyle = rgba(col, c[1] * I * (1 + .8 * bk)); seg(0, 1); });
       /* filament: one device pixel */
-      ctx.lineWidth = Math.max(.6, 1.15 / d); ctx.strokeStyle = rgba(mix(col, BONE, .5), .92 * I); seg(0, 1);
-      /* emission point at the crest: the half that would fall on the painting is clipped away */
+      ctx.lineWidth = Math.max(.6, 1.15 / d); ctx.strokeStyle = rgba(mix(col, BONE, .5), .95 * I); seg(0, 1);
+      /* emission point at the crest (half clipped by the painting edge) */
       var A = P(0), r0 = 9 + 10 * glow + 6 * bk, gr = ctx.createRadialGradient(A[0], A[1], 0, A[0], A[1], r0);
       gr.addColorStop(0, rgba(BONE, .55 * I)); gr.addColorStop(.35, rgba(col, .16 * I)); gr.addColorStop(1, rgba(col, 0));
       ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(A[0], A[1], r0, 0, 6.283); ctx.fill();
-      if (!RM.matches) {
-        /* ripples from the crest */
-        for (var i = 0; i < ripples.length; i++) { var rp = ripples[i], e = rp.age / rp.dur, rr = 4 + e * G.len * .75;
-          ctx.lineWidth = 1; ctx.strokeStyle = rgba(BONE, .32 * (1 - e) * (1 - e)); ctx.beginPath(); ctx.arc(A[0], A[1], rr, 0, 6.283); ctx.stroke(); }
-        /* reciprocal threads (Fackt): B → A, stop cleanly at A */
-        for (var j = 0; j < threads.length; j++) { var th = threads[j], h = 1 - th.age / th.dur;
-          ctx.lineWidth = 1.6; ctx.strokeStyle = rgba(GOLD, .75 * Math.min(1, th.age * 3)); seg(h, h + .14);
-          ctx.lineWidth = 5; ctx.strokeStyle = rgba(GOLD, .10); seg(h, h + .1); }
-        /* visitor wave: one gaussian brightening A → B */
-        if (wave) { var c0 = wave.age / wave.dur, n = 24;
-          for (var k = 0; k < n; k++) { var u = c0 - .12 + .24 * k / n, w = Math.exp(-Math.pow((u - c0) / .05, 2)); if (u < 0 || u > 1) continue;
-            ctx.lineWidth = 2 + 6 * w; ctx.strokeStyle = rgba(BONE, .16 * w); seg(u, u + .24 / n + .002); } }
-        /* motes */
-        for (var m = 0; m < motes.length; m++) { var mo = motes[m], p = P(mo.u), o = mo.off + 3 * Math.sin(t * mo.sp + mo.ph);
-          ctx.fillStyle = rgba(GOLD, mo.a * (.6 + .4 * Math.sin(t * .7 + mo.ph)) * (.7 + .3 * I));
-          ctx.beginPath(); ctx.arc(p[0] + G.nx * o, p[1] + G.ny * o, mo.sz / 2 + .2, 0, 6.283); ctx.fill(); }
+      if (RM.matches) {   /* still braid: two dotted strands, no motion */
+        for (var s = 0; s < 2; s++) { var sm = { dir: s ? -1 : 1, a: .8, k: 1.2, ph: s * Math.PI, w: 0 };
+          ctx.fillStyle = rgba(s ? SILVER : BONE, .32 * still);
+          for (var u = .03; u < .98; u += .028) { var q = posOf(sm, u, 0); ctx.beginPath(); ctx.arc(q[0], q[1], .9, 0, 6.283); ctx.fill(); } }
+        ctx.restore(); ctx.globalCompositeOperation = 'source-over'; return;
       }
+      /* strands */
+      for (i = 0; i < motes.length; i++) {
+        var m = motes[i], k = m.dir > 0 ? m.u : 1 - m.u;   /* progress along its own journey */
+        var c = m.dir > 0 ? mix(BONE, COPPER, k) : mix(SILVER, GOLD, k * k * k)   /* Fackt’s motes stay silver until they reach the crest */, env = Math.min(1, Math.sin(Math.PI * clamp(m.u, 0, 1)) * 3 + .25);
+        var p1 = posOf(m, m.u, t), p0 = posOf(m, m.u - m.dir * m.v * .07, t - .07);
+        ctx.strokeStyle = rgba(c, .5 * m.a * env); ctx.lineWidth = m.sz * .9;
+        ctx.beginPath(); ctx.moveTo(p0[0], p0[1]); ctx.lineTo(p1[0], p1[1]); ctx.stroke();
+        ctx.fillStyle = rgba(c, .9 * m.a * env); ctx.beginPath(); ctx.arc(p1[0], p1[1], m.sz * .55 + .2, 0, 6.283); ctx.fill();
+      }
+      /* crossings */
+      for (i = 0; i < flashes.length; i++) { var f = flashes[i], e = f.age / f.dur, fr = f.r * (.4 + .6 * e), fa = (1 - e) * (1 - e);
+        var fg = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, fr);
+        fg.addColorStop(0, rgba(BONE, .85 * fa)); fg.addColorStop(.4, rgba(GOLD, .25 * fa)); fg.addColorStop(1, rgba(GOLD, 0));
+        ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(f.x, f.y, fr, 0, 6.283); ctx.fill(); }
+      /* ripples from the crest */
+      for (i = 0; i < ripples.length; i++) { var rp = ripples[i], re = rp.age / rp.dur, rr = 4 + re * G.len * .75;
+        ctx.lineWidth = 1; ctx.strokeStyle = rgba(BONE, .34 * (1 - re) * (1 - re)); ctx.beginPath(); ctx.arc(A[0], A[1], rr, 0, 6.283); ctx.stroke(); }
+      /* reciprocal threads (Fackt): B → A, stop cleanly at A */
+      for (i = 0; i < threads.length; i++) { var th = threads[i], h = 1 - th.age / th.dur;
+        ctx.lineWidth = 1.6; ctx.strokeStyle = rgba(SILVER, .7 * Math.min(1, th.age * 3)); seg(h, h + .14);
+        ctx.lineWidth = 5; ctx.strokeStyle = rgba(GOLD, .10); seg(h, h + .1); }
+      /* visitor wave: one gaussian brightening A → B */
+      if (wave) { var c0 = wave.age / wave.dur, n = 24;
+        for (var w = 0; w < n; w++) { var wu = c0 - .12 + .24 * w / n, ww = Math.exp(-Math.pow((wu - c0) / .05, 2)); if (wu < 0 || wu > 1) continue;
+          ctx.lineWidth = 2 + 7 * ww; ctx.strokeStyle = rgba(BONE, .18 * ww); seg(wu, wu + .24 / n + .002); } }
+      /* reception at both ends */
+      drawEnd(0, endA, GOLD); drawEnd(1, endB, BONE);
+      /* dust */
+      for (i = 0; i < dust.length; i++) { var mo = dust[i], dp = P(mo.u), o = mo.off + 3 * Math.sin(t * mo.sp + mo.ph);
+        ctx.fillStyle = rgba(GOLD, mo.a * (.6 + .4 * Math.sin(t * .7 + mo.ph)) * (.7 + .3 * I));
+        ctx.beginPath(); ctx.arc(dp[0] + G.nx * o, dp[1] + G.ny * o, mo.sz / 2 + .2, 0, 6.283); ctx.fill(); }
       ctx.restore(); ctx.globalCompositeOperation = 'source-over';
     }
     function step(ms) {
@@ -2470,7 +2547,8 @@
       for (var i = 0; i < ripples.length; i++) if ((ripples[i].age += dt) > ripples[i].dur) ripples.splice(i--, 1);
       for (var j = 0; j < threads.length; j++) if ((threads[j].age += dt) > threads[j].dur) threads.splice(j--, 1);
       if (wave && (wave.age += dt) > wave.dur) wave = null;
-      for (var m = 0; m < motes.length; m++) { var mo = motes[m]; mo.u += mo.dr * dt; if (mo.u < .04 || mo.u > .96) mo.dr = -mo.dr; }
+      for (var m = 0; m < dust.length; m++) { var mo = dust[m]; mo.u += mo.dr * dt; if (mo.u < .04 || mo.u > .96) mo.dr = -mo.dr; }
+      if (G && G.ok) stepExchange(dt, t);
       if (G) draw(t);
       raf = requestAnimationFrame(step);
     }
@@ -2490,16 +2568,17 @@
     size(); mode();
     return {
       stage: stage, resize: size, crest: crest,
-      state: function () { return { motes: motes.length, ripples: ripples.length, threads: threads.length, wave: !!wave, breath: !!breath, glow: glow, geo: G }; },
+      state: function () { return { motes: motes.length, outbound: motes.filter(function (m) { return m.dir > 0; }).length, flashes: flashes.length, dust: dust.length, ripples: ripples.length, threads: threads.length, wave: !!wave, breath: !!breath, glow: glow, geo: G }; },
       pulse: function (d) {
-        var chars = Math.min(400, +d.chars || 0);
+        var chars = Math.min(400, +d.chars || 0), i;
         if (d.ev === 'breath') { breath = { t0: performance.now(), ms: Math.max(2000, +d.ms || 8000) }; glow = Math.max(glow, .25); if (RM.matches && G) draw(now()); return; }
-        if (d.ev === 'still') { glow = 0; ripples.length = 0; return; }
+        if (d.ev === 'still') { glow = 0; ripples.length = 0; boostOut = boostIn = 0; flashes.length = 0; return; }
         if (RM.matches) { if (d.kind === 'presence' && d.ev === 'say') glow = Math.max(glow, .6); if (G) draw(now()); return; }
-        if (d.kind === 'presence' && d.ev === 'typing') glow = Math.max(glow, .35);
-        else if (d.kind === 'presence' && d.ev === 'say') { glow = 1; if (ripples.length < 3) ripples.push({ age: 0, dur: 2.6 + chars / 300 }); }
-        else if (d.ev === 'say') { if (threads.length < 3) threads.push({ age: 0, dur: 1.9 + chars / 500 }); }
-        else if (d.ev === 'visitor') { wave = { age: 0, dur: 3.2 }; glow = Math.max(glow, .4); }
+        if (d.kind === 'presence' && d.ev === 'typing') { glow = Math.max(glow, .35); boostOut = 1; }
+        else if (d.kind === 'presence' && d.ev === 'say') { glow = 1; boostOut = 1; if (ripples.length < 3) ripples.push({ age: 0, dur: 2.6 + chars / 300 }); for (i = 0; i < 36 + chars / 8; i++) spawn(1, true, R() * .05); }
+        else if (d.ev === 'typing') boostIn = Math.max(boostIn, .6);
+        else if (d.ev === 'say') { boostIn = 1; if (threads.length < 3) threads.push({ age: 0, dur: 1.9 + chars / 500 }); for (i = 0; i < 28 + chars / 10; i++) spawn(-1, true, 1 - R() * .05); }
+        else if (d.ev === 'visitor') { wave = { age: 0, dur: 3.2 }; glow = Math.max(glow, .4); for (i = 0; i < 10; i++) { spawn(1, true, R() * .15); spawn(-1, true, 1 - R() * .15); } }
       }
     };
   }
