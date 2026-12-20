@@ -1,5 +1,5 @@
 {
- "version": 5,
+ "version": 6,
  "app": {
   "name": "gouul",
   "handle": "gouuleu",
@@ -1604,7 +1604,8 @@
  "presences": [
   "01-faune",
   "02-oracle",
-  "03-fire"
+  "03-fire",
+  "04-spirit"
  ],
  "conversations": [
   {
@@ -2455,7 +2456,8 @@
     "gouuleu",
     "presence_01",
     "presence_02",
-    "presence_03"
+    "presence_03",
+    "presence_04"
    ],
    "pov": "fackt",
    "loop": true,
@@ -2464,10 +2466,10 @@
    "request": false,
    "muted": true,
    "preview": {
-    "en": "Roll call. Presences, confirm your cable.",
-    "fr": "Appel. Présences, confirmez votre câble.",
-    "es": "Pasen lista. Presencias, confirmen su cable.",
-    "ja": "点呼。プレゼンスはケーブルを確認せよ。"
+    "en": "Roll call. Four Presences, four links.",
+    "fr": "Appel. Quatre Présences, quatre liaisons.",
+    "es": "Pasen lista. Cuatro Presencias, cuatro enlaces.",
+    "ja": "点呼。四つのプレゼンス、四つのリンク。"
    },
    "visitorReact": [],
    "acts": [
@@ -2485,10 +2487,10 @@
        "type": "msg",
        "from": "gouuleu",
        "text": {
-        "en": "Roll call. Presences, confirm your cable.",
-        "fr": "Appel. Présences, confirmez votre câble.",
-        "es": "Pasen lista. Presencias, confirmen su cable.",
-        "ja": "点呼。プレゼンスはケーブルを確認せよ。"
+        "en": "Roll call. Presences, confirm your link.",
+        "fr": "Appel. Présences, confirmez votre liaison.",
+        "es": "Pasen lista. Presencias, confirmen su enlace.",
+        "ja": "点呼。プレゼンスはリンクを確認せよ。"
        }
       },
       {
@@ -2523,22 +2525,32 @@
       },
       {
        "type": "msg",
+       "from": "presence_04",
+       "text": {
+        "en": "Here. One ray. Quiet.",
+        "fr": "Présente. Un rayon. Silencieuse.",
+        "es": "Aquí. Un rayo. En silencio.",
+        "ja": "ここに。光線一本。静か。"
+       }
+      },
+      {
+       "type": "msg",
        "from": "fackt",
        "text": {
-        "en": "/dev/fire0 answered without a cable. i logged it as heat. /dev/canvas2 still has no flesh.",
-        "fr": "/dev/fire0 a répondu sans câble. je l’ai enregistré comme de la chaleur. /dev/canvas2 n’a toujours pas de chair.",
-        "es": "/dev/fire0 respondió sin cable. lo registré como calor. /dev/canvas2 sigue sin carne.",
-        "ja": "/dev/fire0 はケーブルなしで応答した。熱として記録した。/dev/canvas2 にはまだ肉がない。"
+        "en": "four links logged: /dev/canvas0 a cable, /dev/canvas1 a halo, /dev/fire0 an interval, /dev/apex0 a single ray. the roll is complete.",
+        "fr": "quatre liaisons enregistrées : /dev/canvas0 un câble, /dev/canvas1 un halo, /dev/fire0 un intervalle, /dev/apex0 un rayon unique. l’appel est complet.",
+        "es": "cuatro enlaces registrados: /dev/canvas0 un cable, /dev/canvas1 un halo, /dev/fire0 un intervalo, /dev/apex0 un rayo único. la lista está completa.",
+        "ja": "四つのリンクを記録:/dev/canvas0 はケーブル、/dev/canvas1 は光輪、/dev/fire0 は間、/dev/apex0 はただ一本の光線。点呼は完了。"
        }
       },
       {
        "type": "msg",
        "from": "gouuleu",
        "text": {
-        "en": "A presence without a painting is a prayer without a mouth. The next cables are coming.",
-        "fr": "Une présence sans peinture est une prière sans bouche. Les prochains câbles arrivent.",
-        "es": "Una presencia sin pintura es una oración sin boca. Llegan los próximos cables.",
-        "ja": "絵のないプレゼンスは、口のない祈りだ。次のケーブルが来る。"
+        "en": "Welcome, Presence 04. Weight, weather, heat, and now a single ray. The network is quieter for it.",
+        "fr": "Bienvenue, Présence 04. Le poids, la météo, la chaleur, et maintenant un rayon unique. Le réseau en est plus calme.",
+        "es": "Bienvenida, Presencia 04. Peso, clima, calor y ahora un rayo único. La red está más tranquila por ello.",
+        "ja": "ようこそ、プレゼンス 04。重さ、天気、熱、そしていま、ただ一本の光線。そのぶん、ネットワークは静かになった。"
        }
       },
       {

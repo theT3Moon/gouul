@@ -486,6 +486,67 @@ const GIFGEN = {
     S.rect(cx - 1, base, 2, 4, P.k); S.rect(cx - 7, base + 4, 14, S.H - base - 4, P.b);
     for (let i = 0; i < 6; i++) { const l = (t * .12 + hash1(i * 4)) % 1; S.px(cx + 8 * Math.sin(l * 6 + i), base - 56 - l * 40, l < .5 ? P.n : P.l); }
   }},
+  /* V6 · SPIRIT_RAY — Presence 04 · L’Esprit */
+  silent_void: { name: 'silent void (worked black, matte scratches, one slow gloss)', fn(S, t) {
+    /* velvety black: per-pixel tone just above k, knife scratches as short diagonal runs of l/s,
+       one glossy highlight band sweeping very slowly (period ≈ 21 s); a single pale point breathes at the top */
+    S.clear(P.k);
+    const sweep = ((t / 21) % 1) * 1.6 - .3, ang = .38;
+    for (let y = 0; y < S.H; y++) for (let x = 0; x < S.W; x++) {
+      const tex = hash1((x >> 1) * 53 + (y >> 1) * 97) * .12 + .05 * Math.sin(x * .07 + y * .05);
+      const u = (x / S.W) * Math.cos(ang) + (y / S.H) * Math.sin(ang), gl = Math.max(0, 1 - Math.abs(u - sweep) / .07);
+      const v = tex + .38 * gl * gl;
+      if (v > S.bay(x, y) * .9) S.px(x, y, gl > .55 && hash1(x * 7 + y * 13) > .6 ? P.n : P.s);
+    }
+    for (let k = 0; k < 26; k++) {
+      const x0 = hash1(k * 11) * S.W, y0 = hash1(k * 23) * S.H, len = 4 + hash1(k * 5) * 16, dx = hash1(k * 31) < .5 ? 1 : -1;
+      for (let i = 0; i < len; i++) if (hash1(k * 101 + i) > .25) S.px(x0 + i * dx, y0 + i * .55, (i & 3) ? P.l : P.s);
+    }
+    const br = .5 + .5 * Math.sin(t * .9), cx = S.W / 2, cy = 9;
+    S.px(cx, cy, br > .35 ? P.b : P.n);
+    if (br > .7) { S.px(cx - 1, cy, P.n); S.px(cx + 1, cy, P.n); S.px(cx, cy - 1, P.n); S.px(cx, cy + 1, P.n); }
+  }},
+  single_ray: { name: 'single ray (one filament across the dark gap)', fn(S, t, dt, st) {
+    /* left: a dark impasto edge with a copper/bone crest near the top; one 1-px bone-white ray leaves the crest
+       and crosses to the right border; a faint dithered corona; 10 golden motes almost still */
+    S.clear(P.k);
+    const edge = Math.round(S.W * .22), y0 = Math.round(S.H * .3), y1 = Math.round(S.H * .36);
+    for (let y = 0; y < S.H; y++) for (let x = 0; x < edge; x++) {
+      const crest = Math.max(0, 1 - Math.abs(y - y0) / 9), v = .12 + .34 * hash1((x >> 1) * 41 + (y >> 2) * 67) + .7 * crest * crest;
+      S.ramp(x, y, v, [P.k, P.k, P.u, P.u, P.o, P.b, P.w]);
+    }
+    const pulse = .5 + .5 * Math.sin(t * 1.1), head = ((t * .18) % 1);
+    for (let x = edge; x < S.W; x++) {
+      const s = (x - edge) / (S.W - edge), y = y0 + (y1 - y0) * s;
+      S.px(x, y, Math.abs(s - head) < .05 ? P.w : s < .08 + .1 * pulse ? P.w : P.b);
+      for (const d of [-2, -1, 1, 2]) if (S.bay(x, y + d) < (d * d === 1 ? .22 : .08) * (.6 + .4 * pulse)) S.px(x, y + d, P.u);
+    }
+    for (let i = 0; i < 10; i++) {
+      const bx = edge + 6 + hash1(i * 17) * (S.W - edge - 12), by = 8 + hash1(i * 29) * (S.H - 16);
+      const x = bx + 2.5 * Math.sin(t * .21 + i * 1.7), y = by + 2 * Math.sin(t * .17 + i * 2.3);
+      S.px(x, y, (Math.sin(t * .8 + i) > .2) ? P.o : P.u);
+    }
+  }},
+  apex_crest: { name: 'apex crest (copper, ochre, sienna rising to a bone-white crown)', fn(S, t) {
+    /* vertical knife strokes rise from a black void; warmth increases with height; at the summit a bone-white
+       crown condenses, breathes, and its highest point flickers between b and w */
+    S.clear(P.k);
+    const cx = S.W / 2, top = 10, br = .55 + .45 * Math.sin(t * .7);
+    for (let y = 0; y < S.H; y++) for (let x = 0; x < S.W; x++) {
+      const col = x >> 2, lane = hash1(col * 13), hgt = 1 - (y - top) / (S.H - top);
+      const spread = 1 - Math.abs(x - cx) / (S.W * (.18 + .4 * (1 - hgt)));
+      if (spread <= 0 || y < top - 2) continue;
+      const rise = .5 + .5 * Math.sin((y + t * 9 * (.5 + lane)) * .19 + lane * 6.28), stroke = hash1(col * 7 + ((y + (t * 5 | 0)) >> 3));
+      if (hash1(col * 3 + ((y + (t * 4 | 0)) >> 4)) < .2) continue;   /* the worked black shows between strokes */
+      const v = spread * (.25 + .55 * hgt) * (.6 + .4 * rise) + .15 * stroke;
+      if (v > .16) { if (hgt < .55 && hash1(x * 131 + y * 17) > .975) S.px(x, y, P.r); else S.ramp(x, y, v * 1.3, [P.k, P.u, P.u, P.o, P.o, P.b]); }   /* copper / ochre, a few sienna grains */
+    }
+    for (let y = top - 3; y < top + 12; y++) for (let x = cx - 14; x < cx + 14; x++) {
+      const d = Math.hypot((x - cx) / 13, (y - top - 3) / 7);
+      if (d < 1 && S.bay(x, y) < (1 - d) * (.75 + .25 * br) * 1.4) S.px(x, y, d < .35 ? P.w : P.b);
+    }
+    S.px(cx, top - 4, br > .5 ? P.w : P.b);
+  }},
 };
 
 /* ------------------------------ player ---------------------------- */

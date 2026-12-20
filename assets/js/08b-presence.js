@@ -107,6 +107,7 @@ const PV3 = (() => {
       observer: signature(), stillness: fmtDur(stillMs(), lang), requests: requestsText(lang),
       ...(typeof QFACKT !== 'undefined' ? QFACKT.values(lang) : {}),
       ...(typeof AFACKT !== 'undefined' ? AFACKT.values(lang) : {}),
+      ...(typeof SFACKT !== 'undefined' ? SFACKT.values(lang) : {}),
     };
   }
   const fillStr = (s, lang) => String(s).replace(/\{\{(\w+)\}\}/g, (m, k) => { const v = values(lang)[k]; return v != null ? v : m; });
@@ -142,6 +143,7 @@ const PV3 = (() => {
     const by = speakers[ST.turn++ % speakers.length], list = L(pr.stillness[by]) || [];
     const text = fill(mlAt(pr.stillness[by], (R() * list.length) | 0));
     pushEntry(conv, rtOf(conv.id), { k: 'sys', text, by, still: true }); signal(conv, 'still', by);
+    if (typeof SFACKT !== 'undefined') SFACKT.still(conv);
     ST.emitted++; ST.last = Date.now(); AU.blip && AU.blip();
   }
 
@@ -163,6 +165,7 @@ const PV3 = (() => {
     const now = Date.now(), cd = +CONFIG.app.visitorCooldownMs || 0;
     if (now - LAST_VISITOR < cd) { toast(t('slowDown', { s: Math.ceil((cd - (now - LAST_VISITOR)) / 1000) })); return false; }
     LAST_VISITOR = now; LAST_INPUT = now; bumpPresence(.1); turn();
+    if (typeof SFACKT !== 'undefined' && SFACKT.isSpiritConv(conv)) SFACKT.turn(conv, 'visitor');   /* the pause is measured when the visitor writes, not when the reply is composed */
     const rt = rtOf(conv.id);
     pushEntry(conv, rt, { k: 'msg', from: 'visitor', text, reacts: {} }, { force: true }); AU.pop(); signal(conv, 'visitor', 'visitor', { chars: len(text) });
     (rt.queue = rt.queue || []).push(text);
@@ -173,6 +176,7 @@ const PV3 = (() => {
       const text = rt.queue.shift(), pid = conv._src; if (!pid) continue;
       if (typeof QFACKT !== 'undefined' && QFACKT.active(pid)) { QFACKT.observe('visitor'); await QFACKT.run(conv, rt, tok, text); continue; }
       if (typeof AFACKT !== 'undefined' && AFACKT.active(pid)) { AFACKT.spark('visitor'); await AFACKT.run(conv, rt, tok, text); continue; }
+      if (typeof SFACKT !== 'undefined' && SFACKT.active(pid)) { await SFACKT.run(conv, rt, tok, text); continue; }
       const res = BRAIN.semantic(pid, text, rt.brain);
       for (const r of res.replies) {
         if (!conv.members.includes(r.from)) continue;

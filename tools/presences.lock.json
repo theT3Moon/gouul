@@ -1,0 +1,7 @@
+{
+ "_release": "V6 · SPIRIT_RAY · 2026-12-20",
+ "_note": "sha256 of cartridges frozen by a release; tools/validate.mjs warns if one changes.",
+ "01-faune": "6d734fc9dc52c2b61eb3dcc017b93cc85ff425cf94f3c453ba15742a75a3215a",
+ "02-oracle": "9fefbf19eb9fafbb850359155e575db8289f8ec461f5ccca0b215abb5b8e0ca3",
+ "03-fire": "590590f363693008a7f279f45ba9a27184374f2e3141390983de3889457d26b3"
+}

@@ -2,7 +2,7 @@
    into one CONFIG, validates, keeps local God Mode edits, and splits CONFIG back
    into the same files for export (so the repository stays the source of truth). */
 const LS_KEY = 'gouul.override.v3';
-const NODE_TYPES = ['msg', 'sys', 'wait', 'choice', 'goto', 'unsend', 'edit', 'react', 'listen', 'end'];
+const NODE_TYPES = ['msg', 'sys', 'wait', 'choice', 'goto', 'unsend', 'edit', 'react', 'listen', 'inquire', 'breathe', 'end'];
 const FX = ['', 'glitch', 'shake', 'flash'];
 const ACTOR_DEFAULT = { name: 'New entity', handle: 'new_entity', verified: 'none', online: true, bio: '', status: '', color: '#4d88b8',
   avatar: { kind: 'sigil', ref: 'new' }, voice: { kind: 'machine', pitch: 1 }, typing: { mode: 'char', cps: 24, min: 600, max: 1400 },
@@ -37,7 +37,7 @@ function merge(net, presences) {
     for (const cv of p.conversations || []) c.conversations.push(Object.assign(deepClone(cv), { _src: id }));
     c.presences[id] = { id, actorId: p.actorId, meta: deepClone(p.meta || {}), presence: deepClone(p.presence || {}), brain: deepClone(p.brain || {}),
       semantic: deepClone(p.semantic || { respondents: [], themes: [], fallback: {} }), stillness: deepClone(p.stillness || {}),
-      ...(p.quantum ? { quantum: deepClone(p.quantum) } : {}), ...(p.autonomous ? { autonomous: deepClone(p.autonomous) } : {}), version: p.version || 3 };
+      ...(p.quantum ? { quantum: deepClone(p.quantum) } : {}), ...(p.autonomous ? { autonomous: deepClone(p.autonomous) } : {}), ...(p.spirit ? { spirit: deepClone(p.spirit) } : {}), version: p.version || 3 };
   }
   return c;
 }
@@ -49,7 +49,7 @@ function split(c) {
   for (const id in c.presences) {
     const pr = c.presences[id];
     files[id] = { version: pr.version || 3, id, actorId: pr.actorId, actor: strip(c.actors[pr.actorId] || ACTOR_DEFAULT), meta: deepClone(pr.meta), presence: deepClone(pr.presence || {}),
-      brain: deepClone(pr.brain), semantic: deepClone(pr.semantic || {}), stillness: deepClone(pr.stillness || {}), ...(pr.quantum ? { quantum: deepClone(pr.quantum) } : {}), ...(pr.autonomous ? { autonomous: deepClone(pr.autonomous) } : {}), gifs: {}, emotes: {}, conversations: [] };
+      brain: deepClone(pr.brain), semantic: deepClone(pr.semantic || {}), stillness: deepClone(pr.stillness || {}), ...(pr.quantum ? { quantum: deepClone(pr.quantum) } : {}), ...(pr.autonomous ? { autonomous: deepClone(pr.autonomous) } : {}), ...(pr.spirit ? { spirit: deepClone(pr.spirit) } : {}), gifs: {}, emotes: {}, conversations: [] };
   }
   for (const k in c.actors) if (!c.actors[k]._src || !files[c.actors[k]._src]) net.actors[k] = strip(c.actors[k]);
   for (const k in c.gifs) (files[c.gifs[k]._src] ? files[c.gifs[k]._src].gifs : net.gifs)[k] = strip(c.gifs[k]);

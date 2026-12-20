@@ -245,6 +245,8 @@ function nodeTemplate(tp, conv) {
     case 'edit': return { type: 'edit', from: conv.pov || other, text: {} };
     case 'react': return { type: 'react', by: other, emote: 'heart', target: 'last' };
     case 'listen': return { type: 'listen', timeout: 60000, max: 8, prompt: { en: 'Ask…' } };
+    case 'inquire': return { type: 'inquire', from: 'fackt' };
+    case 'breathe': return { type: 'breathe', count: 3, ms: 8000 };
     default: return { type: 'end' };
   }
 }

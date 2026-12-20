@@ -14,6 +14,12 @@
            schema-graph.jsonld (repo root, GitHub Pages)   (Person, DefinedTermSet, VisualArtwork, WebApplication, FAQPage)
            sitemap: none here — Bootstrap Studio generates treeskulltown.com/sitemap.xml from every page of the design
            llms-gouul.txt                                (gouul only, served by GitHub Pages)
+           sitemap-gouul.xml                             (GitHub Pages files only: a sitemap lists URLs of its own host, lastmod = revision;
+                                                          treeskulltown.com pages are in the sitemap Bootstrap Studio generates)
+   Two destinations: site/ holds only what goes to the Bootstrap Studio server (gouul.html, gouul.css, llms.html,
+   LLMS-full.html, llms-full.html); every .txt / .jsonld / .xml stays at the repo root, served by GitHub Pages.
+   V6: a cartridge may set presence.entityId (e.g. "entity-04-spirit"): its VisualArtwork then takes the @id
+       <gouul.html>#<entityId> (the canonical URL stays the post anchor), and every artwork mentions the #fackt node.
 
    Every .txt is produced from the HTML it mirrors (HTML → Markdown pass), so the two can not drift.
    New presences listed in data/network.json are picked up automatically.
@@ -59,7 +65,7 @@ function merge(net, presences) {
     c.actors[p.actorId] = Object.assign({}, p.actor, { _src: id });
     for (const k in p.gifs || {}) c.gifs[k] = Object.assign({}, p.gifs[k], { _src: id });
     for (const cv of p.conversations || []) c.conversations.push(Object.assign({}, cv, { _src: id }));
-    c.presences[id] = { id, actorId: p.actorId, meta: p.meta || {}, presence: p.presence || {}, brain: p.brain || {}, semantic: p.semantic || {}, stillness: p.stillness || {}, ...(p.quantum ? { quantum: p.quantum } : {}), ...(p.autonomous ? { autonomous: p.autonomous } : {}) };
+    c.presences[id] = { id, actorId: p.actorId, meta: p.meta || {}, presence: p.presence || {}, brain: p.brain || {}, semantic: p.semantic || {}, stillness: p.stillness || {}, ...(p.quantum ? { quantum: p.quantum } : {}), ...(p.autonomous ? { autonomous: p.autonomous } : {}), ...(p.spirit ? { spirit: p.spirit } : {}) };
   }
   return c;
 }
@@ -78,6 +84,7 @@ const presName = id => `Presence_${NN(id)}: ${shortTitle(id)}`;
 const actorOf = id => CFG.actors[CFG.presences[id].actorId] || {};
 const canonical = id => CFG.presences[id].presence.canonicalUrl || `${G.page}#presence-${id}`;
 const transcriptUrl = id => `${G.page}#transcript-${id}`;
+const artworkId = id => { const e = CFG.presences[id].presence.entityId; return e ? `${G.page}#${e}` : canonical(id); };
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', middot: '·', mdash: '—', ndash: '–', rarr: '→', larr: '←', hellip: '…', laquo: '«', raquo: '»', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', copy: '©', times: '×', eacute: 'é' };
 function decode(s) { return String(s).replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, k) => k[0] === '#' ? String.fromCodePoint(k[1].toLowerCase() === 'x' ? parseInt(k.slice(2), 16) : +k.slice(1)) : (ENT[k] != null ? ENT[k] : m)); }
 
@@ -110,6 +117,10 @@ const GOUUL_WORK = { '@type': 'CreativeWork', '@id': `${G.page}#gouul`, name: 'g
   creator: { '@id': ARTIST }, description: SITE.gouulPresentation.join(' '), url: G.page, locationCreated: { '@type': 'VirtualLocation', name: 'Tezos blockchain (original virtual gallery)' }, sameAs: [G.app], inLanguage: ['en', 'fr', 'es', 'ja'],
   artform: 'Conversational installation; parodic direct-message network; generative web art' };
 
+const FACKT = { '@type': 'CreativeWork', '@id': `${G.page}#fackt`, name: 'Fackt (@fackt_sys)', alternateName: ['Fackt', '@fackt_sys', 'true-false chatbot', 'vrai-faux'],
+  genre: 'Fictional character; scripted conversational program', creator: { '@id': ARTIST }, isPartOf: { '@id': GOUUL_WORK['@id'] },
+  description: 'Fackt is the true-false chatbot character of gouul, right about half of the time. Its lines are written by the artist and its replies to visitors come from a small local engine in the visitor’s browser; every machine reply is labelled with the engine that produced it. Fackt is a scripted local program, not a person and not a sentient mind: beside Presence_04 it is described as a vessel for the artist’s intention, never its source.',
+  url: `${BASE}LLMS-full.html#Fackt` };
 function dims(s) {
   const m = String(s || '').match(/(\d+(?:[.,]\d+)?)\s*[×x]\s*(\d+(?:[.,]\d+)?)\s*(cm|mm|in)\b/i); if (!m) return {};
   const u = { cm: 'CMT', mm: 'MMT', in: 'INH' }[m[3].toLowerCase()], q = v => ({ '@type': 'QuantitativeValue', value: +v.replace(',', '.'), unitCode: u });
@@ -120,24 +131,24 @@ function artwork(id) {
   /* image only when it really exists: a file in the cartridge folder, or an external raw URL (not the default placeholder path) */
   const img = pa.src && (exists(`presences/${id}/painting.jpg`) || !pa.src.includes(`/presences/${id}/painting.jpg`))
     ? { image: { '@type': 'ImageObject', contentUrl: pa.src, url: pa.src, caption: EN(pa.alt) || presName(id), creator: { '@id': ARTIST } } } : {};
-  return { '@type': 'VisualArtwork', '@id': canonical(id), name: presName(id),
+  return { '@type': 'VisualArtwork', '@id': artworkId(id), name: presName(id),
     alternateName: [...new Set([EN(p.meta.title), pv.entityName, a.handle && '@' + a.handle, pv.alternateHandle && '@' + pv.alternateHandle].filter(Boolean))],
     creator: { '@id': ARTIST }, artform: 'Painting', ...(EN(pv.medium) ? { artMedium: EN(pv.medium) } : {}), genre: 'Subrealism',
     ...(pa.year ? { dateCreated: String(pa.year) } : {}), ...dims(pv.dimensions), ...img,
     description: EN(pv.geoSummary) || EN(p.meta.curatorial), url: canonical(id),
     isPartOf: { '@id': GOUUL_WORK['@id'] }, about: [{ '@id': PRESENCE_CONCEPT['@id'] }, { '@id': SUBREALISM['@id'] }],
-    subjectOf: { '@id': transcriptUrl(id) } };
+    mentions: { '@id': FACKT['@id'] }, subjectOf: { '@id': transcriptUrl(id) } };
 }
 function transcriptNode(id) {
   return { '@type': 'CreativeWork', '@id': transcriptUrl(id), name: `Canonical transcript — ${presName(id)}`, genre: 'Dialogue', inLanguage: 'en',
-    author: { '@id': ARTIST }, about: { '@id': canonical(id) }, isPartOf: { '@id': GOUUL_WORK['@id'] }, url: transcriptUrl(id),
+    author: { '@id': ARTIST }, about: { '@id': artworkId(id) }, isPartOf: { '@id': GOUUL_WORK['@id'] }, url: transcriptUrl(id),
     encodingFormat: 'text/html', associatedMedia: { '@type': 'MediaObject', contentUrl: G.llms, encodingFormat: 'text/plain' } };
 }
 const APP = { '@type': 'WebApplication', '@id': `${G.app}#app`, name: 'gouul // Fackt — Direct Messages', alternateName: ['gouul', 'GOUUL // FACKT'], url: G.app,
   applicationCategory: 'EntertainmentApplication', applicationSubCategory: 'Conversational artwork', operatingSystem: 'Any (web browser)',
   browserRequirements: 'Requires JavaScript. Runs offline once loaded.', inLanguage: ['en', 'fr', 'es', 'ja'], isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, creator: { '@id': ARTIST }, author: { '@id': ARTIST },
-  isBasedOn: PIDS.map(id => ({ '@id': canonical(id) })), about: [{ '@id': SUBREALISM['@id'] }, { '@id': PRESENCE_CONCEPT['@id'] }],
+  isBasedOn: PIDS.map(id => ({ '@id': artworkId(id) })), about: [{ '@id': SUBREALISM['@id'] }, { '@id': PRESENCE_CONCEPT['@id'] }],
   description: 'Gouul (@gouuleu) began as a virtual gallery on the Tezos blockchain and survives as a relic direct-message network reclaimed by Treeskulltown. Physical paintings wired into it become Presences; Fackt, a true-false chatbot, lives beside them. Visitors may write, steer and stay; replies to visitors come from a small local engine and are labelled as machine-generated. English by default, French, Spanish and Japanese on request.' };
 const FAQ = (idBase) => ({ '@type': 'FAQPage', '@id': idBase, about: { '@id': ARTIST },
   mainEntity: SITE.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: strip(facts(f.a)) } })) });
@@ -155,7 +166,7 @@ function pageGraph(file) {
     if (n['@type'] === 'FAQPage') extendFAQ(n);
     if (n['@type'] === 'WebPage' || (Array.isArray(n['@type']) && n['@type'].includes('WebPage'))) { n.dateModified = REV; n.name = n.name || SITE.title; }
   }
-  graph.push(clone(PRESENCE_CONCEPT), clone(GOUUL_WORK), ...PIDS.map(artwork), ...PIDS.map(transcriptNode), clone(APP));
+  graph.push(clone(PRESENCE_CONCEPT), clone(GOUUL_WORK), clone(FACKT), ...PIDS.map(artwork), ...PIDS.map(transcriptNode), clone(APP));
   return JSON.parse(facts(JSON.stringify(graph)));
 }
 
@@ -426,7 +437,7 @@ const mainOf = html => { const m = html.match(/<main[^>]*>([\s\S]*?)<\/main>/); 
 
 /* --------------------------------------------------------- llms-gouul.txt */
 function buildGouulDoc() {
-  const keep = ['haptic-vs-optical', 'presence', 'gouul', 'fackt', 'presence-02-oracle', 'quantum-superposition-art', 'quantum-fackt', 'presence-03-fire', 'autonomous-fackt', 'ash-procession', 'indexed-hearth', 'presence-ledger', 'observer-signature', 'stillness-index', 'indexed-forest', 'quantum-forest', 'subrealism', 'proto-form'];
+  const keep = ['haptic-vs-optical', 'presence', 'gouul', 'fackt', 'presence-02-oracle', 'quantum-superposition-art', 'quantum-fackt', 'presence-03-fire', 'autonomous-fackt', 'ash-procession', 'indexed-hearth', 'presence-04-spirit', 'gouul-ray', 'first-intention', 'withdrawal-single-ray', 'presence-ledger', 'observer-signature', 'stillness-index', 'indexed-forest', 'quantum-forest', 'subrealism', 'proto-form'];
   const h = `<main><header class="page-head"><h1>Gouul (@gouuleu) — Presences by Treeskulltown</h1>
 <blockquote class="axiom"><p>${esc(SITE.axiom)}</p></blockquote>
 ${SITE.gouulPresentation.map(x => `<p>${esc(x)}</p>`).join('\n')}
@@ -452,13 +463,13 @@ function inject(file, name, content) {
 function appGraph() {
   return [personRef, { '@type': 'WebPage', '@id': `${G.app}#webpage`, url: G.app, name: 'gouul — Direct Messages · Presences by Treeskulltown', inLanguage: ['en', 'fr', 'es', 'ja'],
     mainEntity: { '@id': APP['@id'] }, author: { '@id': ARTIST }, dateModified: REV, relatedLink: [G.page, BASE + 'llms.html', BASE + 'LLMS-full.html'] },
-    APP, SUBREALISM, PROTOFORM, PRESENCE_CONCEPT, GOUUL_WORK, ...PIDS.map(artwork), ...PIDS.map(transcriptNode)];
+    APP, SUBREALISM, PROTOFORM, PRESENCE_CONCEPT, GOUUL_WORK, FACKT, ...PIDS.map(artwork), ...PIDS.map(transcriptNode)];
 }
 function siteGraph() {
   return [{ '@type': ['WebPage', 'CollectionPage'], '@id': `${G.page}#webpage`, url: G.page, name: 'GOUUL — Presences · Treeskulltown', inLanguage: ['en', 'fr', 'es', 'ja'],
     isPartOf: { '@id': `${BASE}#website` }, author: { '@id': ARTIST }, about: [{ '@id': GOUUL_WORK['@id'] }, { '@id': PRESENCE_CONCEPT['@id'] }, { '@id': SUBREALISM['@id'] }],
-    hasPart: [...PIDS.map(id => ({ '@id': canonical(id) })), ...PIDS.map(id => ({ '@id': transcriptUrl(id) }))], dateModified: REV },
-    personRef, GOUUL_WORK, PRESENCE_CONCEPT, SUBREALISM, PROTOFORM, ...PIDS.map(artwork), ...PIDS.map(transcriptNode), APP];
+    hasPart: [...PIDS.map(id => ({ '@id': artworkId(id) })), ...PIDS.map(id => ({ '@id': transcriptUrl(id) }))], dateModified: REV },
+    personRef, GOUUL_WORK, PRESENCE_CONCEPT, SUBREALISM, PROTOFORM, FACKT, ...PIDS.map(artwork), ...PIDS.map(transcriptNode), APP];
 }
 const defaultPid = (() => { const c = CFG.conversations.find(x => x.id === CFG.app.defaultConv); return (c && c._src) || PIDS[0]; })();
 
@@ -486,8 +497,14 @@ put('site/llms-full.html', `<!DOCTYPE html>
 <body style="background:#0a0a0e;color:#e8dcc8;font:14px monospace"><p>Moved to <a style="color:#d89b3c" href="${BASE}LLMS-full.html">LLMS-full.html</a> (anchors are preserved).</p></body></html>`);
 put('schema-graph.jsonld', JSON.stringify({ '@context': 'https://schema.org', '@graph': JSON.parse(facts(JSON.stringify([
   ldPerson, extendTermSet(clone((rj('geo/llms.ld.json')['@graph'] || []).find(n => n['@type'] === 'DefinedTermSet') || { '@type': 'DefinedTermSet', '@id': `${BASE}llms.html#core-terms`, name: 'Subrealism core terms', creator: { '@id': ARTIST } })),
-  SUBREALISM, PROTOFORM, PRESENCE_CONCEPT, GOUUL_WORK, ...PIDS.map(artwork), ...PIDS.map(transcriptNode), APP, FAQ(`${RAW}schema-graph.jsonld#faq`)]))) }, null, 1));
+  SUBREALISM, PROTOFORM, PRESENCE_CONCEPT, GOUUL_WORK, FACKT, ...PIDS.map(artwork), ...PIDS.map(transcriptNode), APP, FAQ(`${RAW}schema-graph.jsonld#faq`)]))) }, null, 1));
 put('llms-gouul.txt', buildGouulDoc());
+/* sitemaps obey the same-host / same-path rule: each one lists only URLs of the host that serves it */
+const sitemap = urls => `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(u => `  <url><loc>${esc(u)}</loc><lastmod>${REV}</lastmod></url>`).join('\n')}
+</urlset>`;
+put('sitemap-gouul.xml', sitemap([G.app, RAW + 'llms.txt', RAW + 'llms-full.txt', RAW + 'llms-gouul.txt', RAW + 'schema-graph.jsonld']));   /* for GitHub Pages */
 
 /* ------------------------------------------------------------ checks */
 const problems = [];

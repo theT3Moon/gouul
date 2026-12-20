@@ -53,6 +53,7 @@
   .gp-cable .plug { fill:#2a2a2a; stroke:#444; }
   .gp-cable .packet { fill:var(--oc); } .gp-cable .packet.back { fill:var(--cy); }
   .gp-ash { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; display:block; }
+  .gp-ray { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; display:block; }   /* V6 · GOUUL_RAY: drawn only in the gap, clipped in JS */
   @keyframes flow { to { stroke-dashoffset:-24; } }
   .gp-foot { display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; margin-top:18px; font-size:.78rem; color:#888; text-transform:uppercase; letter-spacing:1px; }
   .gp-foot a { color:#ccc; border-bottom:1px solid #333; } .gp-foot a:hover { border-color:#fff; }
@@ -79,7 +80,7 @@
   .gouul-transcripts .tr-lines li { padding:3px 0; }
   .gouul-transcripts .tr-lines b { color:#d89b3c; }
   .gouul-transcripts .h, .gouul-transcripts .tr-tokens { color:#777; font:.75rem ui-monospace,Menlo,Consolas,monospace; }
-  .gouul-transcripts .tr-sys, .gouul-transcripts .tr-choice, .gouul-transcripts .tr-listen { color:#999; font-size:.86em; }
+  .gouul-transcripts .tr-sys, .gouul-transcripts .tr-choice, .gouul-transcripts .tr-listen, .gouul-transcripts .tr-breathe, .gouul-transcripts .tr-inquire { color:#999; font-size:.86em; }
   .gouul-transcripts .tr-gif, .gouul-transcripts .tr-react, .gouul-transcripts .tr-poll { color:#4d88b8; font:.78rem ui-monospace,Menlo,Consolas,monospace; }
   .gp-noscript { padding:20px; color:#ccc; }
   .gp-halo { position:absolute; pointer-events:none; z-index:4; mix-blend-mode:screen; }

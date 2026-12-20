@@ -79,6 +79,7 @@ async function deliver(conv, rt, tok, from, payload) {
   const entry = Object.assign({ k: 'msg', id: ++rt.nextId, from, text: '', gif: null, ts: Date.now(), reacts: {} }, payload);
   if (typeof QFACKT !== 'undefined') QFACKT.onDeliver(conv, from, entry);   /* V4: ψ badge in quantum threads, Fackt_α packets from 01-faune */
   if (typeof AFACKT !== 'undefined') AFACKT.onDeliver(conv, from, entry);   /* V5: interval heat + autonomous badge in 03-fire */
+  if (typeof SFACKT !== 'undefined') SFACKT.onDeliver(conv, from, entry);   /* V6: vessel badge + line clock for ray clarity in 04-spirit */
   const resolved = String(L(entry.text) || '');
   const row = appendRow(entry, conv, rt, { typing: !!resolved, force: true });
   signal(conv, 'say', from, { chars: resolved.length, gif: !!entry.gif });
@@ -173,12 +174,28 @@ async function doListen(node, conv, rt, tok) {
     turns++; LAST_INPUT = Date.now(); bumpPresence(.1); if (typeof PV3 !== 'undefined') PV3.turn(); signal(conv, 'visitor', 'visitor');
     if (typeof QFACKT !== 'undefined' && QFACKT.active(pr.id)) QFACKT.observe('visitor');
     if (typeof AFACKT !== 'undefined' && AFACKT.active(pr.id)) AFACKT.spark('visitor');
+    if (typeof SFACKT !== 'undefined' && SFACKT.active(pr.id)) SFACKT.turn(conv, 'listen');
     pushEntry(conv, rt, { k: 'msg', from: conv.pov, text, reacts: {} }, { force: true }); AU.pop();
     const r = await BRAIN.reply(pr.id, text, rt.brain);
     await deliver(conv, rt, tok, other, { text: r.text, via: r.via, lang: r.lang });
     if (!rt.stayed && PRESENCE_LEVEL >= .98 && pr.brain && pr.brain.stayed) { rt.stayed = true; await sleep(900, tok); await deliver(conv, rt, tok, other, { text: pr.brain.stayed }); }
     await sleep(600, tok);
   }
+}
+/* V6 · `breathe` node: {count = 3, ms = 8000 per breath}. One system line per breath, a 'breath' pulse to the
+   host page (GOUUL_RAY breathes with it), no input expected. If the visitor wrote nothing during the whole node, SPIRIT_FACKT
+   keeps one intention pause on this device; if someone did, nothing is counted and the thread goes on. */
+async function doBreathe(node, conv, rt, tok) {
+  const n = Math.max(1, Math.min(9, +node.count || 3)), ms = Math.max(2000, +node.ms || 8000), t0 = LAST_VISITOR;   /* moving the pointer is not an interruption; writing is */
+  const ml = (key, vars) => LANGS.reduce((m, l) => { let s = L(UI[key], l) || key; for (const k in vars) s = s.split('{' + k + '}').join(vars[k]); m[l] = s; return m; }, {});
+  for (let i = 1; i <= n; i++) {
+    pushEntry(conv, rt, { k: 'sys', text: ml('breathIn', { i, n }), breath: true });
+    signal(conv, 'breath', node.from || conv.pov, { i, n, ms });
+    await sleep(ms, tok);
+  }
+  const done = LAST_VISITOR === t0, r = typeof SFACKT !== 'undefined' ? SFACKT.breath(conv, done) : (done ? 'unseen' : 'broken');
+  pushEntry(conv, rt, { k: 'sys', text: ml(r === 'kept' ? 'breathKept' : r === 'unseen' ? 'breathUnseen' : 'breathBroken', { n }) });   /* the line says exactly what was counted */
+  return sleep(900, tok);
 }
 async function execNode(node, conv, rt, tok) {
   switch (node.type) {
@@ -190,7 +207,7 @@ async function execNode(node, conv, rt, tok) {
       const { i, by } = await awaitChoice(node, conv, tok), o = (node.options || [])[i];
       if (!o) return;
       pushEntry(conv, rt, { k: 'sys', text: LANGS.reduce((m, l) => (m[l] = L(UI[by === 'visitor' ? 'visitorSteer' : 'autoSteer'], l) + L(o.label, l), m), {}) });
-      if (by === 'visitor') { bumpPresence(.12); PV3.turn(); if (typeof QFACKT !== 'undefined' && QFACKT.isQuantumConv(conv)) QFACKT.observe('choice'); if (typeof AFACKT !== 'undefined' && AFACKT.isAutoConv(conv)) AFACKT.spark('choice'); }
+      if (by === 'visitor') { bumpPresence(.12); PV3.turn(); if (typeof QFACKT !== 'undefined' && QFACKT.isQuantumConv(conv)) QFACKT.observe('choice'); if (typeof AFACKT !== 'undefined' && AFACKT.isAutoConv(conv)) AFACKT.spark('choice'); if (typeof SFACKT !== 'undefined' && SFACKT.isSpiritConv(conv)) SFACKT.turn(conv, 'choice'); }
       if (o.goto) jumpTo(conv, rt, o.goto);
       else if (o.act) { const a = actById(conv, o.act); if (a) rt.frames.push({ act: a.id, i: 0 }); }
       return sleep(500, tok);
@@ -202,7 +219,9 @@ async function execNode(node, conv, rt, tok) {
     case 'inquire':
       if (typeof QFACKT !== 'undefined' && QFACKT.isQuantumConv(conv)) return QFACKT.run(conv, rt, tok, null);
       if (typeof AFACKT !== 'undefined' && AFACKT.isAutoConv(conv)) return AFACKT.run(conv, rt, tok, null);
+      if (typeof SFACKT !== 'undefined' && SFACKT.isSpiritConv(conv)) return SFACKT.run(conv, rt, tok, null);
       return;
+    case 'breathe': return doBreathe(node, conv, rt, tok);
     case 'end': return;
     default: throw new Error('unknown node type ' + node.type);
   }
@@ -260,6 +279,7 @@ function sendVisitorGif(id) {
   const now = Date.now(), cd = +CONFIG.app.visitorCooldownMs || 0;
   if (now - LAST_VISITOR < cd) { toast(t('slowDown', { s: Math.ceil((cd - (now - LAST_VISITOR)) / 1000) })); return; }
   LAST_VISITOR = now; bumpPresence(.08); PV3.turn();
+  if (typeof SFACKT !== 'undefined' && SFACKT.isSpiritConv(conv)) SFACKT.turn(conv, 'visitor');
   const rt = rtOf(conv.id);
   const e = pushEntry(conv, rt, { k: 'msg', from: 'visitor', text: '', gif: id, reacts: {} }, { force: true });
   AU.pop();

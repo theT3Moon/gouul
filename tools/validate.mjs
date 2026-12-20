@@ -7,14 +7,20 @@
    ledger tokens and app.presence.
    V4: the `quantum` block (QUANTUM_FACKT: actor, storageKey, entangledWith, art × science matrix,
    templates and their slots), `inquire` nodes (only in threads of a quantum presence) and the
-   quantum tokens {{psi}} {{observed}} {{echoes}} {{questions}} (only if a quantum presence exists). */
+   quantum tokens {{psi}} {{observed}} {{echoes}} {{questions}} (only if a quantum presence exists).
+   V5: the `autonomous` block (AUTONOMOUS_FACKT) and the ash_procession link mode.
+   V6: the `spirit` block (SPIRIT_FACKT: actor, storageKey, ray lexicon × faune / oracle / fire nodes,
+   reflect templates ordered by clarity band, log), the single_ray link mode and its crest, the `breathe`
+   node, the spirit tokens {{clarity}} {{pauses}} {{syntheses}}, and a sha256 lock on the cartridges that
+   a release declares frozen (tools/presences.lock.json: a changed hash is reported, never rewritten). */
 import { readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const LANGS = ['en', 'fr', 'es', 'ja'];
-const TYPES = ['msg', 'sys', 'wait', 'choice', 'goto', 'unsend', 'edit', 'react', 'listen', 'end', 'inquire'];
+const TYPES = ['msg', 'sys', 'wait', 'choice', 'goto', 'unsend', 'edit', 'react', 'listen', 'end', 'inquire', 'breathe'];
 const GENS = (readFileSync(join(root, 'assets/js/02-gifbase.js'), 'utf8').match(/^\s{2}([a-z_]+): \{ name:/gm) || []).map(s => s.trim().split(':')[0]);
 const TOKENS = ['sessions', 'dwell', 'turns', 'observer', 'stillness', 'requests'];
 const QTOKENS = ['psi', 'observed', 'echoes', 'questions'];
@@ -22,7 +28,10 @@ const quantumPids = new Set();
 /* V5: AUTONOMOUS_FACKT tokens and presences */
 const ATOKENS = ['sparks', 'heat', 'reflections'];
 const autoPids = new Set();
-const LINK_MODES = ['cable', 'ash_procession'];
+const LINK_MODES = ['cable', 'ash_procession', 'single_ray'];
+/* V6: SPIRIT_FACKT tokens and presences */
+const STOKENS = ['clarity', 'pauses', 'syntheses'];
+const spiritPids = new Set();
 const URL_RE = /^https:\/\/[^\s"<>]+$/;
 const errors = [], warnings = [];
 const fatal = m => errors.push(m), warn = m => warnings.push(m);
@@ -30,11 +39,13 @@ const isML = x => x && typeof x === 'object' && !Array.isArray(x) && LANGS.some(
 const mlCheck = (x, at) => { if (isML(x)) { const miss = LANGS.filter(l => x[l] == null || x[l] === '' || (Array.isArray(x[l]) && !x[l].length)); if (miss.length) warn(`${at}: missing ${miss.join(',')}`); } };
 
 const net = JSON.parse(readFileSync(join(root, 'data/network.json'), 'utf8'));
+const LOCK = existsSync(join(root, 'tools/presences.lock.json')) ? JSON.parse(readFileSync(join(root, 'tools/presences.lock.json'), 'utf8')) : {};
 const actors = { ...net.actors }, gifs = { ...net.gifs }, emotes = { ...net.emotes, check: 1, checkgold: 1, eye: 1 }, convs = [...net.conversations], presences = {};
 for (const id of net.presences || []) {
   const f = join(root, 'presences', id, 'presence.json');
   if (!existsSync(f)) { fatal(`presence ${id}: presences/${id}/presence.json missing`); continue; }
-  const p = JSON.parse(readFileSync(f, 'utf8'));
+  const raw = readFileSync(f), p = JSON.parse(raw.toString('utf8'));
+  if (LOCK[id] && LOCK[id] !== createHash('sha256').update(raw).digest('hex')) warn(`${id}: presence.json differs from the frozen hash in tools/presences.lock.json (released ${LOCK._release || '?'}) — intended?`);
   if (p.id !== id) fatal(`presence ${id}: file id is "${p.id}"`);
   if (actors[p.actorId]) fatal(`presence ${id}: actor id ${p.actorId} already used`);
   actors[p.actorId] = p.actor; Object.assign(gifs, p.gifs || {}); Object.assign(emotes, p.emotes || {});
@@ -136,6 +147,42 @@ for (const id of net.presences || []) {
       if (Array.isArray(TP[k].en)) { const lens = LANGS.map(l => (TP[k][l] || []).length); if (new Set(lens).size > 1) fatal(`${id}.autonomous.templates.${k}: languages have different counts (${lens.join('/')})`); }
     }
   }
+  /* ---- V6 spirit block ---- */
+  if (lk && lk.mode === 'single_ray') {
+    const cr = lk.crest;
+    if (cr != null && !(cr && +cr.x >= 0 && +cr.x <= 1 && +cr.y >= 0 && +cr.y <= 1)) fatal(`${id}.meta.link.crest: {x, y} fractions in [0, 1] of the painting expected`);
+  }
+  const sp = p.spirit;
+  if (sp && sp.enabled !== false) {
+    spiritPids.add(id);
+    if (q || (au && au.enabled !== false)) fatal(`${id}: a presence carries one engine block (quantum, autonomous or spirit), not several`);
+    if (!net.actors[sp.actor]) fatal(`${id}.spirit.actor: unknown network actor ${sp.actor}`);
+    if (!sp.storageKey || typeof sp.storageKey !== 'string') fatal(`${id}.spirit.storageKey: string required`);
+    const LX = sp.lexicon || {};
+    if ((LX.ray || []).length < 2) fatal(`${id}.spirit.lexicon.ray: at least two nodes required`);
+    if (!((LX.faune || []).length + (LX.oracle || []).length + (LX.fire || []).length)) fatal(`${id}.spirit.lexicon: faune, oracle or fire nodes required`);
+    const nid = new Set();
+    for (const side of ['ray', 'faune', 'oracle', 'fire']) (LX[side] || []).forEach((n, i) => {
+      const at = `${id}.spirit.lexicon.${side}[${i}] (${n.id})`;
+      if (!n.id || nid.has(n.id)) fatal(`${at}: missing or duplicate id`); nid.add(n.id);
+      if (!n.name) fatal(`${at}: name required`); if (!n.ref) warn(`${at}: no ref (source)`);
+      for (const f of side === 'ray' ? ['k', 'ax', 'p', 'o'] : ['k', 'ax']) {
+        if (!isML(n[f])) { fatal(`${at}.${f}: multilingual list required`); continue; }
+        mlCheck(n[f], `${at}.${f}`);
+        if (Array.isArray(n[f].en) && f !== 'k') { const lens = LANGS.map(l => (n[f][l] || []).length); if (new Set(lens).size > 1) fatal(`${at}.${f}: languages have different counts (${lens.join('/')})`); }
+      }
+    });
+    const TP = sp.templates || {}, slots = { reflect: ['R', 'X', 'axR', 'axX', 'p'], log: ['n', 'p'] };
+    for (const k of Object.keys(slots)) {
+      if (!isML(TP[k])) { fatal(`${id}.spirit.templates.${k}: multilingual template required`); continue; }
+      mlCheck(TP[k], `${id}.spirit.templates.${k}`);
+      for (const l of LANGS) for (const tpl of [].concat(TP[k][l] || [])) {
+        for (const m of String(tpl).matchAll(/\{\{(\w+)\}\}/g)) if (!slots[k].includes(m[1])) fatal(`${id}.spirit.templates.${k}.${l}: unknown slot {{${m[1]}}}`);
+        if (!String(tpl).includes('{{p}}')) fatal(`${id}.spirit.templates.${k}.${l}: every template must carry {{p}} (the synthesis kept)`);
+      }
+      if (Array.isArray(TP[k].en)) { const lens = LANGS.map(l => (TP[k][l] || []).length); if (new Set(lens).size > 1) fatal(`${id}.spirit.templates.${k}: languages have different counts (${lens.join('/')})`); }
+    }
+  }
   for (const who in p.stillness || {}) { if (who !== p.actorId && !net.actors[who]) fatal(`${id}.stillness: unknown actor ${who}`); mlCheck(p.stillness[who], `${id}.stillness.${who}`); }
 }
 /* ---- app.presence ---- */
@@ -164,11 +211,13 @@ for (const c of convs) {
     if (n.text) { mlCheck(n.text, w); for (const t of JSON.stringify(n.text).matchAll(/\{\{(\w+)\}\}/g)) {
       if (QTOKENS.includes(t[1])) { if (!quantumPids.size) fatal(`${w}: quantum token {{${t[1]}}} but no presence has a quantum block`); }
       else if (ATOKENS.includes(t[1])) { if (!autoPids.size) fatal(`${w}: autonomous token {{${t[1]}}} but no presence has an autonomous block`); }
+      else if (STOKENS.includes(t[1])) { if (!spiritPids.size) fatal(`${w}: spirit token {{${t[1]}}} but no presence has a spirit block`); }
       else if (!TOKENS.includes(t[1])) fatal(`${w}: unknown ledger token {{${t[1]}}}`); } }
-    if (n.type === 'inquire') { if (!c._src || !(quantumPids.has(c._src) || autoPids.has(c._src))) fatal(`${w}: inquire node outside the thread of a quantum or autonomous presence`); if (n.from && !actors[n.from]) fatal(`${w}: actor ${n.from}`); }
+    if (n.type === 'inquire') { if (!c._src || !(quantumPids.has(c._src) || autoPids.has(c._src) || spiritPids.has(c._src))) fatal(`${w}: inquire node outside the thread of a quantum, autonomous or spirit presence`); if (n.from && !actors[n.from]) fatal(`${w}: actor ${n.from}`); }
     (n.react || []).forEach(r => { if (!emotes[r]) warn(`${w}: emote ${r}`); });
     if (n.type === 'choice') (n.options || []).forEach(o => { if (!acts.has(o.act || o.goto)) fatal(`${w}: target ${o.act || o.goto}`); });
     if (n.type === 'goto' && !acts.has(n.act)) fatal(`${w}: goto ${n.act}`);
+    if (n.type === 'breathe') { if (n.count != null && !(+n.count >= 1 && +n.count <= 9)) fatal(`${w}: breathe.count must be 1–9`); if (n.ms != null && !(+n.ms >= 2000)) fatal(`${w}: breathe.ms must be ≥ 2000`); }
   });
 }
 warnings.slice(0, 60).forEach(m => console.log('△ ' + m)); if (warnings.length > 60) console.log(`△ … ${warnings.length - 60} more`);

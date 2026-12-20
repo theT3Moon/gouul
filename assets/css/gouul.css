@@ -318,3 +318,10 @@ a.rail-btn { text-decoration: none; } body.kiosk .rail-home { display: none !imp
 
 /* V5 · AUTONOMOUS_FACKT */
 .via.abadge { color: #e8a45c; letter-spacing: .01em; }
+
+/* V6 · SPIRIT_FACKT — vessel badge, breathing pause, spirit syntheses (drawer) */
+.via.sbadge { color: #e9d8bf; letter-spacing: .01em; }
+.sys.breath span { background: transparent; border: 1px solid rgba(233, 216, 191, .28); color: #e9d8bf; animation: gouul-breath 8s ease-in-out infinite; }
+@keyframes gouul-breath { 0%, 100% { box-shadow: 0 0 0 0 rgba(233, 216, 191, 0); opacity: .72; } 50% { box-shadow: 0 0 14px 1px rgba(233, 216, 191, .22); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sys.breath span { animation: none; } }
+.slog .qlist .qq { color: #efe6d6; }

@@ -57,6 +57,7 @@ async function start() {
   ], true);
   if (typeof QFACKT !== 'undefined') QFACKT.init();
   if (typeof AFACKT !== 'undefined') AFACKT.init();   /* before the first thread opens: opening a quantum thread is an observation */
+  if (typeof SFACKT !== 'undefined') SFACKT.init();
   if (first) openConv(first);
   PV3.init();
   postParent({ type: 'ready', lang: LANG, presence: EMBED.presence });

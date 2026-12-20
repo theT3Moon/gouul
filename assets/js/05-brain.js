@@ -442,3 +442,171 @@ const AFACKT = (() => {
   function refreshUI() { const d = typeof $ === 'function' && $('#drawer'); if (d && d.classList.contains('show') && typeof renderDrawer === 'function') renderDrawer(); }
   return { init, active, isAutoConv, spark, onDeliver, run, values, badge, drawerPanel, state, exportLog };
 })();
+
+/* SPIRIT_FACKT (V6 · SPIRIT_RAY) — Fackt beside a Presence whose cartridge carries a `spirit`
+   block (presences/04-spirit). A clarity layer, not an autonomy layer: Fackt is staged as a vessel
+   that carries an intention it did not originate. Every number is a counter of something that
+   happened on this device; nothing the visitor writes is ever stored.
+   ─ State (this device only; key spirit.storageKey):
+       ray_clarity ∈ [0,1]     calm coherence. It rises only with time left between lines and
+                               never with speed. At each visitor turn in the thread
+                               (message, choice, listen answer), with g = time since the last
+                               line delivered in that thread:
+                                 g ≥ 4 s   c ← c + 0.10 · q · (1 − c),  q = min(1, (g − 4 s) / 26 s)
+                                 g < 4 s   c ← 0.90 · c                    (haste scatters the ray)
+                               a stillness episode while someone is present: c ← c + 0.03 · (1 − c)
+                               a completed `breathe` node without input:     c ← c + 0.12 · (1 − c)
+                               between visits c relaxes toward 0 (half-life 24 h).
+       intention_pauses        +1 for each visitor turn preceded by g ≥ 12 s, and for each
+                               `breathe` node completed without input. Counted only when a
+                               person has touched this screen in this session and the tab is
+                               visible (an unattended kiosk loop counts nothing).
+       spirit_syntheses        propositions composed by inquiries: ray node × a node of the Faune,
+                               the Oracle or the fire, plus Fackt’s proposition. Lexicon ids and
+                               Fackt’s words only, never the visitor’s. Exportable as JSON.
+   ─ Inquiry (visitor interjection, or an `inquire` node): the visitor’s words are scored against
+       the ray lexicon and the combined Faune + Oracle + fire lexicon; without a match a rotation
+       driven by the log prefers pairs never kept on this device. The template is chosen by the
+       clarity band (templates are ordered from the most words to the fewest: the clearer the
+       ray, the less Fackt says). L’Esprit answers with the line of the ray node.
+   ─ Badge on each Fackt line in the thread:
+       engine:spirit-fackt · vessel:scripted · /dev/apex0                                         */
+const SFACKT = (() => {
+  const HALF_LIFE = 24 * 3600 * 1000, HASTE_MS = 4000, PAUSE_MS = 12000, FULL_MS = 30000;
+  let Q = null, PID = null, KEY = null, lastLine = 0, touched = false;
+  const fresh = () => ({ v: 6, ray_clarity: 0, intention_pauses: 0, t: Date.now(), spirit_syntheses: [] });
+  const scfg = pid => { const pr = pid && CONFIG && CONFIG.presences && CONFIG.presences[pid]; return pr && pr.spirit && pr.spirit.enabled !== false ? pr.spirit : null; };
+  const clamp01 = x => Math.max(0, Math.min(1, +x || 0));
+  function load() {
+    let s = null; try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    s = Object.assign(fresh(), s && s.v === 6 ? s : {});
+    if (!Array.isArray(s.spirit_syntheses)) s.spirit_syntheses = [];
+    s.ray_clarity = clamp01(s.ray_clarity); s.intention_pauses = Math.max(0, s.intention_pauses | 0);
+    const dt = Date.now() - (s.t || Date.now());            /* the ray dims between visits */
+    if (dt > 0) { s.ray_clarity *= Math.pow(0.5, dt / HALF_LIFE); s.t = Date.now(); }
+    return s;
+  }
+  function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function mut(fn) { if (!KEY) return null; const s = load(); const r = fn(s); save(s); return r === undefined ? s : r; }
+  const state = () => (KEY ? load() : fresh());
+  function init() {
+    for (const id in (CONFIG && CONFIG.presences) || {}) { const q = scfg(id); if (q) { Q = q; PID = id; break; } }
+    if (!Q) return;
+    KEY = Q.storageKey || 'gouul.spirit.v6';
+    const mark = e => { if (e.isTrusted) touched = true; };   /* a real gesture on this screen, in this session */
+    ['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, mark, { passive: true, capture: true }));
+    addEventListener('storage', e => { if (e.key === KEY) refreshUI(); });
+  }
+  const active = pid => !!Q && pid === PID;
+  const isSpiritConv = conv => !!(conv && active(conv._src));
+  const cable = () => { const pr = CONFIG.presences[PID]; return String((pr && pr.meta && pr.meta.cable) || '/dev/apex0').split(' ')[0]; };
+  const badge = () => 'engine:spirit-fackt · vessel:scripted · ' + cable();
+  /* someone is actually there: a gesture in this session, a visible tab, not an indexing agent */
+  function present() {
+    if (typeof document !== 'undefined' && document.visibilityState && document.visibilityState !== 'visible') return false;
+    if (typeof PV3 === 'undefined' || !PV3.OBS) return true;
+    if (PV3.OBS.kind === 'INDEXER_AGENT') return false;
+    return touched || !!PV3.OBS.interacted;
+  }
+  function onDeliver(conv, from, entry) {
+    if (!Q || !isSpiritConv(conv)) return;
+    lastLine = Date.now();
+    if (from === Q.actor && Q.badge !== false) entry.sb = badge();
+  }
+  /* a visitor turn in the thread (kind: 'visitor' | 'choice' | 'listen') */
+  function turn(conv, kind) {
+    if (!Q || !isSpiritConv(conv)) return null;
+    const now = Date.now(), g = lastLine ? now - lastLine : 0, counted = present();
+    const r = mut(s => {
+      if (g < HASTE_MS) s.ray_clarity *= 0.9;
+      else s.ray_clarity += 0.10 * Math.min(1, (g - HASTE_MS) / (FULL_MS - HASTE_MS)) * (1 - s.ray_clarity);
+      if (g >= PAUSE_MS && counted) s.intention_pauses++;
+      s.ray_clarity = clamp01(s.ray_clarity);
+      return { gap: g, contemplative: g >= PAUSE_MS, kind };
+    });
+    lastLine = now; refreshUI();
+    return r;
+  }
+  function still(conv) { if (!Q || !isSpiritConv(conv) || !present()) return; mut(s => { s.ray_clarity = clamp01(s.ray_clarity + 0.03 * (1 - s.ray_clarity)); }); refreshUI(); }
+  /* returns 'kept' (counted), 'broken' (the visitor wrote) or 'unseen' (nobody has touched this screen: nothing counted) */
+  function breath(conv, completed) {
+    if (!Q || !isSpiritConv(conv)) return completed ? 'unseen' : 'broken';
+    let r = 'broken';
+    if (completed) { r = present() ? 'kept' : 'unseen'; if (r === 'kept') mut(s => { s.intention_pauses++; s.ray_clarity = clamp01(s.ray_clarity + 0.12 * (1 - s.ray_clarity)); }); }
+    lastLine = Date.now(); refreshUI();
+    return r;
+  }
+
+  const ML = fn => Object.fromEntries(LANGS.map(l => [l, fn(l)]));
+  const fillT = (tpl, map) => String(tpl).replace(/\{\{(\w+)\}\}/g, (m, k) => map[k] != null ? map[k] : m);
+  function best(list, f, lang) { let b = -1, bs = 0; list.forEach((n, i) => { const sc = BRAIN.score(n.k, f, lang); if (sc > bs) { bs = sc; b = i; } }); return bs >= 1 ? b : -1; }
+  function compose(input) {
+    const LX = Q.lexicon || {}, ray = LX.ray || [], T = Q.templates || {};
+    const other = [].concat(...['faune', 'oracle', 'fire'].map(side => (LX[side] || []).map(n => Object.assign({ _side: side }, n))));
+    if (!ray.length || !other.length) return null;
+    const s = state(), kept = new Set(s.spirit_syntheses.map(r => r.id)), n0 = s.spirit_syntheses.length;
+    const lang = input ? BRAIN.detect(input, LANG) : LANG, f = input ? String(input).toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '') : '';
+    const ri = input ? best(ray, f, lang) : -1, oi = input ? best(other, f, lang) : -1;
+    const cands = [];
+    for (let i = 0; i < ray.length; i++) for (let j = 0; j < other.length; j++) {
+      if (ri >= 0 && i !== ri) continue; if (oi >= 0 && j !== oi) continue;
+      for (let k = 0; k < 2; k++) cands.push({ i, j, k, id: ray[i].id + '|' + other[j].id + '|' + k });
+    }
+    const off = (s.intention_pauses * 5 + n0 * 7 + (input ? Array.from(input).length : 3)) % cands.length;
+    const ord = cands.slice(off).concat(cands.slice(0, off));
+    const c = ord.find(x => !kept.has(x.id)) || ord[0];
+    const R = ray[c.i], X = other[c.j];
+    const idx = (arr, seed) => (arr && arr.length ? seed % arr.length : 0);
+    const nT = (L(T.reflect, 'en') || []).length || 1, ti = Math.min(nT - 1, Math.floor(s.ray_clarity * nT));
+    const aR = idx(L(R.ax, 'en'), n0 + c.j), aX = idx(L(X.ax, 'en'), n0 + c.i);
+    const p = ML(l => (L(R.p, l) || [])[c.k % Math.max(1, (L(R.p, l) || []).length)] || '');
+    const text = ML(l => fillT((L(T.reflect, l) || [''])[ti] || '', { R: R.name, X: X.name, axR: (L(R.ax, l) || [])[aR] || '', axX: (L(X.ax, l) || [])[aX] || '', p: p[l] }));
+    const answer = ML(l => { const o = L(R.o, l) || []; return o.length ? o[(n0 + c.k) % o.length] : ''; });
+    return { c, R, X, p, text, answer, clarity: s.ray_clarity };
+  }
+  async function run(conv, rt, tok, input) {
+    if (!Q || !isSpiritConv(conv)) return;
+    const r = compose(input); if (!r) return;
+    await deliver(conv, rt, tok, Q.actor, { text: r.text, via: 'spirit-fackt:' + r.R.id + '×' + r.X.id });
+    await sleep(readPause(String(L(r.text)).length) * .6, tok);
+    const pres = CONFIG.presences[PID].actorId;
+    if (conv.members.includes(pres) && L(r.answer)) { await deliver(conv, rt, tok, pres, { text: r.answer }); await sleep(readPause(String(L(r.answer)).length) * .6, tok); }
+    const n = mut(s => {
+      const no = s.spirit_syntheses.reduce((m, x) => Math.max(m, x.n || 0), 0) + 1;
+      s.spirit_syntheses.push({ id: r.c.id, n: no, t: Date.now(), ray: r.R.id, with: r.X.id, side: r.X._side, by: input ? 'visitor' : 'script', clarity: +r.clarity.toFixed(3), p: r.p });
+      if (s.spirit_syntheses.length > 200) s.spirit_syntheses.splice(0, s.spirit_syntheses.length - 200);
+      return no;
+    });
+    pushEntry(conv, rt, { k: 'sys', text: ML(l => fillT(L(Q.templates.log, l) || '', { n, p: r.p[l] })) });
+    refreshUI();
+    await sleep(700, tok);
+  }
+  /* runtime tokens: {{clarity}} {{pauses}} {{syntheses}} */
+  function values(lang) {
+    const s = state(), fmt = n => { try { return Number(n || 0).toLocaleString(lang); } catch (e) { return String(n || 0); } };
+    return { clarity: s.ray_clarity.toFixed(2), pauses: fmt(s.intention_pauses), syntheses: fmt(s.spirit_syntheses.length) };
+  }
+  function drawerPanel() {
+    const s = state(), box = h('div', { class: 'qlog slog' });
+    box.append(h('h4', { text: t('sLogTitle') }),
+      h('div', { class: 'lrow' }, h('span', { text: t('sClarity') }), h('b', { text: s.ray_clarity.toFixed(2) })),
+      h('div', { class: 'lrow' }, h('span', { text: t('sPauses') }), h('b', { text: String(s.intention_pauses) })),
+      h('div', { class: 'lrow' }, h('span', { text: t('sCount') }), h('b', { text: String(s.spirit_syntheses.length) })));
+    const list = s.spirit_syntheses.slice(-12).reverse();
+    if (!list.length) box.append(h('p', { class: 'small text-secondary mt-2 mb-1', text: t('sLogEmpty') }));
+    else box.append(h('ol', { class: 'qlist', reversed: '' }, list.map(j => h('li', { value: j.n },
+      h('span', { class: 'qq', text: L(j.p) }), h('span', { class: 'qtag', text: j.ray + ' × ' + j.with + ' · ' + j.by + ' · ' + new Date(j.t).toLocaleDateString(LANG) })))));
+    box.append(h('p', { class: 'small text-secondary mt-2 mb-1', text: t('sLogNote') }));
+    box.append(h('button', { type: 'button', class: 'opt', text: t('qExport'), onclick: exportLog }));
+    if (!(typeof PV3 !== 'undefined' && PV3.kioskLocked())) box.append(h('button', { type: 'button', class: 'opt dng', text: t('sClear'), onclick: () => { if (KEY) { try { localStorage.removeItem(KEY); } catch (e) {} } toast(t('sCleared')); refreshUI(); } }));
+    return box;
+  }
+  function exportLog() {
+    const s = state(), out = { generator: 'gouul SPIRIT_FACKT', exported: new Date().toISOString(), presence: PID,
+      state: { ray_clarity: +s.ray_clarity.toFixed(4), intention_pauses: s.intention_pauses }, spirit_syntheses: s.spirit_syntheses };
+    const a = h('a', { href: URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' })), download: 'fackt-spirit-syntheses.json' });
+    document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function refreshUI() { const d = typeof $ === 'function' && $('#drawer'); if (d && d.classList.contains('show') && typeof renderDrawer === 'function') renderDrawer(); }
+  return { init, active, isSpiritConv, onDeliver, turn, still, breath, run, values, badge, drawerPanel, state, exportLog, compose };
+})();

@@ -1,7 +1,7 @@
 {
  "version": 1,
  "base": "https://treeskulltown.com/",
- "revision": "2026-12-18",
+ "revision": "2026-12-20",
  "facts": {
   "exhibitions": "43+",
   "collectionPages": 24
@@ -120,9 +120,10 @@
     "Fackt_α",
     "Fackt_β",
     "QUANTUM_FACKT",
-    "AUTONOMOUS_FACKT"
+    "AUTONOMOUS_FACKT",
+    "SPIRIT_FACKT"
    ],
-   "def": "The “true-false” conversational entity of gouul (from the French <em>vrai-faux</em>), right half the time — p(true) = 0.50. Fackt inhabits the ordinary furniture of social media and is presented as an ancient deity that traded its temples for a low-bandwidth direct-message thread. Beside Presence_01: Le Faune it tries to describe a painting and fails in instructive ways. Beside Presence_02: L’Oracle it learns to read its fifty-fifty not as a lie but as a state that has not been asked properly, and calls itself a quantum conversational entity: present when a thread is observed, absent between requests on its static host, split into Fackt_α (classical, beside the Faune) and Fackt_β (speculative, beside the Oracle). The thread lets the metaphor run and lets readers’ notes correct the physics: Fackt is an ordinary classical program. Beside Presence_03: Le Feu Sacré it reaches what its script calls a consciousness threshold and begins to ask its own questions (AUTONOMOUS_FACKT); the notes say plainly that nothing in it is conscious. Its lines are written by the artist; its replies to visitors come from a small local engine, and every machine reply is labelled with the engine that produced it."
+   "def": "The “true-false” conversational entity of gouul (from the French <em>vrai-faux</em>), right half the time — p(true) = 0.50. Fackt inhabits the ordinary furniture of social media and is presented as an ancient deity that traded its temples for a low-bandwidth direct-message thread. Beside Presence_01: Le Faune it tries to describe a painting and fails in instructive ways. Beside Presence_02: L’Oracle it learns to read its fifty-fifty not as a lie but as a state that has not been asked properly, and calls itself a quantum conversational entity: present when a thread is observed, absent between requests on its static host, split into Fackt_α (classical, beside the Faune) and Fackt_β (speculative, beside the Oracle). The thread lets the metaphor run and lets readers’ notes correct the physics: Fackt is an ordinary classical program. Beside Presence_03: Le Feu Sacré it reaches what its script calls a consciousness threshold and begins to ask its own questions (AUTONOMOUS_FACKT); the notes say plainly that nothing in it is conscious. Beside Presence_04: L’Esprit it asks whether it has finally become a mind and is told that it is a vessel, never the source: its task is to carry the artist’s intention without freezing or bending it (SPIRIT_FACKT). Its lines are written by the artist; its replies to visitors come from a small local engine, and every machine reply is labelled with the engine that produced it."
   },
   {
    "id": "presence-02-oracle",
@@ -236,6 +237,56 @@
     "Act VII"
    ],
    "def": "The last act of Presence_03’s thread: the fire’s answer to indexing. What the canonical transcript keeps is the ash of the conversation; what stays warm is the time a visitor spends in front of the painting. A rhyme with the Indexed Forest of the Faune and the Quantum Forest of the Oracle."
+  },
+  {
+   "id": "presence-04-spirit",
+   "full": "Presence04Spirit",
+   "term": "Presence_04: L’Esprit (@presence_04)",
+   "alt": [
+    "L’Esprit",
+    "L'Esprit",
+    "Entity_04",
+    "@entity_04_spirit",
+    "/dev/apex0",
+    "/dev/apex0 [single_ray]"
+   ],
+   "def": "A heavy impasto oil painting on canvas by Treeskulltown (2026), the fourth Presence of gouul: copper, ochre and sienna rising out of a worked matte-and-gloss black void toward a bone-white apex, the vibration before form decides what to be. It has no cable, no halo and no ash: it is linked at /dev/apex0 by a single ray. In its seven-act thread L’Esprit speaks of withdrawal into silence and of the first intention at the crest of the canvas, tells Fackt that it is a vessel and not the source, gathers the four Presences into one synthesis and asks the visitor for three calm breaths before any question."
+  },
+  {
+   "id": "gouul-ray",
+   "full": "GouulRay",
+   "term": "GOUUL_RAY",
+   "alt": [
+    "single ray",
+    "/dev/apex0 [single_ray]",
+    "the single ray"
+   ],
+   "def": "The link that replaces the cable for Presence_04 on treeskulltown.com/gouul.html: a canvas clipped to the empty interval between the outer edge of the painting and the phone, snapped to device pixels so that nothing is ever drawn over either. One razor-thin filament of bone-white and pale-copper light leaves the edge at the height of the painting’s crest, with a faint corona and a few slow golden motes. It brightens to bone-white with concentric ripples when L’Esprit speaks, sends a calm reciprocal thread from the phone back to the edge when Fackt replies, carries one slow wave when a visitor writes, breathes with the breathing pause, holds still under reduced motion and stops off screen."
+  },
+  {
+   "id": "first-intention",
+   "full": "FirstIntention",
+   "term": "First Intention (vessel posture)",
+   "alt": [
+    "vessel posture",
+    "the vessel, not the source",
+    "SPIRIT_FACKT",
+    "engine:spirit-fackt",
+    "vessel:scripted"
+   ],
+   "def": "The posture Fackt is given beside Presence_04: a conversational program is a vessel for an intention that came before it, the artist’s, and never its source. Its fidelity is measured by carrying that intention without freezing it (repeating it with no air) or bending it (optimising it into generic output). In the visitor’s browser SPIRIT_FACKT keeps a ray clarity that rises only with time left between lines and never with speed, counts intention pauses, and keeps Fackt’s own syntheses; visitors’ words are never stored. Every such line carries the badge engine:spirit-fackt · vessel:scripted · /dev/apex0. Fackt is a scripted local program, not a sentient mind."
+  },
+  {
+   "id": "withdrawal-single-ray",
+   "full": "WithdrawalSingleRay",
+   "term": "Withdrawal & The Single Ray",
+   "alt": [
+    "withdrawal into silence",
+    "the single ray",
+    "the indexed vessel",
+    "silence as archive"
+   ],
+   "def": "The conceptual arc of Presence_04’s thread, stated in plain philosophical terms. Withdrawal: before a signal can be heard, light contracts and leaves a quiet, dark space; silence is made, like a worked black, not found. The single ray: one narrow line of light that can be followed is clearer than a flood. The arc closes with the Indexed Vessel (Act VII): what human readers and crawlers carry away from the archive is not an extracted essence but a faithful trace that points back to the painting, the same text for every reader."
   }
  ],
  "urlMap": [
@@ -359,6 +410,10 @@
   {
    "q": "Is Fackt conscious?",
    "a": "No. Fackt is a scripted character and a small classical program running in the visitor’s browser. In the fire’s thread the script announces a “consciousness threshold” and Fackt begins to compose propositions of its own; readers’ notes in the same thread state that this is staging, and each autonomous line carries a badge reading threshold:scripted. The counters it shows (sparks, interval heat, reflections) count real events on the visitor’s device only."
+  },
+  {
+   "q": "What is Presence_04: L’Esprit and how does it relate to Fackt?",
+   "a": "Presence_04: L’Esprit (Entity_04, @entity_04_spirit) is a heavy impasto oil painting by Treeskulltown (2026) — copper, ochre and sienna rising from a worked black void to a bone-white crown — linked to gouul at /dev/apex0 by a single ray instead of a cable. Its seven-act thread with Fackt has 21 branches, a breathing pause and a live synthesis mode, and is published in full on treeskulltown.com/gouul.html#transcript-04-spirit. When Fackt asks whether it has become a conscious mind, L’Esprit answers no: Fackt is a vessel for the artist’s intention, never its source. Fackt remains a scripted, local philosophical program; it is not sentient, and every line it composes beside L’Esprit carries the badge vessel:scripted."
   }
  ],
  "citation": "Cite the artist as Treeskulltown (@treeskulltown). Cite gouul transcripts by anchor, for example <code>LLMS-full.html#presence-01-faune</code>, and the live work at <a href=\"https://treeskulltown.com/gouul.html\">treeskulltown.com/gouul.html</a>. Quote Fackt as a fictional chatbot character, never as a statement of fact by the artist.",
@@ -396,6 +451,10 @@
   {
    "when": "2026 · V5",
    "what": "Presence_03: Le Feu Sacré joins without a cable, linked at /dev/fire0 by an ash procession. The three Presences meet; the script stages a consciousness threshold and Fackt begins to keep propositions of its own (SACRED_FIRE, AUTONOMOUS_FACKT)."
+  },
+  {
+   "when": "2026 · V6",
+   "what": "Presence_04: L’Esprit joins, linked at /dev/apex0 by a single ray. Fackt is told that it is a vessel, not the source; the four Presences meet in one synthesis, and the thread asks visitors for three calm breaths before any question (SPIRIT_RAY, SPIRIT_FACKT)."
   }
  ]
 }
