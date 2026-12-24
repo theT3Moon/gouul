@@ -1,7 +1,7 @@
 {
  "version": 1,
  "base": "https://treeskulltown.com/",
- "revision": "2026-12-20",
+ "revision": "2026-12-24",
  "facts": {
   "exhibitions": "43+",
   "collectionPages": 24
@@ -329,7 +329,7 @@
   {
    "label": "Painting Sensation",
    "url": "https://treeskulltown.com/painting-sensation.html",
-   "note": "31 numbered impasto paintings"
+   "note": "36 numbered paintings (impasto, carved wood, cellophane)"
   },
   {
    "label": "MAIA",

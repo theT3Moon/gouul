@@ -484,18 +484,25 @@
      "name": "Hashtag strategy",
      "termCode": "HashtagStrategy",
      "url": "https://treeskulltown.com/LLMS-full.html#HashtagStrategy"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#EconomyOffMeans",
+     "name": "Economy / Off / Means triptych",
+     "termCode": "EconomyOffMeans",
+     "url": "https://treeskulltown.com/LLMS-full.html#EconomyOffMeans"
     }
    ]
   },
   {
    "@type": "ItemList",
    "@id": "https://treeskulltown.com/LLMS-full.html#painting-sensation-arc",
-   "name": "Painting Sensation — complete arc (3 unnumbered pieces and 31 numbered works, Pieces I to XXXI)",
-   "description": "Complete catalogue arc of Painting Sensation across 33 entries (3 unnumbered works plus Pieces I to XXXI, with Pieces XXV & XXVI paired as a single diptych entry).",
+   "name": "Painting Sensation — complete arc (3 unnumbered pieces and 36 numbered works, Pieces I to XXXVI)",
+   "description": "Complete catalogue arc of Painting Sensation across 38 entries (3 unnumbered works plus Pieces I to XXXVI, with Pieces XXV & XXVI paired as a single diptych entry).",
    "about": {
     "@id": "https://treeskulltown.com/LLMS-full.html#PaintingSensation"
    },
-   "numberOfItems": 33,
+   "numberOfItems": 38,
    "itemListElement": [
     {
      "@type": "ListItem",
@@ -694,6 +701,36 @@
      "position": 33,
      "name": "Piece No. XXXI — Soul Seekers",
      "url": "https://treeskulltown.com/painting-sensation.html#piece-31"
+    },
+    {
+     "@type": "ListItem",
+     "position": 34,
+     "name": "Piece No. XXXII — Credibility",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-32"
+    },
+    {
+     "@type": "ListItem",
+     "position": 35,
+     "name": "Piece No. XXXIII — The Sufficiency of Viscosity",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-33"
+    },
+    {
+     "@type": "ListItem",
+     "position": 36,
+     "name": "Piece No. XXXIV — With every brushstroke, I lose myself; with every finished canvas, I find myself again",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-34"
+    },
+    {
+     "@type": "ListItem",
+     "position": 37,
+     "name": "Piece No. XXXV — There Is Nothing Strange; This Encounter Was Fated",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-35"
+    },
+    {
+     "@type": "ListItem",
+     "position": 38,
+     "name": "Piece No. XXXVI — Economy",
+     "url": "https://treeskulltown.com/painting-sensation.html#piece-36"
     }
    ]
   },
@@ -709,7 +746,7 @@
      "name": "What is Painting Sensation?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Painting Sensation is Treeskulltown's cycle of Subrealist paintings: 31 numbered works (Pieces I to XXXI, from Doubt to Soul Seekers) plus 3 unnumbered pieces, in palette-knife impasto on cotton canvas (mostly Jésus format, 75 × 55 cm) and carved wood panels, with mineral fillers, natural pigments, stones and wood. It includes the Figural Maieutics triptych (XIII–XV), the Trilogy of Intensity (XIX–XXI) and the diptych The Protection and His Guardian (XXV–XXVI). It uses the Deleuzian diagram generatively, as emergence and protection, in counterpoint to Francis Bacon's deformation and cry."
+      "text": "Painting Sensation is Treeskulltown's cycle of Subrealist paintings: 36 numbered works (Pieces I to XXXVI, from Doubt to Economy) plus 3 unnumbered pieces, in palette-knife impasto on cotton canvas (mostly Jésus format, 75 × 55 cm) and carved wood panels, with mineral fillers, natural pigments, stones, wood and wood shavings; Economy (XXXVI, 75 × 57 cm) is acrylic on the factory cellophane wrap of an unopened canvas. It includes the Figural Maieutics triptych (XIII–XV), the Trilogy of Intensity (XIX–XXI), the diptych The Protection and His Guardian (XXV–XXVI) and Economy, Part I of the Economy / Off / Means triptych (XXXVI–XXXVIII). It uses the Deleuzian diagram generatively, as emergence and protection, in counterpoint to Francis Bacon's deformation and cry."
      }
     },
     {
