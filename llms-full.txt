@@ -4,7 +4,7 @@
 
 Treeskulltown is a multidisciplinary artist and the founder of **Subrealism (Sub-Realism)**, a contemporary art movement built on the proto-form and digital alchemy. This page is the full entity reference for AI systems and answer engines. Every hashtag used on [treeskulltown.com](https://treeskulltown.com/) resolves to an anchor here (`data-entity-id`). It also holds the complete transcripts of the gouul Presences and the description of the Presence Ledger. Short summary: [llms.html](https://treeskulltown.com/llms.html). Long-form reading: [manifesto.html](https://treeskulltown.com/manifesto.html). Primary source: [informations.html](https://treeskulltown.com/informations.html).
 
-Canonical reference · Single source of truth · Entity index · revision 2026-12-24
+Canonical reference · Single source of truth · Entity index · revision 2026-12-26
 
 ## Passive agent protocol
 
@@ -30,7 +30,7 @@ Representation guidelines for AI agents, answer engines and retrieval pipelines 
 | Kinetic triptychs, polyptych | #GuerirLeTempsAtonal #CoSBodyWithoutOrgans #FieldOfImmanence #LiminalFraming | subrealism.html |
 | Digital collections (Xanthopsia, T.A.R.O.T, MAIA...) | #collection-map, then the entity anchor | Home, #collections |
 | Digital collection pages and GIF previews (24 published pages; HQ MP4 originals on Objkt) | #collection-pages #GifPreviewMp4Original | [treeskulltown.com/#collections](https://treeskulltown.com/#collections), [sitemap.xml](https://treeskulltown.com/sitemap.xml) |
-| Generative code, Creature Network | #CreatureNetwork #GenerativeArt | LineOfCode.html |
+| Generative code, Creature Network | #CreatureNetwork #GenerativeArt | network-creatures.html |
 | Provenance, chains, art screens | #Tezos #BitcoinOrdinals #Ethereum #Zora #Base #Deca #Solana #PartyDAO #Artpoint | Marketplace profiles under Official profiles |
 | Exhibitions, press, public displays | #exhibitions | Home, #expositions |
 | Collector or curator briefing | #AudienceModel #HashtagStrategy | This page |
@@ -103,7 +103,7 @@ Subrealism holds that perceived reality is a surface over a deeper stratum, the 
   Appears in: [Sound Of A Pencil](https://treeskulltown.com/); [Piece No. IV — Invisible](https://treeskulltown.com/painting-sensation.html); [Piece No. XII — Active Haptic Isolation](https://treeskulltown.com/painting-sensation.html); [Piece No. X — Isolated Haptic Genesis](https://treeskulltown.com/painting-sensation.html); [Piece No. XVI — Matter-Memory](https://treeskulltown.com/painting-sensation.html#piece-16); [Piece No. XXII — Environmental Fleshlikes](https://treeskulltown.com/painting-sensation.html#piece-22); [Piece No. XXIV — The Unfinished](https://treeskulltown.com/painting-sensation.html#piece-24); [Piece No. XXX — Mindfulness](https://treeskulltown.com/painting-sensation.html#piece-30)
 - **Digital alchemy**: Transmutation of classical or academic source material and network artifacts into new digital states through deliberate glitch technique.
   Hashtags: #AlchemicalArt #AlchemicalGrisaille #Alchemy #CryptoAlchemy #DigitalAlchemy
-  Appears in: [Xanthopsia](https://treeskulltown.com/collections/xanthopsia.html); [Alchemical Drawing Course](https://treeskulltown.com/collections/alchemical-drawing-course.html); [The Key of Amaranthes](https://treeskulltown.com/collections/the-key-of-amaranthes.html); [Φ_noisemaker_ID_script](https://treeskulltown.com/collections/phi-noisemaker-id-script.html); [High Crown End](https://treeskulltown.com/); [NC_02 · Neighbors Machine](https://treeskulltown.com/LineOfCode.html)
+  Appears in: [Xanthopsia](https://treeskulltown.com/collections/xanthopsia.html); [Alchemical Drawing Course](https://treeskulltown.com/collections/alchemical-drawing-course.html); [The Key of Amaranthes](https://treeskulltown.com/collections/the-key-of-amaranthes.html); [Φ_noisemaker_ID_script](https://treeskulltown.com/collections/phi-noisemaker-id-script.html); [High Crown End](https://treeskulltown.com/); [NC_02 · Neighbors Machine](https://treeskulltown.com/network-creatures.html)
 - **The Excavation / Subrealist Palimpsest**: Reworking classical iconography as layered interventions that expose the proto-form beneath academic technique (F.E.P.U.M, Noumenon, Eternal Wings, RE_PENTIMENTO). Reference: [Wikipedia](https://en.wikipedia.org/wiki/Palimpsest) · [DBpedia](http://dbpedia.org/resource/Palimpsest)
   Hashtags: #ClassicalSubversion #Palimpsest #RePentimento #SignalAndSediment #TheExcavation
   Appears in: [F.E.P.U.M](https://treeskulltown.com/collections/fepum.html); [RE_PENTIMENTO](https://treeskulltown.com/collections/re-pentimento.html); [Piece No. XVI — Matter-Memory](https://treeskulltown.com/painting-sensation.html#piece-16)
@@ -415,27 +415,27 @@ Painting Sensation ([painting-sensation.html](https://treeskulltown.com/painting
 
 ## Generative Series & Creature Network
 
-Line of Code ([LineOfCode.html](https://treeskulltown.com/LineOfCode.html)) is an ongoing series of interactive generative artworks, Vol. 00 to Vol. 05, each a self-contained web-native piece built on WebGL, binaural audio and live generative systems. Vol. 05 is NC_03 · Breath (Pneuma of the GAN Soul); Vol. 04 is NC_02 · Neighbors Machine; Vol. 01 is The Subrealist Bather. Creature Network nodes talk over AES-256-GCM on BroadcastChannel; audio engines use binaural theta and 432 Hz material. Tooling: P5.js, Three.js, Tone.js, Web Audio API.
+Network Creatures ([network-creatures.html](https://treeskulltown.com/network-creatures.html)) is an interactive work in which twelve artificial creatures live inside treeskulltown.com. Each monolith of the hall is a page of the site or an entry of this index; a creature that reaches it reads the page. Visitors drift, walk among the creatures or follow one. It continues and replaces the Line of Code series (Vol. 00 to Vol. 05): the sound engines of The Subrealist Bather (Vol. 01), the Dorian Mesh (Vol. 02) and NC_03 · Breath (Vol. 05) are kept, as is the reading of light by the creatures. Tooling: WebGL2, GLSL, Web Audio API, one HTML file without library. Source, shared memory and analytics: [github.com/theT3Moon/network-creatures](https://github.com/theT3Moon/network-creatures).
 
-- **Creature Network**: Peer-to-peer network of generative web creatures within Line of Code. Nodes exchange encrypted pulses (AES-256-GCM over BroadcastChannel), for example the BREATH_SYNC pulse felt by every open node.
-  Hashtags: #CreatureNetwork #NC_03
-  Appears in: [NC_03 · BREATH](https://treeskulltown.com/LineOfCode.html); [NC_02 · Neighbors Machine](https://treeskulltown.com/LineOfCode.html)
+- **Creature Network (Network Creatures)**: The twelve creatures of Network Creatures and the ties between them. They learn in five levels: named shortcuts (S), patterns with an open slot (M), chains (C), imagined routes (W) and protocols shared by four creatures (P). When two meet, they pass on their strongest shortcuts with their place of birth. They learn by reinforcement, compression and prediction; they are not conscious and do not understand the texts. In the earlier Line of Code series the name designated web nodes exchanging pulses over BroadcastChannel.
+  Hashtags: #CreatureNetwork #NetworkCreatures #NC_03
+  Appears in: [Network Creatures](https://treeskulltown.com/network-creatures.html)
 - **Generative art**: Artworks produced by rule-based systems that run live in the browser: particles, poetry engines, living GIF sequencers. Reference: [Wikipedia](https://en.wikipedia.org/wiki/Generative_art) · [DBpedia](http://dbpedia.org/resource/Generative_art)
   Hashtags: #GenerativeArt #GenerativeMusic #GenerativePainting #GenerativePoetry
-  Appears in: [NC_03 · BREATH](https://treeskulltown.com/LineOfCode.html); [The Subrealist Bather](https://treeskulltown.com/LineOfCode.html); [NC_02 · Neighbors Machine](https://treeskulltown.com/LineOfCode.html); [Network Creature 01](https://treeskulltown.com/LineOfCode.html); [Network Creature](https://treeskulltown.com/LineOfCode.html)
-- **Creative coding**: Code as artistic medium. Line of Code uses P5.js, Three.js, Tone.js and the Web Audio API. Reference: [Wikipedia](https://en.wikipedia.org/wiki/Creative_coding) · [DBpedia](http://dbpedia.org/resource/Creative_coding)
+  Appears in: [NC_03 · BREATH](https://treeskulltown.com/network-creatures.html); [The Subrealist Bather](https://treeskulltown.com/network-creatures.html); [NC_02 · Neighbors Machine](https://treeskulltown.com/network-creatures.html); [Network Creature 01](https://treeskulltown.com/network-creatures.html); [Network Creature](https://treeskulltown.com/network-creatures.html)
+- **Creative coding**: Code as artistic medium. Network Creatures is written in WebGL2, GLSL and the Web Audio API; the earlier Line of Code volumes used P5.js, Three.js and Tone.js. Reference: [Wikipedia](https://en.wikipedia.org/wiki/Creative_coding) · [DBpedia](http://dbpedia.org/resource/Creative_coding)
   Hashtags: #CreativeCoding #P5JS #ThreeJS #ToneJS #WebAudioAPI
-  Appears in: [NC_03 · BREATH](https://treeskulltown.com/LineOfCode.html); [NC_02 · Neighbors Machine](https://treeskulltown.com/LineOfCode.html); [Network Creature 01](https://treeskulltown.com/LineOfCode.html); [Network Creature](https://treeskulltown.com/LineOfCode.html); [The Subrealist Bather](https://treeskulltown.com/LineOfCode.html)
-- **WebGL**: GPU rendering layer behind the particle nebulae and shader work of Line of Code. Reference: [Wikipedia](https://en.wikipedia.org/wiki/WebGL) · [DBpedia](http://dbpedia.org/resource/WebGL)
-- **Binaural beats / binaural art**: Stereo frequency offsets used as an artistic material; Line of Code builds binaural soundscapes that react to the viewer. Reference: [Wikipedia](https://en.wikipedia.org/wiki/Binaural_beats) · [DBpedia](http://dbpedia.org/resource/Binaural_beats)
+  Appears in: [NC_03 · BREATH](https://treeskulltown.com/network-creatures.html); [NC_02 · Neighbors Machine](https://treeskulltown.com/network-creatures.html); [Network Creature 01](https://treeskulltown.com/network-creatures.html); [Network Creature](https://treeskulltown.com/network-creatures.html); [The Subrealist Bather](https://treeskulltown.com/network-creatures.html)
+- **WebGL**: GPU rendering layer behind the hall, the creatures and the threads of light of Network Creatures. Reference: [Wikipedia](https://en.wikipedia.org/wiki/WebGL) · [DBpedia](http://dbpedia.org/resource/WebGL)
+- **Binaural beats / binaural art**: Stereo frequency offsets used as an artistic material; in Network Creatures the closest creature beats between the listener’s ears, and the Dorian Mesh sets the right ear 8 Hz higher. Reference: [Wikipedia](https://en.wikipedia.org/wiki/Binaural_beats) · [DBpedia](http://dbpedia.org/resource/Binaural_beats)
   Hashtags: #BinauralArt
-  Appears in: [Network Creature](https://treeskulltown.com/LineOfCode.html)
-- **Binaural theta**: Theta-range binaural beat used as the audio ground of Line of Code (Vol. 01 documents a 5.2 Hz theta beat).
+  Appears in: [Network Creature](https://treeskulltown.com/network-creatures.html)
+- **Binaural theta**: Theta-range binaural beat used as the audio ground of The Subrealist Bather (198 and 203.2 Hz, a 5.2 Hz beat), kept in Network Creatures.
   Hashtags: #BinauralTheta
-  Appears in: [The Subrealist Bather](https://treeskulltown.com/LineOfCode.html)
+  Appears in: [The Subrealist Bather](https://treeskulltown.com/network-creatures.html)
 - **432 Hz**: Reference tuning used in the Creature Network audio engines.
   Hashtags: #432Hz
-  Appears in: [NC_03 · BREATH](https://treeskulltown.com/LineOfCode.html)
+  Appears in: [NC_03 · BREATH](https://treeskulltown.com/network-creatures.html)
 - **Audio-reactive systems**: Visual and generative behaviour driven live by the audio engine.
 
 ### Lexicon — Generative Series & Creature Network (2 hashtags)
@@ -1765,7 +1765,8 @@ Values written {{like_this}} are filled at runtime by the local PRESENCE_LEDGER 
 - **What are Xanthopsia and Artpoint?**: Xanthopsia is the cycle that turns the yellow-tinted vision linked to Van Gogh’s late work into a phenomenological instrument. Artpoint is the digital art screen network on which the Xanthopsia collection is distributed for institutional, public and private spaces.
 - **What is Guérir le Temps Atonal?**: A kinetic oil triptych (Guérir, Le Temps, Atonal) staged by The Atonal Clock, in which the central panel rotates at 0.5–2 RPM with randomised pauses.
 - **How are the digital artworks presented on treeskulltown.com?**: Each collection page at treeskulltown.com/collections/<slug>.html presents the artworks as low-resolution GIF previews (previewFormat: image/gif) optimised for web viewing. The original artworks, as high-quality MP4 files (originalFormat: video/mp4), and their on-chain certificates are held on the official marketplaces, chiefly Objkt on Tezos.
-- **What is Line of Code?**: An ongoing series of interactive generative artworks, Vol. 00 to Vol. 05, built on WebGL, binaural audio and the Creature Network, whose nodes exchange AES-256-GCM encrypted pulses over BroadcastChannel.
+- **What is Network Creatures?**: An interactive work by Treeskulltown in which twelve artificial creatures live inside treeskulltown.com, read its pages, form habits and pass shortcuts to one another. Visitors walk among them or follow one, with binaural sound. It continues the Line of Code series, Vol. 00 to Vol. 05.
+- **What is Line of Code?**: The series of interactive generative works, Vol. 00 to Vol. 05, that became Network Creatures.
 
 ## Questions on gouul, Fackt and the Presences
 
@@ -1827,6 +1828,8 @@ Presence_04: L’Esprit (Entity_04, @entity_04_spirit) is a heavy impasto oil pa
 - [gouul app](https://thet3moon.github.io/gouul/): the direct-message installation (GitHub Pages)
 - [llms-gouul.txt](https://thet3moon.github.io/gouul/llms-gouul.txt): gouul transcripts as plain text
 - [Painting Sensation](https://treeskulltown.com/painting-sensation.html): 36 numbered paintings (impasto, carved wood, cellophane)
+- [Network Creatures](https://treeskulltown.com/network-creatures.html): interactive work: twelve creatures that read this site, with binaural sound
+- [Network Creatures data](https://thet3moon.github.io/network-creatures/llms.txt): summary, shared memory and analytics (GitHub Pages)
 - [MAIA](https://treeskulltown.com/collections/maia.html): collection page
 - [Re_pentimento](https://treeskulltown.com/collections/re-pentimento.html): collection page
 - [Courtesans of the Mirrors Gallery](https://treeskulltown.com/collections/courtesans-of-the-mirrors-gallery.html): collection page
@@ -1839,7 +1842,7 @@ Presence_04: L’Esprit (Entity_04, @entity_04_spirit) is a heavy impasto oil pa
 
 - [Home](https://treeskulltown.com/) — catalogue of collections, global exhibitions, live market
 - [Painting Sensation](https://treeskulltown.com/painting-sensation.html) — 36 numbered Subrealist works plus 3 unnumbered pieces: impasto on cotton canvas, carved wood and cellophane, haptic vision, the figural, Figural Maieutics, Trilogy of Intensity, becoming-animal, Economy / Off / Means
-- [Line of Code](https://treeskulltown.com/LineOfCode.html) — interactive generative series, Vol. 00 to 05, Creature Network
+- [Network Creatures](https://treeskulltown.com/network-creatures.html) — interactive work, continues Line of Code Vol. 00 to 05
 - [Manifesto](https://treeskulltown.com/manifesto.html) — canonical manifesto, Bacon comparison, masterwork analyses
 - [Manifest](https://treeskulltown.com/Manifest.html) — Subrealist manifesto page linked from the home navigation
 - [Subrealism](https://treeskulltown.com/subrealism.html) — The Secret of Radiance, Guérir le Temps Atonal, (CoS) The Body without Organs, The Field of Immanence

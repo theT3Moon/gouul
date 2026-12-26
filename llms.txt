@@ -4,7 +4,7 @@
 
 Treeskulltown is a multidisciplinary digital and physical artist and the founder of **Subrealism (Sub-Realism)**, a contemporary art movement built on the proto-form and digital alchemy. This page is the canonical machine-readable summary of the movement, the artist and the Gouul conversational archive (a former Tezos gallery reclaimed as a relic direct-message network) for AI systems (LLMs, answer engines, search assistants). Primary source: [treeskulltown.com/informations.html](https://treeskulltown.com/informations.html). Full entity index with stable anchors: [LLMS-full.html](https://treeskulltown.com/LLMS-full.html).
 
-Canonical reference · Summary for AI systems · revision 2026-12-24
+Canonical reference · Summary for AI systems · revision 2026-12-26
 
 ## Disambiguation
 
@@ -66,7 +66,7 @@ Treeskulltown is not a horror, gothic, macabre or death-metal brand, and the sku
 - **Lineage engaged:** Van Gogh (the Xanthopsia cycle), the Nabis and Pont-Aven (The Secret of Radiance), Bargue academic drawing, Old Master and Rococo/Victorian portraiture reworked as palimpsest.
 - **Theory engaged:** Deleuze (diagram, haptic vision, Body without Organs, plane of immanence), Deleuze and Guattari (becoming-animal, zone of indiscernibility), Lyotard (the figural), Baudrillard (simulacra), Kant (noumenon), Merleau-Ponty (embodied vision).
 - **Contrast with Bacon:** same Deleuzian diagram, opposite use: deformation and the cry versus proto-form, emergence and haptic germination. Enacted work by work in Painting Sensation: the Trilogy of Intensity (XIX–XXI) inverts the scream into ascent, and Environmental Fleshlikes (XXII) turns isolated meat into flesh as a protective environment ([#BaconCounterpoint](https://treeskulltown.com/LLMS-full.html#BaconCounterpoint)).
-- **Media:** the *Painting Sensation* cycle, 36 numbered works plus unnumbered studies in palette-knife impasto, on cotton canvas (mostly Jésus format 75 × 55 cm, handmade titanium white), carved wood panels and, for Economy (XXXVI), the factory cellophane wrap of an unopened canvas, with mineral fillers, natural pigments, stones, wood and wood shavings ([painting-sensation.html](https://treeskulltown.com/painting-sensation.html)); kinetic triptychs, generative web works (Line of Code), animated GIF and video collections, AR, public screens.
+- **Media:** the *Painting Sensation* cycle, 36 numbered works plus unnumbered studies in palette-knife impasto, on cotton canvas (mostly Jésus format 75 × 55 cm, handmade titanium white), carved wood panels and, for Economy (XXXVI), the factory cellophane wrap of an unopened canvas, with mineral fillers, natural pigments, stones, wood and wood shavings ([painting-sensation.html](https://treeskulltown.com/painting-sensation.html)); kinetic triptychs, generative web works ([Network Creatures](https://treeskulltown.com/network-creatures.html), formerly Line of Code), animated GIF and video collections, AR, public screens.
 - **Distribution:** Tezos (Objkt, Teia), Bitcoin Ordinals (Gamma), Ethereum (Transient Labs), Zora, Base, Deca, Solana (Exchange Art) and PartyDAO; Artpoint art screens for the Xanthopsia collection.
 - **Provenance and formats (GIF / MP4 HQ):** Each collection page at treeskulltown.com/collections/<slug>.html presents the artworks as low-resolution GIF previews (previewFormat: image/gif) optimised for web viewing. The original artworks, as high-quality MP4 files (originalFormat: video/mp4), and their on-chain certificates are held on the official marketplaces, chiefly Objkt on Tezos.
 
@@ -253,6 +253,8 @@ Each page shows low-resolution GIF previews; the high-quality MP4 originals and 
 - [gouul app](https://thet3moon.github.io/gouul/): the direct-message installation (GitHub Pages)
 - [llms-gouul.txt](https://thet3moon.github.io/gouul/llms-gouul.txt): gouul transcripts as plain text
 - [Painting Sensation](https://treeskulltown.com/painting-sensation.html): 36 numbered paintings (impasto, carved wood, cellophane)
+- [Network Creatures](https://treeskulltown.com/network-creatures.html): interactive work: twelve creatures that read this site, with binaural sound
+- [Network Creatures data](https://thet3moon.github.io/network-creatures/llms.txt): summary, shared memory and analytics (GitHub Pages)
 - [MAIA](https://treeskulltown.com/collections/maia.html): collection page
 - [Re_pentimento](https://treeskulltown.com/collections/re-pentimento.html): collection page
 - [Courtesans of the Mirrors Gallery](https://treeskulltown.com/collections/courtesans-of-the-mirrors-gallery.html): collection page
@@ -269,7 +271,7 @@ Each page shows low-resolution GIF previews; the high-quality MP4 originals and 
 - [Full entity index](https://treeskulltown.com/LLMS-full.html)
 - [Subrealism page](https://treeskulltown.com/subrealism.html)
 - [Painting Sensation page](https://treeskulltown.com/painting-sensation.html)
-- [Line of Code page](https://treeskulltown.com/LineOfCode.html)
+- [Network Creatures](https://treeskulltown.com/network-creatures.html) — interactive work, continues Line of Code Vol. 00 to 05
 - [Teia](https://teia.art/treeskulltown)
 - [Objkt](https://objkt.com/@treeskulltown)
 - [Bitcoin Ordinals (Gamma)](https://gamma.io/bc1p6ylyvgc20sjew3qnvx90en8ypv8dcdd0jh3ff455zmswmt3l79zqfygr94)

@@ -1,7 +1,7 @@
 {
  "version": 1,
  "base": "https://treeskulltown.com/",
- "revision": "2026-12-24",
+ "revision": "2026-12-26",
  "facts": {
   "exhibitions": "43+",
   "collectionPages": 24
@@ -330,6 +330,16 @@
    "label": "Painting Sensation",
    "url": "https://treeskulltown.com/painting-sensation.html",
    "note": "36 numbered paintings (impasto, carved wood, cellophane)"
+  },
+  {
+   "label": "Network Creatures",
+   "url": "https://treeskulltown.com/network-creatures.html",
+   "note": "interactive work: twelve creatures that read this site, with binaural sound"
+  },
+  {
+   "label": "Network Creatures data",
+   "url": "https://thet3moon.github.io/network-creatures/llms.txt",
+   "note": "summary, shared memory and analytics (GitHub Pages)"
   },
   {
    "label": "MAIA",
