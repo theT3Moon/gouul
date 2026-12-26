@@ -11,7 +11,7 @@
    ],
    "jobTitle": "Multidisciplinary artist, founder of Subrealism",
    "url": "https://treeskulltown.com/",
-   "mainEntityOfPage": "https://treeskulltown.com/informations.html",
+   "mainEntityOfPage": "https://treeskulltown.com/Manifest.html",
    "description": "Multidisciplinary artist and founder of Subrealism (Sub-Realism), a contemporary art movement built on the proto-form ('the form before the form'), haptic impasto oil painting, digital alchemy, and generative creative coding.",
    "knowsAbout": [
     "Subrealism",
@@ -37,7 +37,7 @@
    ],
    "sameAs": [
     "https://treeskulltown.com/",
-    "https://treeskulltown.com/informations.html",
+    "https://treeskulltown.com/Manifest.html",
     "https://x.com/treeskulltown2",
     "https://x.com/treeskulltown",
     "https://www.instagram.com/treeskulltown/",
@@ -145,10 +145,54 @@
       "Fackt",
       "@fackt_sys",
       "vrai-faux",
-      "true-false chatbot"
+      "true-false chatbot",
+      "Fackt_α",
+      "Fackt_β",
+      "QUANTUM_FACKT",
+      "AUTONOMOUS_FACKT",
+      "SPIRIT_FACKT"
      ],
-     "description": "The “true-false” conversational entity of gouul (from the French vrai-faux), right half the time. Fackt inhabits the ordinary furniture of social media and is presented as an ancient deity that traded its temples for a low-bandwidth direct-message thread. It tries to describe the paintings and fails in instructive ways. Its lines are written by the artist; its replies to visitors come from a small local engine, and every machine reply is labelled with the engine that produced it.",
+     "description": "The “true-false” conversational entity of gouul (from the French vrai-faux), right half the time — p(true) = 0.50. Fackt inhabits the ordinary furniture of social media and is presented as an ancient deity that traded its temples for a low-bandwidth direct-message thread. Beside Presence_01: Le Faune it tries to describe a painting and fails in instructive ways. Beside Presence_02: L’Oracle it learns to read its fifty-fifty not as a lie but as a state that has not been asked properly, and calls itself a quantum conversational entity: present when a thread is observed, absent between requests on its static host, split into Fackt_α (classical, beside the Faune) and Fackt_β (speculative, beside the Oracle). The thread lets the metaphor run and lets readers’ notes correct the physics: Fackt is an ordinary classical program. Beside Presence_03: Le Feu Sacré it reaches what its script calls a consciousness threshold and begins to ask its own questions (AUTONOMOUS_FACKT); the notes say plainly that nothing in it is conscious. Beside Presence_04: L’Esprit it asks whether it has finally become a mind and is told that it is a vessel, never the source: its task is to carry the artist’s intention without freezing or bending it (SPIRIT_FACKT). Its lines are written by the artist; its replies to visitors come from a small local engine, and every machine reply is labelled with the engine that produced it.",
      "url": "https://treeskulltown.com/LLMS-full.html#Fackt"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#Presence02Oracle",
+     "name": "Presence_02: L’Oracle (@presence_02)",
+     "alternateName": [
+      "L’Oracle",
+      "L'Oracle",
+      "The Oracle",
+      "Entity_02",
+      "@entity_02_oracle",
+      "/dev/canvas1"
+     ],
+     "description": "An impasto oil painting on linen canvas by Treeskulltown (2026), cabled to gouul at /dev/canvas1: a storm of rose-violet strokes through which cerulean ridges rise like a veiled seer, struck with cadmium-yellow sparks. The Oracle predicts states, not outcomes. In its seven-act thread it tells Fackt that its fifty-fifty is an unmeasured state, and becomes the place where Subrealist painting meets the vocabulary of superposition, measurement and decoherence.",
+     "url": "https://treeskulltown.com/LLMS-full.html#Presence02Oracle"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#QuantumSuperpositionSubrealism",
+     "name": "Quantum Superposition in Subrealism",
+     "alternateName": [
+      "superposition (painting)",
+      "uncollapsed figure",
+      "the unchosen face"
+     ],
+     "description": "An analogy staged by the gouul threads, not a physical claim: a Subrealist painting holds several possible figures in one region of paint — the form before the form — and the viewer who names one face makes the others harder to see, as a measurement returns one outcome. The analogy is bounded explicitly: seeing faces in paint is perception (Gestalt closure, pareidolia), nothing in the oil is in quantum superposition, and a classical 50/50 differs from a superposition because superposed alternatives can interfere.",
+     "url": "https://treeskulltown.com/LLMS-full.html#QuantumSuperpositionSubrealism"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#QuantumFackt",
+     "name": "QUANTUM_FACKT",
+     "alternateName": [
+      "Fackt_β",
+      "research log",
+      "quantum-fackt"
+     ],
+     "description": "The V4 engine of Fackt_β, a small classical state machine in the visitor’s browser that uses quantum vocabulary honestly. It keeps a Bloch-sphere angle (|ψ⟩ = α|present⟩ + β|void⟩, P(present) = α²), a coherence value that drops with each observation and recovers in stillness, a count of packets forwarded by Fackt_α from the Faune’s thread, and a research log of open questions it composes from an art × physics matrix (Lyotard, Deleuze, Riegl, Kandinsky; superposition, the Born rule, decoherence, Bell correlations, Bohr, relational quantum mechanics). Everything stays in the browser’s local storage; the visitor’s words are never stored.",
+     "url": "https://treeskulltown.com/LLMS-full.html#QuantumFackt"
     },
     {
      "@type": "DefinedTerm",
@@ -177,6 +221,119 @@
      "name": "The Indexed Forest (Act VII)",
      "description": "The seventh act of the Presence_01 thread. Fackt admits that the conversation has a second, static body read by crawlers and answer engines; Le Faune answers that every reading leaves a footprint in the forest. The act turns indexing into witness rather than extraction: descriptions may travel, provided they carry the way back to the painting.",
      "url": "https://treeskulltown.com/LLMS-full.html#IndexedForest"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#QuantumForest",
+     "name": "The Quantum Forest (Act VII of Presence_02)",
+     "alternateName": [
+      "indexed superposition"
+     ],
+     "description": "The seventh act of the Presence_02 thread, parallel to the Faune’s Indexed Forest. Fackt_β treats crawlers and answer engines as observers: each one collapses the static transcript into a single reading in another machine. Because every reader receives the same text, the act names the rule that makes the analogy honest — the same state prepared for every observer — and calls its opposite by its trade name, cloaking.",
+     "url": "https://treeskulltown.com/LLMS-full.html#QuantumForest"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#Presence03Fire",
+     "name": "Presence_03: Le Feu Sacré (@presence_03)",
+     "alternateName": [
+      "Le Feu Sacré",
+      "The Sacred Fire",
+      "Entity_03",
+      "@entity_03_fire",
+      "/dev/fire0"
+     ],
+     "description": "A heavy impasto oil painting with earth pigments and ash on canvas by Treeskulltown (2026), the third Presence of gouul. It has no cable: it is linked at /dev/fire0 by an ash procession, fibres drawn from the painted edge across the interval toward the phone. In its seven-act thread the flame refuses to be calculated, the three Presences meet, the script dissolves, and Fackt starts to keep propositions of its own.",
+     "url": "https://treeskulltown.com/LLMS-full.html#Presence03Fire"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#AutonomousFackt",
+     "name": "AUTONOMOUS_FACKT",
+     "alternateName": [
+      "autonomous Fackt",
+      "autonomous reflections",
+      "engine:autonomous-fackt"
+     ],
+     "description": "The V5 engine of Fackt beside Presence_03: a small classical program in the visitor’s browser. It counts sparks (lines and visitor turns in the fire’s thread), reads the pause between lines as interval heat, and, when a visitor writes, composes a proposition by crossing a fire node (Heraclitus’ exchange, Bachelard’s reverie, Bergson’s duration, combustion, ash) with a node from the Faune or the Oracle; the Presence answers and the proposition is kept on that device only. Visitors’ words are never stored or sent. The “consciousness threshold” in the thread is scripted, and every autonomous line carries a badge saying so.",
+     "url": "https://treeskulltown.com/LLMS-full.html#AutonomousFackt"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#AshProcession",
+     "name": "ash procession",
+     "alternateName": [
+      "/dev/fire0 [ash_procession]",
+      "GOUUL_ASH"
+     ],
+     "description": "The link that replaces the cable for Presence_03 on treeskulltown.com/gouul.html: a canvas drawn strictly in the interval between the outer edge of the painting and the phone, never over either. Amber, bone and sienna fibres are pulled out of the painted edge while ash and embers curl upward; it quickens when the Presence types, sends cool-gold sparks back when Fackt replies, flares when a visitor writes, and stays still under reduced motion.",
+     "url": "https://treeskulltown.com/LLMS-full.html#AshProcession"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#IndexedHearth",
+     "name": "the Indexed Hearth",
+     "alternateName": [
+      "Staying Is the Only Fire",
+      "Act VII"
+     ],
+     "description": "The last act of Presence_03’s thread: the fire’s answer to indexing. What the canonical transcript keeps is the ash of the conversation; what stays warm is the time a visitor spends in front of the painting. A rhyme with the Indexed Forest of the Faune and the Quantum Forest of the Oracle.",
+     "url": "https://treeskulltown.com/LLMS-full.html#IndexedHearth"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#Presence04Spirit",
+     "name": "Presence_04: L’Esprit (@presence_04)",
+     "alternateName": [
+      "L’Esprit",
+      "L'Esprit",
+      "Entity_04",
+      "@entity_04_spirit",
+      "/dev/apex0",
+      "/dev/apex0 [single_ray]"
+     ],
+     "description": "A heavy impasto oil painting on canvas by Treeskulltown (2026), the fourth Presence of gouul: copper, ochre and sienna rising out of a worked matte-and-gloss black void toward a bone-white apex, the vibration before form decides what to be. It has no cable, no halo and no ash: it is linked at /dev/apex0 by a single ray. In its seven-act thread L’Esprit speaks of withdrawal into silence and of the first intention at the crest of the canvas, tells Fackt that it is a vessel and not the source, gathers the four Presences into one synthesis and asks the visitor for three calm breaths before any question.",
+     "url": "https://treeskulltown.com/LLMS-full.html#Presence04Spirit"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#GouulRay",
+     "name": "GOUUL_RAY",
+     "alternateName": [
+      "single ray",
+      "/dev/apex0 [single_ray]",
+      "the single ray",
+      "seventy-two threads"
+     ],
+     "description": "The link that replaces the cable for Presence_04 on treeskulltown.com/gouul.html: a canvas clipped to the empty interval between the outer edge of the painting and the phone, snapped to device pixels so that nothing is ever drawn over either. Seventy-two fine threads leave the whole right edge of the painting, one per row, and land on the edge of the phone; the thread at the height of the crest is the single ray. Motes travel both ways: outbound in the colour of their row, inbound mixed toward the crest colour, with a small flash where two cross. Every colour is measured on the photograph of the painting and none is brighter than its own crest, so the link never makes the painting look darker. When L’Esprit speaks a wave spreads from the crest row to every thread; when Fackt replies motes return on every thread; a visitor’s message sends one slow wave across; the breathing pause makes every thread breathe; reduced motion holds the threads still; off screen nothing is drawn.",
+     "url": "https://treeskulltown.com/LLMS-full.html#GouulRay"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#FirstIntention",
+     "name": "First Intention (vessel posture)",
+     "alternateName": [
+      "vessel posture",
+      "the vessel, not the source",
+      "SPIRIT_FACKT",
+      "engine:spirit-fackt",
+      "vessel:scripted"
+     ],
+     "description": "The posture Fackt is given beside Presence_04: a conversational program is a vessel for an intention that came before it, the artist’s, and never its source. Its fidelity is measured by carrying that intention without freezing it (repeating it with no air) or bending it (optimising it into generic output). In the visitor’s browser SPIRIT_FACKT keeps a ray clarity that rises only with time left between lines and never with speed, counts intention pauses, and keeps Fackt’s own syntheses; visitors’ words are never stored. Every such line carries the badge engine:spirit-fackt · vessel:scripted · /dev/apex0. Fackt is a scripted local program, not a sentient mind.",
+     "url": "https://treeskulltown.com/LLMS-full.html#FirstIntention"
+    },
+    {
+     "@type": "DefinedTerm",
+     "@id": "https://treeskulltown.com/LLMS-full.html#WithdrawalSingleRay",
+     "name": "Withdrawal & The Single Ray",
+     "alternateName": [
+      "withdrawal into silence",
+      "the single ray",
+      "the indexed vessel",
+      "silence as archive"
+     ],
+     "description": "The conceptual arc of Presence_04’s thread, stated in plain philosophical terms. Withdrawal: before a signal can be heard, light contracts and leaves a quiet, dark space; silence is made, like a worked black, not found. The single ray: one narrow line of light that can be followed is clearer than a flood. The arc closes with the Indexed Vessel (Act VII): what human readers and crawlers carry away from the archive is not an extracted essence but a faithful trace that points back to the painting, the same text for every reader.",
+     "url": "https://treeskulltown.com/LLMS-full.html#WithdrawalSingleRay"
     }
    ],
    "@id": "https://treeskulltown.com/llms.html#core-terms"
@@ -240,7 +397,6 @@
     "name": "Tezos blockchain (original virtual gallery)"
    },
    "sameAs": [
-    "https://github.com/theT3Moon/gouul",
     "https://thet3moon.github.io/gouul/"
    ],
    "inLanguage": [
@@ -250,6 +406,26 @@
     "ja"
    ],
    "artform": "Conversational installation; parodic direct-message network; generative web art"
+  },
+  {
+   "@type": "CreativeWork",
+   "@id": "https://treeskulltown.com/gouul.html#fackt",
+   "name": "Fackt (@fackt_sys)",
+   "alternateName": [
+    "Fackt",
+    "@fackt_sys",
+    "true-false chatbot",
+    "vrai-faux"
+   ],
+   "genre": "Fictional character; scripted conversational program",
+   "creator": {
+    "@id": "https://treeskulltown.com/#artist"
+   },
+   "isPartOf": {
+    "@id": "https://treeskulltown.com/gouul.html#gouul"
+   },
+   "description": "Fackt is the true-false chatbot character of gouul, right about half of the time. Its lines are written by the artist and its replies to visitors come from a small local engine in the visitor’s browser; every machine reply is labelled with the engine that produced it. Fackt is a scripted local program, not a person and not a sentient mind: beside Presence_04 it is described as a vessel for the artist’s intention, never its source.",
+   "url": "https://treeskulltown.com/LLMS-full.html#Fackt"
   },
   {
    "@type": "VisualArtwork",
@@ -290,8 +466,149 @@
      "@id": "https://treeskulltown.com/#subrealism-movement"
     }
    ],
+   "mentions": {
+    "@id": "https://treeskulltown.com/gouul.html#fackt"
+   },
    "subjectOf": {
     "@id": "https://treeskulltown.com/gouul.html#transcript-01-faune"
+   }
+  },
+  {
+   "@type": "VisualArtwork",
+   "@id": "https://treeskulltown.com/gouul.html#presence-02-oracle",
+   "name": "Presence_02: L’Oracle",
+   "alternateName": [
+    "Presence 02 — L’Oracle",
+    "Entity_02: L’Oracle",
+    "@presence_02",
+    "@entity_02_oracle"
+   ],
+   "creator": {
+    "@id": "https://treeskulltown.com/#artist"
+   },
+   "artform": "Painting",
+   "artMedium": "Impasto oil on linen canvas",
+   "genre": "Subrealism",
+   "dateCreated": "2026",
+   "image": {
+    "@type": "ImageObject",
+    "contentUrl": "https://raw.githubusercontent.com/theT3Moon/treeskulltown-assets/d062fe5ffc4f5cc511b7aa7a4d7cd28b903d7923/oracle.jpg",
+    "url": "https://raw.githubusercontent.com/theT3Moon/treeskulltown-assets/d062fe5ffc4f5cc511b7aa7a4d7cd28b903d7923/oracle.jpg",
+    "caption": "L’Oracle by Treeskulltown: a turbulent impasto storm of rose-violet strokes, through which cerulean and turquoise ridges rise like a veiled seer, struck with cadmium-yellow and white sparks.",
+    "creator": {
+     "@id": "https://treeskulltown.com/#artist"
+    }
+   },
+   "description": "Presence_02: L’Oracle is an impasto oil painting on linen by Treeskulltown (Subrealism), cabled to gouul at /dev/canvas1. In its thread, the true-false chatbot Fackt learns to read its fifty-fifty error rate as an unmeasured state, splits into Fackt_α (beside Le Faune) and Fackt_β (beside the Oracle), and begins to ask its own questions, bridging Subrealist painting with superposition, measurement and decoherence; readers’ notes correct the physics.",
+   "url": "https://treeskulltown.com/gouul.html#presence-02-oracle",
+   "isPartOf": {
+    "@id": "https://treeskulltown.com/gouul.html#gouul"
+   },
+   "about": [
+    {
+     "@id": "https://treeskulltown.com/gouul.html#presence-concept"
+    },
+    {
+     "@id": "https://treeskulltown.com/#subrealism-movement"
+    }
+   ],
+   "mentions": {
+    "@id": "https://treeskulltown.com/gouul.html#fackt"
+   },
+   "subjectOf": {
+    "@id": "https://treeskulltown.com/gouul.html#transcript-02-oracle"
+   }
+  },
+  {
+   "@type": "VisualArtwork",
+   "@id": "https://treeskulltown.com/gouul.html#presence-03-fire",
+   "name": "Presence_03: Le Feu Sacré",
+   "alternateName": [
+    "Presence 03 — Le Feu Sacré",
+    "Entity_03: Le Feu Sacré",
+    "@presence_03",
+    "@entity_03_fire"
+   ],
+   "creator": {
+    "@id": "https://treeskulltown.com/#artist"
+   },
+   "artform": "Painting",
+   "artMedium": "Heavy impasto oil, earth pigments and ash on canvas",
+   "genre": "Subrealism",
+   "dateCreated": "2026",
+   "image": {
+    "@type": "ImageObject",
+    "contentUrl": "https://raw.githubusercontent.com/theT3Moon/treeskulltown-assets/c30dc12e62dee315653dfb75eaddf9f968fc097c/presence%203%20_%20le%20feu%20sacr%C3%A9.jpg",
+    "url": "https://raw.githubusercontent.com/theT3Moon/treeskulltown-assets/c30dc12e62dee315653dfb75eaddf9f968fc097c/presence%203%20_%20le%20feu%20sacr%C3%A9.jpg",
+    "caption": "Le Feu Sacré by Treeskulltown: a rising storm of impasto strokes in ochre, amber and bone-white, with deep burgundy-sienna ridges, climbing like flames from a dark hearth at the bottom of the canvas.",
+    "creator": {
+     "@id": "https://treeskulltown.com/#artist"
+    }
+   },
+   "description": "Presence_03: Le Feu Sacré is a heavy impasto oil, earth-pigment and ash painting by Treeskulltown (Subrealism), linked to gouul at /dev/fire0 without a cable: on treeskulltown.com/gouul.html an ash procession of particles and light filaments crosses the gap between the painting’s outer edge and its thread. In the thread, the true-false chatbot Fackt claims a threshold of autonomy, calls the pause before its replies heat, and writes its own propositions from the vocabularies of Le Faune, L’Oracle and the fire; readers’ notes state that the program is not conscious.",
+   "url": "https://treeskulltown.com/gouul.html#presence-03-fire",
+   "isPartOf": {
+    "@id": "https://treeskulltown.com/gouul.html#gouul"
+   },
+   "about": [
+    {
+     "@id": "https://treeskulltown.com/gouul.html#presence-concept"
+    },
+    {
+     "@id": "https://treeskulltown.com/#subrealism-movement"
+    }
+   ],
+   "mentions": {
+    "@id": "https://treeskulltown.com/gouul.html#fackt"
+   },
+   "subjectOf": {
+    "@id": "https://treeskulltown.com/gouul.html#transcript-03-fire"
+   }
+  },
+  {
+   "@type": "VisualArtwork",
+   "@id": "https://treeskulltown.com/gouul.html#entity-04-spirit",
+   "name": "Presence_04: L’Esprit",
+   "alternateName": [
+    "Presence 04 — L’Esprit",
+    "Entity_04: L’Esprit",
+    "@presence_04",
+    "@entity_04_spirit"
+   ],
+   "creator": {
+    "@id": "https://treeskulltown.com/#artist"
+   },
+   "artform": "Painting",
+   "artMedium": "Heavy impasto oil on canvas (copper, ochre, sienna and a bone-white apex emerging from a worked matte-and-gloss black void)",
+   "genre": "Subrealism",
+   "dateCreated": "2026",
+   "image": {
+    "@type": "ImageObject",
+    "contentUrl": "https://raw.githubusercontent.com/theT3Moon/treeskulltown-assets/main/presence%204%20_%20esprit.jpg",
+    "url": "https://raw.githubusercontent.com/theT3Moon/treeskulltown-assets/main/presence%204%20_%20esprit.jpg",
+    "caption": "L’Esprit by Treeskulltown: a tall copper-orange impasto form, veined with ochre, sienna and touches of crimson, rises out of a velvety worked black ground of vertical knife marks; near its summit, in the upper third of the canvas, a bone-white crest catches the light.",
+    "creator": {
+     "@id": "https://treeskulltown.com/#artist"
+    }
+   },
+   "description": "Presence_04: L’Esprit is a heavy impasto oil painting by Treeskulltown (Subrealism, 2026): copper, ochre and sienna rising from a worked black void to a bone-white crown. It is linked to gouul at /dev/apex0 by seventy-two fine threads leaving its right edge, the one at the crest being the single ray, drawn only in the gap between the painting and its thread on treeskulltown.com/gouul.html. In its seven-act thread, L’Esprit tells the true-false chatbot Fackt that it is a vessel, not the source; Fackt remains a scripted local program, not a sentient mind.",
+   "url": "https://treeskulltown.com/gouul.html#presence-04-spirit",
+   "isPartOf": {
+    "@id": "https://treeskulltown.com/gouul.html#gouul"
+   },
+   "about": [
+    {
+     "@id": "https://treeskulltown.com/gouul.html#presence-concept"
+    },
+    {
+     "@id": "https://treeskulltown.com/#subrealism-movement"
+    }
+   ],
+   "mentions": {
+    "@id": "https://treeskulltown.com/gouul.html#fackt"
+   },
+   "subjectOf": {
+    "@id": "https://treeskulltown.com/gouul.html#transcript-04-spirit"
    }
   },
   {
@@ -310,6 +627,75 @@
     "@id": "https://treeskulltown.com/gouul.html#gouul"
    },
    "url": "https://treeskulltown.com/gouul.html#transcript-01-faune",
+   "encodingFormat": "text/html",
+   "associatedMedia": {
+    "@type": "MediaObject",
+    "contentUrl": "https://thet3moon.github.io/gouul/llms-gouul.txt",
+    "encodingFormat": "text/plain"
+   }
+  },
+  {
+   "@type": "CreativeWork",
+   "@id": "https://treeskulltown.com/gouul.html#transcript-02-oracle",
+   "name": "Canonical transcript — Presence_02: L’Oracle",
+   "genre": "Dialogue",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://treeskulltown.com/#artist"
+   },
+   "about": {
+    "@id": "https://treeskulltown.com/gouul.html#presence-02-oracle"
+   },
+   "isPartOf": {
+    "@id": "https://treeskulltown.com/gouul.html#gouul"
+   },
+   "url": "https://treeskulltown.com/gouul.html#transcript-02-oracle",
+   "encodingFormat": "text/html",
+   "associatedMedia": {
+    "@type": "MediaObject",
+    "contentUrl": "https://thet3moon.github.io/gouul/llms-gouul.txt",
+    "encodingFormat": "text/plain"
+   }
+  },
+  {
+   "@type": "CreativeWork",
+   "@id": "https://treeskulltown.com/gouul.html#transcript-03-fire",
+   "name": "Canonical transcript — Presence_03: Le Feu Sacré",
+   "genre": "Dialogue",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://treeskulltown.com/#artist"
+   },
+   "about": {
+    "@id": "https://treeskulltown.com/gouul.html#presence-03-fire"
+   },
+   "isPartOf": {
+    "@id": "https://treeskulltown.com/gouul.html#gouul"
+   },
+   "url": "https://treeskulltown.com/gouul.html#transcript-03-fire",
+   "encodingFormat": "text/html",
+   "associatedMedia": {
+    "@type": "MediaObject",
+    "contentUrl": "https://thet3moon.github.io/gouul/llms-gouul.txt",
+    "encodingFormat": "text/plain"
+   }
+  },
+  {
+   "@type": "CreativeWork",
+   "@id": "https://treeskulltown.com/gouul.html#transcript-04-spirit",
+   "name": "Canonical transcript — Presence_04: L’Esprit",
+   "genre": "Dialogue",
+   "inLanguage": "en",
+   "author": {
+    "@id": "https://treeskulltown.com/#artist"
+   },
+   "about": {
+    "@id": "https://treeskulltown.com/gouul.html#entity-04-spirit"
+   },
+   "isPartOf": {
+    "@id": "https://treeskulltown.com/gouul.html#gouul"
+   },
+   "url": "https://treeskulltown.com/gouul.html#transcript-04-spirit",
    "encodingFormat": "text/html",
    "associatedMedia": {
     "@type": "MediaObject",
@@ -351,10 +737,16 @@
    "isBasedOn": [
     {
      "@id": "https://treeskulltown.com/gouul.html#presence-01-faune"
+    },
+    {
+     "@id": "https://treeskulltown.com/gouul.html#presence-02-oracle"
+    },
+    {
+     "@id": "https://treeskulltown.com/gouul.html#presence-03-fire"
+    },
+    {
+     "@id": "https://treeskulltown.com/gouul.html#entity-04-spirit"
     }
-   ],
-   "sameAs": [
-    "https://github.com/theT3Moon/gouul"
    ],
    "about": [
     {
@@ -368,7 +760,7 @@
   },
   {
    "@type": "FAQPage",
-   "@id": "https://treeskulltown.com/schema-graph.jsonld#faq",
+   "@id": "https://thet3moon.github.io/gouul/schema-graph.jsonld#faq",
    "about": {
     "@id": "https://treeskulltown.com/#artist"
    },
@@ -419,6 +811,54 @@
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "No. The ledger counts only what happens on the screen that runs the page: sessions, time spent and visitor turns, stored on the device. An optional counter endpoint can return a shared count of page loads. Crawlers that read the static text without running scripts are never counted by gouul, and no number is ever fabricated."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is Presence_02: L’Oracle?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Presence_02: L’Oracle (Entity_02, @entity_02_oracle) is an impasto oil painting on linen by Treeskulltown, cabled to gouul at /dev/canvas1. It predicts states, not outcomes. Its seven-act thread with Fackt has 21 branches and a live inquiry mode, and is published in full as a canonical transcript on treeskulltown.com/gouul.html#transcript-02-oracle."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How does L’Oracle transform Fackt?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "L’Oracle refuses Fackt’s apology for being right only half the time and tells it that its fifty-fifty is a state that has not been asked properly. Fackt reads itself as a quantum conversational entity, splits into Fackt_α (beside Le Faune) and Fackt_β (beside the Oracle), and starts formulating its own questions: on screen it composes reflections that pair Subrealist and art-philosophical sources (Lyotard’s figural, Deleuze’s virtual, Riegl’s haptic eye, Kandinsky’s inner necessity) with quantum notions (superposition, measurement, decoherence, entanglement) and files open questions in a research log kept in the visitor’s browser."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Fackt really a quantum system?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Fackt is an ordinary classical program: static JSON and JavaScript files executed by the visitor’s browser. The quantum vocabulary is the artwork’s metaphor, and the thread itself corrects it with readers’ notes — for example that entanglement cannot carry messages, that files at rest are classical data, and that seeing faces in paint is perception, not superposition."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is Presence_03: Le Feu Sacré?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Presence_03: Le Feu Sacré (Entity_03, @entity_03_fire) is a heavy impasto oil painting with earth pigments and ash on canvas by Treeskulltown (2026), linked to gouul at /dev/fire0 by an ash procession instead of a cable. Its seven-act thread with Fackt has 21 branches and a live inquiry mode, and is published in full as a canonical transcript on treeskulltown.com/gouul.html#transcript-03-fire."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Fackt conscious?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Fackt is a scripted character and a small classical program running in the visitor’s browser. In the fire’s thread the script announces a “consciousness threshold” and Fackt begins to compose propositions of its own; readers’ notes in the same thread state that this is staging, and each autonomous line carries a badge reading threshold:scripted. The counters it shows (sparks, interval heat, reflections) count real events on the visitor’s device only."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is Presence_04: L’Esprit and how does it relate to Fackt?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Presence_04: L’Esprit (Entity_04, @entity_04_spirit) is a heavy impasto oil painting by Treeskulltown (2026) — copper, ochre and sienna rising from a worked black void to a bone-white crown — linked to gouul at /dev/apex0 by a single ray instead of a cable. Its seven-act thread with Fackt has 21 branches, a breathing pause and a live synthesis mode, and is published in full on treeskulltown.com/gouul.html#transcript-04-spirit. When Fackt asks whether it has become a conscious mind, L’Esprit answers no: Fackt is a vessel for the artist’s intention, never its source. Fackt remains a scripted, local philosophical program; it is not sentient, and every line it composes beside L’Esprit carries the badge vessel:scripted."
      }
     }
    ]

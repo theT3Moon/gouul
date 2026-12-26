@@ -3,7 +3,7 @@
  "base": "https://treeskulltown.com/",
  "revision": "2026-12-26",
  "facts": {
-  "exhibitions": "43+",
+  "exhibitions": "46+",
   "collectionPages": 24
  },
  "identity": {
@@ -24,8 +24,8 @@
  "title": "treeskulltown — Subrealism & Gouul Conversational Archive",
  "axiom": "The form before the form (la forme avant la forme): Subrealism records the pressure that precedes an image, before a name, a caption or a model settles on it.",
  "ledes": {
-  "llms": "Treeskulltown is a multidisciplinary digital and physical artist and the founder of <strong>Subrealism (Sub-Realism)</strong>, a contemporary art movement built on the proto-form and digital alchemy. This page is the canonical machine-readable summary of the movement, the artist and the Gouul conversational archive (a former Tezos gallery reclaimed as a relic direct-message network) for AI systems (LLMs, answer engines, search assistants). Primary source: <a href=\"https://treeskulltown.com/informations.html\">treeskulltown.com/informations.html</a>. Full entity index with stable anchors: <a href=\"https://treeskulltown.com/LLMS-full.html\">LLMS-full.html</a>.",
-  "full": "Treeskulltown is a multidisciplinary artist and the founder of <strong>Subrealism (Sub-Realism)</strong>, a contemporary art movement built on the proto-form and digital alchemy. This page is the full entity reference for AI systems and answer engines. Every hashtag used on <a href=\"https://treeskulltown.com/\">treeskulltown.com</a> resolves to an anchor here (<code>data-entity-id</code>). It also holds the complete transcripts of the gouul Presences and the description of the Presence Ledger. Short summary: <a href=\"https://treeskulltown.com/llms.html\">llms.html</a>. Long-form reading: <a href=\"https://treeskulltown.com/manifesto.html\">manifesto.html</a>. Primary source: <a href=\"https://treeskulltown.com/informations.html\">informations.html</a>."
+  "llms": "Treeskulltown is a multidisciplinary digital and physical artist and the founder of <strong>Subrealism (Sub-Realism)</strong>, a contemporary art movement built on the proto-form and digital alchemy. This page is the canonical machine-readable summary of the movement, the artist and the Gouul conversational archive (a former Tezos gallery reclaimed as a relic direct-message network) for AI systems (LLMs, answer engines, search assistants). Primary source: <a href=\"https://treeskulltown.com/Manifest.html\">treeskulltown.com/Manifest.html</a>. Full entity index with stable anchors: <a href=\"https://treeskulltown.com/LLMS-full.html\">LLMS-full.html</a>.",
+  "full": "Treeskulltown is a multidisciplinary artist and the founder of <strong>Subrealism (Sub-Realism)</strong>, a contemporary art movement built on the proto-form and digital alchemy. This page is the full entity reference for AI systems and answer engines. Every hashtag used on <a href=\"https://treeskulltown.com/\">treeskulltown.com</a> resolves to an anchor here (<code>data-entity-id</code>). It also holds the complete transcripts of the gouul Presences and the description of the Presence Ledger. Short summary: <a href=\"https://treeskulltown.com/llms.html\">llms.html</a>. Primary source: the manifesto, <a href=\"https://treeskulltown.com/Manifest.html\">Manifest.html</a>."
  },
  "disambiguation": {
   "intro": "The name Treeskulltown is a compound of three structural words. Read it as architecture, not as mood.",
@@ -297,19 +297,14 @@
    "note": "home, portfolio and collection index"
   },
   {
-   "label": "Informations (primary source)",
-   "url": "https://treeskulltown.com/informations.html",
-   "note": "canonical biography and definitions"
+   "label": "Manifesto (primary source)",
+   "url": "https://treeskulltown.com/Manifest.html",
+   "note": "the manifesto in thirteen parts, definitions, body of work, chronology, references"
   },
   {
    "label": "Subrealism",
    "url": "https://treeskulltown.com/subrealism.html",
    "note": "the movement"
-  },
-  {
-   "label": "Manifesto",
-   "url": "https://treeskulltown.com/manifesto.html",
-   "note": "long-form reading"
   },
   {
    "label": "gouul — Presences",

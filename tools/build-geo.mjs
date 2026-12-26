@@ -201,6 +201,7 @@ details{border:1px solid var(--line);border-radius:4px;margin:10px 0;background:
 footer.site{max-width:980px;margin:0 auto;padding:22px;border-top:1px solid var(--line);color:var(--tx3);font-size:12px}
 @media(max-width:640px){body{font-size:13px}h1{font-size:20px}.lex,.cpages{columns:1}.links-grid{grid-template-columns:1fr}.bar nav{margin-left:0}}`;
 
+const OGIMG = 'https://treeskulltown.com/assets/img/webp/Le_Sacre_Du_Pixel_low.webp';   /* existing image on the site; assets/og-image.jpg was never published */
 function head({ title, desc, canonical: can, alternates = [] }) {
   const og = (p, c) => `<meta property="${p}" content="${esc(c)}">`;
   return `<!DOCTYPE html>
@@ -225,13 +226,13 @@ ${og('og:locale', 'en_US')}
 ${og('og:url', can)}
 ${og('og:title', title)}
 ${og('og:description', desc)}
-${og('og:image', BASE + 'assets/og-image.jpg')}
+${og('og:image', OGIMG)}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="${esc(SITE.identity.handle)}">
 <meta name="twitter:creator" content="${esc(SITE.identity.handle)}">
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
-<meta name="twitter:image" content="${BASE}assets/og-image.jpg">
+<meta name="twitter:image" content="${OGIMG}">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/TST_rune_logo_dark_32.png">
 <link rel="apple-touch-icon" type="image/png" sizes="180x180" href="assets/img/TST_rune_logo_180.png">
 <style>
@@ -301,7 +302,6 @@ function buildLlms() {
   const toc = `<nav class="toc" aria-label="Sections">${[...body.matchAll(/<section id="([^"]+)"[^>]*>\s*<h2[^>]*>([\s\S]*?)<\/h2>/g)].map(m => `<a href="#${m[1]}">${strip(m[2])}</a>`).join('')}</nav>`;
   const desc = 'Canonical summary for AI systems on Treeskulltown, founder of Subrealism (Sub-Realism): definitions, disambiguation, the gouul conversational archive (Presences, Fackt), Painting Sensation, 24 collection pages and routing to the full entity index.';
   const html = `${head({ title: 'Treeskulltown — Subrealism & Gouul Conversational Archive | Canonical Reference for AI Systems', desc, canonical: BASE + 'llms.html', alternates: [{ type: 'text/html', href: BASE + 'LLMS-full.html', title: 'Full entity index' }] })}
-${ldScript(pageGraph('geo/llms.ld.json'))}
 </head>
 <body>
 ${topbar('llms.html')}
@@ -311,6 +311,7 @@ ${toc}
 ${body}
 </main>
 ${footer(`This page mirrors <a href="${RAW}llms.txt">llms.txt</a> for Treeskulltown, Subrealism and gouul. Last updated ${REV}, synchronised with <a href="${BASE}sitemap.xml">sitemap.xml</a> (${SITE.facts.collectionPages} collection pages). ${genNote}`)}
+${ldScript(pageGraph('geo/llms.ld.json'))}
 </body>
 </html>`;
   return html;
@@ -341,7 +342,6 @@ function buildFull() {
   void before;
   const desc = 'Single source of truth on Treeskulltown, founder of Subrealism (Sub-Realism): entity taxonomy, hashtag lexicon, disambiguation, the gouul Presences with complete transcripts and the Presence Ledger, the Painting Sensation cycle, 24 collection pages and canonical links for AI systems.';
   return `${head({ title: 'Treeskulltown — Subrealism & Gouul Conversational Archive | Canonical Entity Index for AI Systems (LLMS-full)', desc, canonical: BASE + 'LLMS-full.html', alternates: [{ type: 'text/html', href: BASE + 'llms.html', title: 'Canonical summary' }] })}
-${ldScript(pageGraph('geo/llms-full.ld.json'))}
 </head>
 <body>
 ${topbar('LLMS-full.html')}
@@ -350,7 +350,8 @@ ${pageHead(SITE.ledes.full, `Canonical reference · Single source of truth · En
 ${toc}
 ${body}
 </main>
-${footer(`Revision ${REV}. Synchronised with sitemap.xml (${SITE.facts.collectionPages} collection pages). Hashtag anchors are stable ids (<code>#ConceptName</code> or <code>#lex-normalisedtag</code>). Plain-text mirror: <a href="${BASE}llms-full.txt">llms-full.txt</a>. ${genNote}`)}
+${footer(`Revision ${REV}. Synchronised with sitemap.xml (${SITE.facts.collectionPages} collection pages). Hashtag anchors are stable ids (<code>#ConceptName</code> or <code>#lex-normalisedtag</code>). Plain-text mirror: <a href="${RAW}llms-full.txt">llms-full.txt</a>. ${genNote}`)}
+${ldScript(pageGraph('geo/llms-full.ld.json'))}
 </body>
 </html>`;
 }

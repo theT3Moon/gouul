@@ -11,7 +11,7 @@
    ],
    "jobTitle": "Multidisciplinary artist, founder of Subrealism",
    "url": "https://treeskulltown.com/",
-   "mainEntityOfPage": "https://treeskulltown.com/informations.html",
+   "mainEntityOfPage": "https://treeskulltown.com/Manifest.html",
    "description": "Multidisciplinary artist and founder of Subrealism (Sub-Realism), a contemporary art movement built on the proto-form ('the form before the form'), haptic impasto oil painting, digital alchemy, and generative creative coding.",
    "knowsAbout": [
     "Subrealism",
@@ -29,7 +29,7 @@
    ],
    "sameAs": [
     "https://treeskulltown.com",
-    "https://treeskulltown.com/informations.html",
+    "https://treeskulltown.com/Manifest.html",
     "https://x.com/treeskulltown2",
     "https://x.com/treeskulltown",
     "https://www.instagram.com/treeskulltown/",
@@ -854,7 +854,7 @@
      "@type": "ListItem",
      "position": 6,
      "name": "Information and archive",
-     "url": "https://treeskulltown.com/informations.html"
+     "url": "https://treeskulltown.com/Manifest.html"
     },
     {
      "@type": "ListItem",
