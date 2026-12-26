@@ -183,7 +183,7 @@ h1{font:700 26px/1.25 var(--mono);color:var(--gold);margin:0 0 18px;letter-spaci
 h2{font:700 15px/1.3 var(--mono);color:var(--gold);text-transform:uppercase;letter-spacing:.14em;margin:56px 0 16px;padding-left:14px;border-left:3px solid var(--amber)}
 h3{font:700 14px/1.4 var(--mono);color:var(--amber);margin:30px 0 10px}h4{font:600 13px/1.4 var(--mono);color:var(--tx);margin:22px 0 6px}h5{font:600 12px/1.4 var(--mono);color:var(--tx2);margin:16px 0 4px}
 blockquote.axiom{margin:0 0 18px;padding:14px 18px;border-left:3px solid var(--gold);background:var(--bg2);color:var(--tx);font-style:italic}blockquote.axiom p{margin:0}
-.lede{color:var(--tx2);max-width:78ch}.eyebrow{font-size:11px;color:var(--tx3);letter-spacing:.12em;text-transform:uppercase;margin:14px 0 0}
+p.lede{color:var(--tx2);max-width:78ch;font:inherit;letter-spacing:normal;text-transform:none;margin:0 0 1em}.eyebrow{font-size:11px;color:var(--tx3);letter-spacing:.12em;text-transform:uppercase;margin:14px 0 0}
 .toc{display:flex;flex-wrap:wrap;gap:4px 16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;font-size:12px}.toc a{border:0;color:var(--tx2)}
 section{scroll-margin-top:56px}dl{margin:0}dt{color:var(--gold);font-weight:700;margin-top:18px}dd{margin:4px 0 0;color:var(--tx)}
 ul,ol{padding-left:1.3em}li{margin-bottom:6px}strong,b{color:#f2e7d3}em{color:var(--tx)}code{background:var(--bg2);border:1px solid var(--line);border-radius:3px;padding:0 4px;font-size:12px;color:var(--amber)}
