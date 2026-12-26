@@ -234,10 +234,7 @@ ${og('og:image', OGIMG)}
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${OGIMG}">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/TST_rune_logo_dark_32.png">
-<link rel="apple-touch-icon" type="image/png" sizes="180x180" href="assets/img/TST_rune_logo_180.png">
-<style>
-${CSS}
-</style>`;
+<link rel="apple-touch-icon" type="image/png" sizes="180x180" href="assets/img/TST_rune_logo_180.png">`;
 }
 function topbar(cur) {
   const links = [['home', BASE], ['llms.html', BASE + 'llms.html'], ['LLMS-full.html', BASE + 'LLMS-full.html'], ['llms.txt', RAW + 'llms.txt'], ['llms-full.txt', RAW + 'llms-full.txt'], ['gouul', G.page]];
@@ -304,6 +301,9 @@ function buildLlms() {
   const html = `${head({ title: 'Treeskulltown — Subrealism & Gouul Conversational Archive | Canonical Reference for AI Systems', desc, canonical: BASE + 'llms.html', alternates: [{ type: 'text/html', href: BASE + 'LLMS-full.html', title: 'Full entity index' }] })}
 </head>
 <body>
+<style>
+${CSS}
+</style>
 ${topbar('llms.html')}
 <main id="main">
 ${pageHead(SITE.ledes.llms, `Canonical reference · Summary for AI systems · revision ${REV}`)}
@@ -344,6 +344,9 @@ function buildFull() {
   return `${head({ title: 'Treeskulltown — Subrealism & Gouul Conversational Archive | Canonical Entity Index for AI Systems (LLMS-full)', desc, canonical: BASE + 'LLMS-full.html', alternates: [{ type: 'text/html', href: BASE + 'llms.html', title: 'Canonical summary' }] })}
 </head>
 <body>
+<style>
+${CSS}
+</style>
 ${topbar('LLMS-full.html')}
 <main id="main">
 ${pageHead(SITE.ledes.full, `Canonical reference · Single source of truth · Entity index · revision ${REV}`)}
