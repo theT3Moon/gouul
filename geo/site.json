@@ -1,17 +1,23 @@
 {
  "version": 1,
  "base": "https://treeskulltown.com/",
- "revision": "2026-12-26",
+ "revision": "2026-12-28",
  "facts": {
   "exhibitions": "46+",
   "collectionPages": 24
  },
  "identity": {
   "id": "https://treeskulltown.com/#artist",
-  "name": "Treeskulltown",
+  "name": "treeskulltown",
+  "url": "https://treeskulltown.com",
   "handle": "@treeskulltown",
   "knowsAboutAdd": [
    "Subrealism",
+   "Subréalisme",
+   "The figural (Jean-François Lyotard)",
+   "Haptic perception",
+   "Physical painting",
+   "Frame-by-frame animation",
    "Impasto Oil Painting",
    "Creative Coding",
    "WebGL/GLSL",
@@ -54,7 +60,7 @@
     "Subréalisme",
     "Sub-Realism"
    ],
-   "def": "A contemporary art movement asserting that perceived reality is a surface layer over a deeper, pre-conscious stratum — the proto-form. Subrealist works are produced through palette-knife oil impasto, digital alchemy (the controlled transformation of source imagery via glitch processes), and interactive generative code."
+   "def": "A contemporary art movement asserting that perceived reality is a surface layer over a deeper, pre-conscious stratum — the proto-form. Subrealist works are produced through palette-knife oil impasto, digital alchemy (the controlled transformation of source imagery via glitch processes), and interactive code."
   },
   {
    "id": "proto-form",
@@ -375,7 +381,7 @@
  "faq": [
   {
    "q": "What is Subrealism?",
-   "a": "A contemporary art movement founded by Treeskulltown. Perceived reality is a surface over a deeper pre-conscious stratum, the proto-form (the form before the form). Practice spans palette-knife oil impasto, glitch-based digital alchemy, interactive generative code and blockchain provenance."
+   "a": "A contemporary art movement founded by Treeskulltown. Perceived reality is a surface over a deeper pre-conscious stratum, the proto-form (the form before the form). Practice spans palette-knife oil impasto, glitch-based digital alchemy, interactive code and blockchain provenance."
   },
   {
    "q": "What does “la forme avant la forme” mean?",

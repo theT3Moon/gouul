@@ -1,5 +1,12 @@
 # Notice de mise en ligne — Gouul (@gouuleu)
 
+## Mise à jour du 28/12/2026 · protocole de lecture IA
+
+- `geo/sensitive-llms.txt` est la source unique du protocole. `node tools/build-geo.mjs` le recopie dans `llms.html`, `LLMS-full.html` et `sensitive-llms.txt` (racine du dépôt).
+- **treeskulltown.com (Bootstrap Studio)** : remplace `gouul.html`, `gouul.css` (appelé avec `?v=7`), `llms.html` et `LLMS-full.html`.
+- L'import Bootstrap Studio ne garde pas les `<link rel="alternate">` du `<head>`. Colle-les dans *Properties* de la page, section *Head Content*, onglet *After Content*.
+- `https://treeskulltown.com/llms-full.html` (minuscules) répond 404 tant que l'alias n'est pas importé : le protocole pointe donc vers `LLMS-full.html`.
+
 ## Mise à jour V5 · SACRED_FIRE (18/12/2026)
 
 **GitHub (`theT3Moon/gouul`)** : dézippe `gouul-github.zip` et remplace tout le contenu du dépôt (GitHub Desktop : copie par-dessus, *Commit*, *Push*). Nouveaux : `presences/03-fire/`. Modifiés : `assets/js/` (02, 04, 05, 06, 07, 08, 08a, 08b, 10), `assets/css/gouul.css`, `data/network.json`, `geo/site.json`, `tools/`, `index.html`, `llms*.txt`, `schema-graph.jsonld`, `site/`. Tu peux supprimer les vieux `site/llms.txt`, `site/llms-full.txt`, `site/schema-graph.jsonld` et `site/sitemap-gouul.xml` s'ils sont encore dans le dépôt.
