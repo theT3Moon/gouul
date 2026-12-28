@@ -83,6 +83,7 @@ geo/site.json              source unique GEO : identité, axiome, désambiguïsa
 geo/llms*.sections.html    sections éditées à la main des deux pages de référence (importées de la révision 2026-11-23)
 geo/llms*.ld.json          leurs graphes JSON-LD éditables
 llms-gouul.txt             gouul seul, en texte brut (servi par GitHub Pages)
+sensitive-llms.txt         protocole de lecture IA (copie de geo/sensitive-llms.txt, servie par GitHub Pages)
 tools/                     new-presence.mjs, validate.mjs, build-geo.mjs, counter-worker.example.js (Node ≥ 18, aucune dépendance)
 ```
 

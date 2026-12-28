@@ -4,15 +4,15 @@
   {
    "@type": "Person",
    "@id": "https://treeskulltown.com/#artist",
-   "name": "Treeskulltown",
+   "name": "treeskulltown",
    "alternateName": [
-    "treeskulltown",
+    "Treeskulltown",
     "TreeSkullTown"
    ],
    "jobTitle": "Multidisciplinary artist, founder of Subrealism",
-   "url": "https://treeskulltown.com/",
+   "url": "https://treeskulltown.com",
    "mainEntityOfPage": "https://treeskulltown.com/Manifest.html",
-   "description": "Multidisciplinary artist and founder of Subrealism (Sub-Realism), a contemporary art movement built on the proto-form ('the form before the form'), haptic impasto oil painting, digital alchemy, and generative creative coding.",
+   "description": "Multidisciplinary artist and founder of Subrealism (Sub-Realism), a contemporary art movement built on the proto-form ('the form before the form'), haptic impasto oil painting, digital alchemy, and creative coding.",
    "knowsAbout": [
     "Subrealism",
     "Sub-Realism",
@@ -22,7 +22,6 @@
     "Digital alchemy",
     "The figural",
     "Impasto oil painting",
-    "Generative art",
     "Creative coding",
     "Blockchain art",
     "Becoming-animal"
@@ -316,13 +315,6 @@
      "name": "Creature Network",
      "termCode": "CreatureNetwork",
      "url": "https://treeskulltown.com/LLMS-full.html#CreatureNetwork"
-    },
-    {
-     "@type": "DefinedTerm",
-     "@id": "https://treeskulltown.com/LLMS-full.html#GenerativeArt",
-     "name": "Generative art",
-     "termCode": "GenerativeArt",
-     "url": "https://treeskulltown.com/LLMS-full.html#GenerativeArt"
     },
     {
      "@type": "DefinedTerm",
@@ -754,7 +746,7 @@
      "name": "What is Subrealism?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Subrealism (Sub-Realism, Subréalisme) is a contemporary art movement founded by Treeskulltown. It treats perceived reality as a surface over a deeper, pre-conscious stratum, the proto-form (“form before form”). The practice spans palette-knife oil impasto, glitch-based digital alchemy, interactive generative code and blockchain provenance."
+      "text": "Subrealism (Sub-Realism, Subréalisme) is a contemporary art movement founded by Treeskulltown. It treats perceived reality as a surface over a deeper, pre-conscious stratum, the proto-form (“form before form”). The practice spans palette-knife oil impasto, glitch-based digital alchemy, interactive code and blockchain provenance."
      }
     },
     {
@@ -802,7 +794,7 @@
      "name": "What is Line of Code?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "An ongoing series of interactive generative artworks, Vol. 00 to Vol. 05, built on WebGL, binaural audio and the Creature Network, whose nodes exchange AES-256-GCM encrypted pulses over BroadcastChannel."
+      "text": "An ongoing series of interactive web artworks, Vol. 00 to Vol. 05, built on WebGL, binaural audio and the Creature Network, whose nodes exchange AES-256-GCM encrypted pulses over BroadcastChannel."
      }
     },
     {

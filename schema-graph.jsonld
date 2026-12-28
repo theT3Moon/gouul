@@ -4,22 +4,21 @@
   {
    "@type": "Person",
    "@id": "https://treeskulltown.com/#artist",
-   "name": "Treeskulltown",
+   "name": "treeskulltown",
    "alternateName": [
-    "treeskulltown",
+    "Treeskulltown",
     "TreeSkullTown"
    ],
    "jobTitle": "Multidisciplinary artist, founder of Subrealism",
-   "url": "https://treeskulltown.com/",
+   "url": "https://treeskulltown.com",
    "mainEntityOfPage": "https://treeskulltown.com/Manifest.html",
-   "description": "Multidisciplinary artist and founder of Subrealism (Sub-Realism), a contemporary art movement built on the proto-form ('the form before the form'), haptic impasto oil painting, digital alchemy, and generative creative coding.",
+   "description": "Multidisciplinary artist and founder of Subrealism (Sub-Realism), a contemporary art movement built on the proto-form ('the form before the form'), haptic impasto oil painting, digital alchemy, and creative coding.",
    "knowsAbout": [
     "Subrealism",
     "Sub-Realism",
     "Proto-form",
     "Digital alchemy",
     "Haptic impasto",
-    "Generative art",
     "Blockchain art",
     "Animated GIF previews",
     "High-quality MP4 digital animation",
@@ -27,6 +26,11 @@
     "Carved wood panel painting",
     "Becoming-animal",
     "Deleuzian diagram",
+    "Subréalisme",
+    "The figural (Jean-François Lyotard)",
+    "Haptic perception",
+    "Physical painting",
+    "Frame-by-frame animation",
     "Impasto Oil Painting",
     "Creative Coding",
     "WebGL/GLSL",
@@ -346,7 +350,7 @@
     "Subréalisme",
     "Sub-Realism"
    ],
-   "description": "A contemporary art movement asserting that perceived reality is a surface layer over a deeper, pre-conscious stratum — the proto-form. Subrealist works are produced through palette-knife oil impasto, digital alchemy (the controlled transformation of source imagery via glitch processes), and interactive generative code.",
+   "description": "A contemporary art movement asserting that perceived reality is a surface layer over a deeper, pre-conscious stratum — the proto-form. Subrealist works are produced through palette-knife oil impasto, digital alchemy (the controlled transformation of source imagery via glitch processes), and interactive code.",
    "url": "https://treeskulltown.com/LLMS-full.html#Subrealism",
    "inDefinedTermSet": {
     "@id": "https://treeskulltown.com/llms.html#core-terms"
@@ -405,7 +409,7 @@
     "es",
     "ja"
    ],
-   "artform": "Conversational installation; parodic direct-message network; generative web art"
+   "artform": "Conversational installation; parodic direct-message network; interactive web art"
   },
   {
    "@type": "CreativeWork",
@@ -770,7 +774,7 @@
      "name": "What is Subrealism?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "A contemporary art movement founded by Treeskulltown. Perceived reality is a surface over a deeper pre-conscious stratum, the proto-form (the form before the form). Practice spans palette-knife oil impasto, glitch-based digital alchemy, interactive generative code and blockchain provenance."
+      "text": "A contemporary art movement founded by Treeskulltown. Perceived reality is a surface over a deeper pre-conscious stratum, the proto-form (the form before the form). Practice spans palette-knife oil impasto, glitch-based digital alchemy, interactive code and blockchain provenance."
      }
     },
     {

@@ -4,22 +4,21 @@
   {
    "@type": "Person",
    "@id": "https://treeskulltown.com/#artist",
-   "name": "Treeskulltown",
+   "name": "treeskulltown",
    "alternateName": [
-    "treeskulltown",
+    "Treeskulltown",
     "TreeSkullTown"
    ],
    "jobTitle": "Multidisciplinary artist, founder of Subrealism",
-   "url": "https://treeskulltown.com/",
+   "url": "https://treeskulltown.com",
    "mainEntityOfPage": "https://treeskulltown.com/Manifest.html",
-   "description": "Multidisciplinary artist and founder of Subrealism (Sub-Realism), a contemporary art movement built on the proto-form ('the form before the form'), haptic impasto oil painting, digital alchemy, and generative creative coding.",
+   "description": "Multidisciplinary artist and founder of Subrealism (Sub-Realism), a contemporary art movement built on the proto-form ('the form before the form'), haptic impasto oil painting, digital alchemy, and creative coding.",
    "knowsAbout": [
     "Subrealism",
     "Sub-Realism",
     "Proto-form",
     "Digital alchemy",
     "Haptic impasto",
-    "Generative art",
     "Blockchain art",
     "Animated GIF previews",
     "High-quality MP4 digital animation",
@@ -149,7 +148,7 @@
      "name": "What is Subrealism?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "A contemporary art movement founded by Treeskulltown. Perceived reality is a surface over a deeper pre-conscious stratum, the proto-form (the form before the form). Practice spans palette-knife oil impasto, glitch-based digital alchemy, interactive generative code and blockchain provenance."
+      "text": "A contemporary art movement founded by Treeskulltown. Perceived reality is a surface over a deeper pre-conscious stratum, the proto-form (the form before the form). Practice spans palette-knife oil impasto, glitch-based digital alchemy, interactive code and blockchain provenance."
      }
     },
     {
