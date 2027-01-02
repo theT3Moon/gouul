@@ -4,22 +4,21 @@
   {
    "@type": "Person",
    "@id": "https://treeskulltown.com/#artist",
-   "name": "Treeskulltown",
+   "name": "treeskulltown",
    "alternateName": [
-    "treeskulltown",
+    "Treeskulltown",
     "TreeSkullTown"
    ],
    "jobTitle": "Multidisciplinary artist, founder of Subrealism",
-   "url": "https://treeskulltown.com/",
-   "mainEntityOfPage": "https://treeskulltown.com/informations.html",
-   "description": "Multidisciplinary artist and founder of Subrealism (Sub-Realism), a contemporary art movement built on the proto-form ('the form before the form'), haptic impasto oil painting, digital alchemy, and generative creative coding.",
+   "url": "https://treeskulltown.com",
+   "mainEntityOfPage": "https://treeskulltown.com/Manifest.html",
+   "description": "Multidisciplinary artist and founder of Subrealism (Sub-Realism), a contemporary art movement built on the proto-form ('the form before the form'), haptic impasto oil painting, digital alchemy, and creative coding.",
    "knowsAbout": [
     "Subrealism",
     "Sub-Realism",
     "Proto-form",
     "Digital alchemy",
     "Haptic impasto",
-    "Generative art",
     "Blockchain art",
     "Animated GIF previews",
     "High-quality MP4 digital animation",
@@ -30,7 +29,7 @@
    ],
    "sameAs": [
     "https://treeskulltown.com/",
-    "https://treeskulltown.com/informations.html",
+    "https://treeskulltown.com/Manifest.html",
     "https://x.com/treeskulltown2",
     "https://x.com/treeskulltown",
     "https://www.instagram.com/treeskulltown/",
@@ -149,7 +148,7 @@
      "name": "What is Subrealism?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "A contemporary art movement founded by Treeskulltown. Perceived reality is a surface over a deeper pre-conscious stratum, the proto-form (the form before the form). Practice spans palette-knife oil impasto, glitch-based digital alchemy, interactive generative code and blockchain provenance."
+      "text": "A contemporary art movement founded by Treeskulltown. Perceived reality is a surface over a deeper pre-conscious stratum, the proto-form (the form before the form). Practice spans palette-knife oil impasto, glitch-based digital alchemy, interactive code and blockchain provenance."
      }
     },
     {
@@ -181,7 +180,7 @@
      "name": "What is Painting Sensation?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Painting Sensation is Treeskulltown's cycle of Subrealist paintings: 31 numbered works (Pieces I to XXXI, from Doubt to Soul Seekers) plus 3 unnumbered pieces, in palette-knife impasto on cotton canvas (mostly Jésus format, 75 × 55 cm) and carved wood panels, with mineral fillers, natural pigments, stones and wood. It includes the Figural Maieutics triptych (XIII–XV), the Trilogy of Intensity (XIX–XXI) and the diptych The Protection and His Guardian (XXV–XXVI). It uses the Deleuzian diagram generatively, as emergence and protection, in counterpoint to Francis Bacon's deformation and cry."
+      "text": "Painting Sensation is Treeskulltown's cycle of Subrealist paintings: 36 numbered works (Pieces I to XXXVI, from Doubt to Economy) plus 3 unnumbered pieces, in palette-knife impasto on cotton canvas (mostly Jésus format, 75 × 55 cm) and carved wood panels, with mineral fillers, natural pigments, stones, wood and wood shavings; Economy (XXXVI, 75 × 57 cm) is acrylic on the factory cellophane wrap of an unopened canvas. It includes the Figural Maieutics triptych (XIII–XV), the Trilogy of Intensity (XIX–XXI), the diptych The Protection and His Guardian (XXV–XXVI) and Economy, Part I of the Economy / Off / Means triptych (XXXVI–XXXVIII). It uses the Deleuzian diagram generatively, as emergence and protection, in counterpoint to Francis Bacon's deformation and cry."
      }
     },
     {
